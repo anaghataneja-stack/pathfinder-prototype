@@ -459,6 +459,32 @@ await scenario('Yoruba: choosing Yorùbá switches the conversation to Yoruba', 
   await ctx.close();
 });
 
+await scenario('Typed questions: answered from the answer bank or a Yoma search, then the conversation carries on', async () => {
+  const { ctx, page } = await open(noAI);
+  await tap(page, 'English');
+  await waitChat(page, /How old are you/);
+  assert((await page.getAttribute('#msg-input', 'placeholder')) === 'Reply, or ask a question', 'placeholder invites questions');
+  await typeMsg(page, 'what is P2E?');
+  await waitChat(page, /Passport to Earning \(P2E\) is free online learning/);
+  // Wait until the age question is back (asked n times) with its buttons, before typing again
+  const menuBack = n => page.waitForFunction(k => (document.querySelector('#chat').innerText.match(/How old are you/g) || []).length >= k && document.querySelectorAll('.opts button').length > 5, n, { timeout: 15000 });
+  await menuBack(2);
+  await typeMsg(page, 'is it free');
+  await waitChat(page, /The only cost is your mobile data/);
+  assert(((await chatText(page)).match(/How old are you/g) || []).length >= 2, 'the age question was not asked again');
+  await menuBack(3);
+  await typeMsg(page, 'customer service jobs');
+  await waitChat(page, /Here are some on Yoma that match|couldn't find a match on Yoma/);
+  await menuBack(4);
+  await typeMsg(page, 'what is the weather in Paris');
+  await waitChat(page, /didn't catch that/);
+  assert(!/I work best with the buttons/.test(await chatText(page)), 'old "use the buttons" reply still shown');
+  await menuBack(5);
+  await tap(page, '21');   // the menu still works after questions
+  await waitChat(page, /profile|work/i);
+  await ctx.close();
+});
+
 await scenario('Earlier safety features still work: report a step, save, resume after reload, DELETE', async () => {
   const { ctx, page } = await open(withAI);
   await page.click('#persona button[data-v="tunde"]');

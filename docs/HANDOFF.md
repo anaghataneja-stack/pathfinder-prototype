@@ -138,3 +138,69 @@ Added:
 Waiting on others:
 - Camila: the FunDoo/RapidPro sandbox (the flow file has not been imported anywhere yet).
 - The other three teams: link formats, and SkillLens's address.
+
+## Update, 5 December 2026 (cloud chat): final prototype
+
+The owner uploads this as a zip from the Codespace, so the commit on `main` is theirs. No cloud-chat commit hashes are cited here, because those commits are never pushed.
+
+Added:
+- **WhatsApp, finished:**
+  - four flows: plan, check-in, delete my data, report a listing;
+  - translations into Pidgin, Hausa and Yoruba, with the contact's language set from the first answer;
+  - a 🧰 skills line drawn from the work the person types;
+  - the campaign group join, so check-ins actually fire;
+  - a "no plan possible" path;
+  - five webhooks.
+- **Flow runner** `flows/simulate.mjs` and `test/flow-sim.test.mjs`. They walk every conversation against the real server. They found three branches that skipped their first node; all three are fixed.
+- **Matching on real Yoma data:**
+  - foreign-language courses left out;
+  - sector and own-work topic bonus;
+  - no padding of Apply groups;
+  - the P2E course kept for people who already have the skills;
+  - the driving rule fixed.
+  Details in docs/TESTING.md.
+- **Hosting:** `render.yaml` (Render Blueprint), `Dockerfile`, `/healthz`, and `DATA_DIR` for a persistent disk. Steps in docs/DEPLOY.md.
+
+Checked: 107 unit, API and flow tests, and 23 browser scenarios, all passing. Six personas checked on live Yoma data (2,554 openings, 2,319 courses).
+
+Not done:
+- the flows have not been imported into a real RapidPro workspace;
+- the Dockerfile has not been built;
+- Azure keys are still missing, so AI runs on the keyword rules.
+
+### Later on 5 December: typed questions
+
+- **What changed.** Typing a message that isn't a menu choice no longer gets "I work best with the buttons".
+- **Where answers come from.** The shared answer bank `engine/answers.js` (web app and server) gives a reviewed answer in 4 languages, or searches real Yoma listings. With Azure on, `routeQuestion` in `lib/ai-tasks.mjs` lets the AI pick one of those answers; it never writes one.
+- **Web.** `answerTyped()` in `pathfinder.html`, plus `POST /api/ai/ask`. The urgent-word list moved into `engine/answers.js`, so the web and WhatsApp share one list.
+- **WhatsApp.**
+  - `POST /api/rapidpro/ask` handles answers, search links, HELP and the urgent route.
+  - Every menu's "Other" now calls it, then asks the menu question again.
+  - New Flow 5, "Pathfinder: questions", runs on the catch-all trigger.
+- **Privacy.** Typed text is never stored; only `question_answered` and `question_unanswered` are counted.
+- **Tests.** 114 unit, API and flow tests, and 24 browser scenarios, all passing. Also tried by hand on live Yoma data.
+
+### Later on 5 December: run in goflow (RapidPro's engine)
+
+- **Approval.** The owner approved running the flows in goflow v0.304.3.
+- **Script.** `flows/goflow-check.mjs` builds goflow assets from the export (flows, fields, group, globals) and runs 16 conversations against a live Pathfinder. It fails on any engine error (⚠️ or 🛑).
+- **Result.** 16 / 16 pass, with no engine errors. Covered:
+  - plan in English and in Hausa, with a question in the middle;
+  - the language switch, the guardian and age paths;
+  - check-ins, report, and delete (no and yes);
+  - the questions flow: answer, search, HELP and urgent.
+- **Found and fixed.** CHECKIN or REPORT from someone with no plan (never made one, or deleted) gave a "couldn't update right now" error. Both flows now check `pf_plan_id` first and say what to do.
+- **Limit of the check.** goflow's runner allows only two languages per run, so the Hausa run starts as a Hausa contact. The import itself, the channel and the campaign timing still need a real workspace.
+
+### Later on 5 December: goflow check covers every step and branch
+
+- **The tool.** `flows/goflow-tool/main.go` (built into goflow as `cmd/pfcheck`) prints every event and each run's path as JSON.
+- **The check.** `flows/goflow-check.mjs` runs:
+  - goflow's inspection;
+  - 44 conversations, with a stand-in server for the failure branches;
+  - a coverage count, which fails unless every step and branch is taken.
+- **Result.** 100/100 steps and 168/168 branches across the 5 flows, all passing.
+- **Found and fixed:**
+  - The hours menu mapped numbered replies to the wrong option (reply 4 gave 3–5 hours). Numeric option values no longer count as match words.
+  - The RapidPro webhooks used the per-address rate limit (120 per 10 minutes). All WhatsApp traffic comes from RapidPro's one server, so that would have blocked a pilot. They now share `RAPIDPRO_RATE_LIMIT` (default 3000).
+- **Tests.** 117 unit, API and flow tests, and 24 browser scenarios, all passing.

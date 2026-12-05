@@ -27,6 +27,7 @@ function oppBlock(o){
   if ((S.doneIds || []).includes(o.id)) return 'Applied to in an earlier plan';
   if (o.forOrgs) return 'For organisations, not individuals';
   if (o.otherCountry) return 'For another country';
+  if (o.otherLanguage) return 'Not in English or a Nigerian language';
   if (o.scam) return 'Asks for a fee or payment, flagged for review';
   if (o.deadline === 'ongoing' || (!o.deadline && !o.openEnded)) return 'No clear deadline ("ongoing")';
   if (o.linkBroken) return 'Application link broken';
@@ -40,6 +41,7 @@ function oppBlock(o){
 function courseBlock(c){
   if (S.reported.includes(c.id)) return 'Reported by the user';
   if ((S.doneIds || []).includes(c.id)) return 'Finished in an earlier plan';
+  if (c.otherLanguage) return 'Not in English or a Nigerian language';
   if (c.expired || (c.deadline && parseD(c.deadline) < TODAY)) return 'Course closed (expired)';
   if (S.a.data === 'low' && c.data === 3 && !c.offline) return 'Video-heavy, over data budget';
   return null;
@@ -51,12 +53,36 @@ function courseBlock(c){
    asks for, weighted by how many openings need each skill. */
 const PLAN_SHAPES = {3: {learn: 1, apply: ['best']}, 5: {learn: 2, apply: ['now', 'later']}, 7: {learn: 3, apply: ['now', 'later', 'earn']}};
 const PER_GROUP = 3;
+const GENERIC = new Set(['comms', 'teamwork', 'job-search']);
+// Skills that belong to each sector choice, so a listing tagged with them counts as on-topic
+const SECTOR_SKILLS = {digital: ['digital-basics', 'spreadsheets', 'social-media', 'design-basics', 'coding-basics', 'phone-repair', 'online-safety'],
+  customer: ['customer', 'pricing', 'market-trading', 'bookkeeping'], agri: ['agri-practice', 'poultry', 'food-prep'],
+  fashion: ['tailoring', 'hair-beauty', 'design-basics'], notsure: []};
+// Title words for each sector choice: a listing whose title has none of them, and no specific skill of theirs, is off-topic
+const SECTOR_WORDS = {digital: /digital|computer|data|tech|software|cod(e|ing)|programm|developer|\bit\b|ict|web|phone|repair|ai\b|online|graphic|design|cyber/i,
+  customer: /sales|sell|customer|retail|shop|store|cashier|market|service|business|trader|trading|front desk|call cent|hospitality|waiter|attendant/i,
+  agri: /farm|agri|agro|crop|poultry|livestock|fish|aquacult|food|plant|garden|harvest|cassava|rice|maize/i,
+  fashion: /fashion|hair|beauty|tailor|sew|cloth|garment|textile|design|makeup|make-up|barber|stylist|cosmet|salon|nail/i, notsure: /$^/};
+// Title words for the work they already do (from their own description), so a keke rider sees driver and delivery jobs
+const SKILL_WORDS = {'driving-delivery': /driver|delivery|dispatch|rider|logistics|courier/i, 'hair-beauty': /hair|beauty|barber|salon|stylist|makeup|nail|cosmet/i,
+  'phone-repair': /phone|technician|repair|electronic|gadget|solar|inverter/i, 'food-prep': /food|cook|chef|kitchen|catering|bak(er|ing)|restaurant|pastry/i,
+  tailoring: /tailor|fashion|sew|garment|cloth/i, 'market-trading': /sales|trader|retail|shop|store|market/i, 'agri-practice': /farm|agri|agro|crop|harvest/i,
+  poultry: /poultry|livestock|farm/i, childcare: /child|nanny|crèche|creche|early years|teacher assistant/i, 'social-media': /social media|digital market|content/i,
+  'coding-basics': /develop|software|cod(e|ing)|programm/i, 'design-basics': /graphic|design/i, bookkeeping: /account|bookkeep|cashier|finance/i};
+let TOPIC = [];   // set in compute(): the patterns for their sector and their own work
+const topical = x => TOPIC.some(re => re.test(x.title));
+let OWN = [];     // the patterns for their own work only (a closer match than the broad sector)
+const ownTopic = x => OWN.some(re => re.test(x.title));
+// Courses written for experienced professionals aren't a sensible step for a young person starting out
+const ADVANCED = /\b(professionals?|advanced|masterclass|executives?|managers?|for leaders|phd|msc|mba|postgraduate|diploma in)\b/i;
 const STOPWORDS = new Set(['with','your','from','into','skills','skill','course','introduction','basic','basics','work','working','assistant','officer','become','learn','master','nigeria','lagos','abuja','remote','home','state','junior','senior','level','entry']);
 const words = s => new Set(String(s || '').toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 4 && !STOPWORDS.has(w)));
 const hasKey = (o, ids) => ids.includes(o.id);
 
 function compute(){
   const a = S.a, have = held(), excluded = [], CAT = catalogue();
+  OWN = [...have].map(k => SKILL_WORDS[k]).filter(Boolean);
+  TOPIC = [a.sector !== 'notsure' && SECTOR_WORDS[a.sector], ...OWN].filter(Boolean);
   const pin = S.journey && S.journey.listing;
   if (pin && !CAT.opps.some(o => o.id === pin.id)) CAT.opps = [pin, ...CAT.opps];
   // Journey mode: the shared mock data's courses and listings join the catalogue (the scam one is then filtered like any other)
@@ -77,6 +103,11 @@ function compute(){
       if (st.includes(a.state)) s += 2; else if (st.includes('all')) s += 1.5; else if (o.remote) s += a.data === 'low' ? 0 : 1;
       const gap = o.skills.filter(k => !have.has(k));
       s += (o.skills.length - gap.length) - gap.length * .5;
+      // Keyword tags give almost everything "communication" and "all sectors". An opening outside their sector whose only
+      // link to them is such a generic skill is a weak match, not a good one.
+      const specific = o.skills.filter(k => !GENERIC.has(k));
+      if (topical(o)) s += 2;
+      else if (a.sector !== 'notsure' && !o.sectors.includes(a.sector) && !specific.some(k => have.has(k) || (S.a.sector !== 'notsure' && SECTOR_SKILLS[a.sector].includes(k)))) s -= 3;
       s -= gap.filter(k => !teachable.has(k)).length * 1.5;
       if (pin && o.id === pin.id) s += 100;
       return {o, score: Math.round(s * 10) / 10};
@@ -88,22 +119,30 @@ function compute(){
 }
 
 // Prefer different employers: one per organisation first, then the rest.
+// Only a nearly-as-good opening (within 2 points) is moved up for variety: most Yoma jobs come through one
+// job board (Jobberman), and swapping in weak openings from other organisations would hide the best matches.
 function diversify(list){
-  const seen = new Set(), first = [], rest = [];
-  for (const x of list) { const k = x.o.org || x.o.id; (seen.has(k) ? rest : first).push(x); seen.add(k); }
-  return [...first, ...rest];
+  const head = list.slice(0, 60), out = [], seen = new Set(), key = x => x.o.org || x.o.id;
+  while (head.length) {
+    const top = head[0], alt = seen.has(key(top)) ? head.find(x => !seen.has(key(x)) && x.score >= top.score - 2) : null, pick = alt || top;
+    out.push(pick); seen.add(key(pick)); head.splice(head.indexOf(pick), 1);
+  }
+  return [...out, ...list.slice(60)];
 }
 const MIN_FIT = 2;   // openings below this fit score only fill a group when nothing better is left
 function groupCandidates(group, used, gapOf){
-  const free = S.calc.opps.filter(x => !used.has(x.o.id)), good = free.filter(x => x.score >= MIN_FIT);
+  const free = S.calc.opps.filter(x => !used.has(x.o.id));
+  // Good = a decent score and not far below the best one left (so one strong match isn't padded with poor ones)
+  const best = free.reduce((m, x) => Math.max(m, x.score), -Infinity), good = free.filter(x => x.score >= Math.max(MIN_FIT, best - 6));
   // Career groups keep to the kinds of opening the goal asks for (a job goal gets jobs, apprenticeships…), when there are enough
   const pref = GOAL_TYPES[S.a.goal] || [], onGoal = good.filter(x => pref.includes(x.o.type));
-  const all = group !== 'earn' && onGoal.length >= PER_GROUP ? onGoal : good.length >= PER_GROUP ? good : free;
+  // Fewer good openings beat a full list padded with poor ones; only when nothing fits well do weaker ones show
+  const all = group !== 'earn' && onGoal.length ? onGoal : good.length ? good : free;
   if (group === 'now') {
     const ready = all.filter(x => !gapOf(x.o).length);
     return diversify(ready.length ? ready : [...all].sort((p, q) => gapOf(p.o).length - gapOf(q.o).length || q.score - p.score));
   }
-  if (group === 'later') { const need = all.filter(x => gapOf(x.o).length); return diversify(need.length ? need : all); }
+  if (group === 'later') { const need = all.filter(x => gapOf(x.o).length); return diversify(need.length >= PER_GROUP ? need : all); }
   if (group === 'earn') {
     const earn = all.filter(x => (x.o.informal && x.o.informal.earnNow) || x.o.type === 'task' || x.o.type === 'self');
     return diversify(earn.length ? earn : all);
@@ -146,7 +185,9 @@ function buildPlan(){
   // 3. Start Here is meant to be a Passport to Earning course: reserve a relevant real one first
   let start = null;
   if (!(sw.start > 0)) {
-    const p2e = c.courses.filter(x => x.p2e && x.entry && !used.has(x.id) && (onTarget(x) || (S.journey && S.journey.course && x.id === S.journey.course.id)))
+    // Only when it teaches a skill the openings need (not just a generic one) and suits their sector; otherwise step 5 picks
+    const fits = x => x.skills.some(k => need[k] && !GENERIC.has(k)) && (overlap(x) > 0 || topical(x) || (a.sector === 'notsure' && x.sectors.includes('all')));
+    const p2e = c.courses.filter(x => x.p2e && x.entry && !used.has(x.id) && !ADVANCED.test(x.title) && (fits(x) || (S.journey && S.journey.course && x.id === S.journey.course.id)))
       .sort((p, q) => (S.journey && S.journey.course ? (q.id === S.journey.course.id) - (p.id === S.journey.course.id) : 0) || q.skills.filter(k => need[k]).length - p.skills.filter(k => need[k]).length || overlap(q) - overlap(p) || p.hours - q.hours)[0];
     if (p2e) { used.add(p2e.id); p2e.skills.forEach(k => { if (need[k]) covered.add(k); }); start = {kind:'start', item: p2e, more: true, status:'todo'}; }
   }
@@ -156,6 +197,9 @@ function buildPlan(){
     const scored = c.courses.filter(x => !used.has(x.id)).map(x => {
       const cov = x.skills.filter(k => need[k] && !covered.has(k));
       if (!cov.length) return null;
+      // A course that only covers a generic skill (communication, teamwork) must at least be on their topic;
+      // otherwise the spare slot goes to a job-ready course (CV, interviews) below, which helps everyone
+      if (cov.every(k => GENERIC.has(k)) && !topical(x) && overlap(x) === 0) return null;
       let s = cov.reduce((t, k) => t + need[k], 0) * 3;
       s += Math.min(2, overlap(x));
       if (x.sectors.includes(a.sector)) s += 1;
@@ -163,6 +207,11 @@ function buildPlan(){
       s += x.hours <= a.hours * 3 ? 1 : -1;
       if (a.data === 'low' && x.data > 1) s -= 1;
       s += aiBonus(x.id);
+      if (ADVANCED.test(x.title)) s -= 4;
+      if (topical(x)) s += 2;
+      if (ownTopic(x)) s += 2;   // about the work they already do
+      if (a.sector !== 'notsure' && !topical(x) && overlap(x) === 0) s -= 2;   // nothing to do with their sector or the openings
+      if (a.sector !== 'notsure' && !x.sectors.includes(a.sector) && !cov.some(k => !GENERIC.has(k))) s -= 2;   // only a generic skill, off-sector
       if (S.journey && S.journey.learnCourse && x.id === S.journey.learnCourse.id) s += 10;   // the course the shared Learning Plan names
       return {c: x, cov, score: s};
     }).filter(Boolean).sort((p, q) => q.score - p.score || p.c.hours - q.c.hours);
@@ -172,7 +221,7 @@ function buildPlan(){
     learnSteps.push({kind:'learn', item: pick.c, cov: pick.cov, more: scored.length > off + 1, status:'todo'});
   }
   // Spare Learn slots: job-ready skills (CV, interviews, finding work) help with every application
-  const JOB_READY = ['cv', 'interview', 'job-search', 'comms'];
+  const JOB_READY = ['cv', 'interview', 'job-search'];
   while (learnSteps.length < shape.learn) {
     const extra = c.courses.filter(x => !used.has(x.id) && x.skills.some(k => JOB_READY.includes(k) && !have.has(k)))
       .sort((p, q) => (q.p2e ? 1 : 0) - (p.p2e ? 1 : 0) || p.hours - q.hours)[0];
@@ -186,23 +235,32 @@ function buildPlan(){
   }
   // 5. Otherwise the Start step is an entry-level course, ideally a prerequisite of a Learn step, related to the goal
   const prereqs = learnSteps.map(s => s.item.prereq).filter(k => k && !have.has(k));
-  const startList = c.courses.filter(x => x.entry && !used.has(x.id) && !(x.skills.length && x.skills.every(k => have.has(k)))).map(x => {
+  // A course on skills they already have is skipped, except a Passport to Earning course on their topic: its certificate proves those skills
+  const certifies = x => x.p2e && (topical(x) || overlap(x) > 0);
+  const startList = c.courses.filter(x => x.entry && !used.has(x.id) && (certifies(x) || !(x.skills.length && x.skills.every(k => have.has(k))))).map(x => {
     let s = 0; const pre = x.skills.some(k => prereqs.includes(k));
     if (pre) s += 5;
     s += x.skills.filter(k => need[k] && !covered.has(k)).length * 2;
     if (x.sectors.includes(a.sector)) s += 2; else if (x.sectors.includes('all')) s += 1;
     s += x.hours <= a.hours * 3 ? 2 : -1;
-    if (x.p2e) s += 3;   // Start Here is meant to be a Passport to Earning course; prefer the real ones on Yoma
+    if (x.p2e && (onTarget(x) && (overlap(x) > 0 || topical(x)))) s += 3;   // Start Here is meant to be a P2E course, but only one that fits
+    if (topical(x)) s += 2;
+    if (ownTopic(x)) s += 2;
     s += Math.min(2, overlap(x));
     if (!pre && !relevant(x)) s -= 3;   // a short course that has nothing to do with the goal is not a good start
+    if (ADVANCED.test(x.title)) s -= 4;
     if (a.data === 'low' && x.data > 1) s -= 1;
     return {c: x, score: s, pre};
   }).sort((p, q) => q.score - p.score || p.c.hours - q.c.hours);
   if (!learnSteps.some(s => s.item.pseudo)) startList.push({c: PROFILE_STEP, score: -9, profile: true});
+  // Nothing left to start with (tiny catalogue): the "complete your profile" step moves from Learn to Start
+  if (!startList.length && !start) { const i = learnSteps.findIndex(s => s.item.pseudo); if (i >= 0) learnSteps.splice(i, 1); startList.push({c: PROFILE_STEP, score: -9, profile: true}); }
   if (!start) {
     const off = Math.max(0, (sw.start || 0) - (sw.start > 0 ? 1 : 0)), st0 = startList[Math.min(off, startList.length - 1)];
     start = {kind:'start', item: st0.c, pre: st0.pre, profile: st0.profile, more: startList.length > off + 1, status:'todo'};
   }
+  // "Apply after your courses" only makes sense when the plan has a real course before it
+  if (start.item.pseudo && learnSteps.every(s => s.item.pseudo)) applySteps.forEach(s => { if (s.group === 'later') s.item.title = t('applyTitleBest'); });
   const old = S.plan;
   const top = applySteps[0].items[0];
   S.plan = {steps: [start, ...learnSteps, ...applySteps], need, covered: [...covered], targets: tgt, weak: (scoreOf.get(top.id) ?? 0) < 5};

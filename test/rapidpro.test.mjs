@@ -40,7 +40,7 @@ test('a plan built over WhatsApp uses the same engine as the web app', async () 
   const j = await r.json();
   assert.match(j.plan_id, /^[A-Z2-9]{6}$/);
   assert.equal(j.steps, j.text_steps.length);
-  assert.ok(j.steps >= 4 && j.steps <= 5, 'steps ' + j.steps);
+  assert.ok(j.steps >= 3 && j.steps <= 5, 'steps ' + j.steps);
   assert.match(j.message, /Customer Care Agent in Lagos|Sales Representative in Lagos|Retail Assistant in Lagos/);
   assert.match(j.message, /Never pay to apply/);
   assert.ok(j.message.length < 4096, 'WhatsApp message too long');
@@ -50,7 +50,7 @@ test('a plan built over WhatsApp uses the same engine as the web app', async () 
 test('check-ins move through the plan and finish with the hand-off to SkillLens', async () => {
   const p = await (await post('/api/rapidpro/plan', { lang: 'en', age: '21', goal: 'job', sector: 'customer', state: 'lagos', hours: '4', data: 'some', size: '3' })).json();
   let r = await (await post('/api/rapidpro/checkin', { plan_id: p.plan_id, answer: '1' })).json();   // 1 = finished
-  assert.equal(r.step, 2); assert.equal(r.finished, false); assert.match(r.message, /Step 2/);
+  assert.equal(r.step, 2); assert.equal(r.finished, false); assert.match(r.message, /Next is:\n\n\*2\./);
   r = await (await post('/api/rapidpro/checkin', { plan_id: p.plan_id, answer: '2' })).json();       // 2 = still working
   assert.equal(r.step, 2);
   r = await (await post('/api/rapidpro/checkin', { plan_id: p.plan_id, answer: '1' })).json();
@@ -112,4 +112,10 @@ test('the flow only offers the Skills Backpack to 16 to 24 year olds, with FunDo
   assert.match(ask.actions[0].text, /Skills Backpack/);
   assert.match(ask.actions[0].text, /1️⃣ Yes, activate it\n2️⃣ Tell me more\n3️⃣ Not now/);
   assert.ok(f.nodes.some(n => n.actions && n.actions.some(a => a.type === 'call_webhook' && /\/api\/rapidpro\/backpack$/.test(a.url))));
+});
+
+test('RapidPro calls are not limited per address: every WhatsApp user arrives from the same RapidPro server', async () => {
+  // 150 calls from one address would pass the web limit of 120; they must all be served
+  const rs = await Promise.all(Array.from({ length: 150 }, () => post('/api/rapidpro/ask', { text: 'is it free?', lang: 'eng' })));
+  assert.ok(rs.every(r => r.status === 200), rs.map(r => r.status).filter(s => s !== 200).join(','));
 });

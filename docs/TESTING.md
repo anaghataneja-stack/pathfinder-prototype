@@ -1,11 +1,12 @@
 # Testing
 
-Last run: 13 November 2026, Node 22, Chromium (Playwright).
+Last run: 5 December 2026, Node 22, Chromium (Playwright).
 
 | Suite | Command | Result |
 |---|---|---|
-| Unit and API tests | `npm test` | **98 / 98 pass** (about 2 s) |
-| Browser scenarios | `npm run e2e` | **23 / 23 pass** |
+| Unit, API and WhatsApp-flow tests | `npm test` | **117 / 117 pass** (a few seconds) |
+| Browser scenarios | `npm run e2e` | **24 / 24 pass** |
+| WhatsApp flows in RapidPro's own engine (goflow v0.304.3) | `node flows/goflow-check.mjs ./pfcheck <url> <token>` | **All pass: 44 conversations, 100 / 100 steps and 168 / 168 branches of all 5 flows**, no inspection issues or engine errors (5 Dec 2026, live Yoma data). Setup in [RAPIDPRO.md](RAPIDPRO.md#checking-in-rapidpros-own-engine-goflow-every-step-and-branch) |
 | Live check, real Yoma API | `node sync.mjs` + the app | **Done 14 Nov 2026**: 5,171 real listings. Results and fixes [below](#live-check-real-yoma-14-november-2026) |
 | Live check, real Azure OpenAI | see [Live check](#live-check-run-this-before-the-demo) | **Not run yet.** Needs the team's Azure keys |
 
@@ -21,6 +22,9 @@ The automated tests use **mock** Yoma and Azure servers (`test/helpers/`) that c
 | Yoma sync (`sync.test.mjs`) | Paging through 230 results. Filtering to Nigeria and Worldwide. Mapping and informal signals. Change counts ("1 new, 1 closed"). Yoma down: saved copy kept. Yoma returns 0 listings: the catalogue isn't wiped. Corrupt cache plus Yoma down: bundled sample. AI enrichment failure keeps the rule tags. Next run time. Hourly retry after a failure |
 | AI layer (`ai.test.mjs`) | Azure URL and `api-key` header. Unknown skills dropped. Phone numbers never reach the AI. Fenced or prose-wrapped JSON parsed. Bad JSON falls back to rules. Timeout falls back within the time limit. One retry after a 500. No AI configured: no network calls. Plain-word answers: local match first, AI second, invalid AI value rejected. Reasons with promises ("guarantee") or invented numbers rejected. Listing tagging in batches survives a failed batch. Transcripts cleaned. Empty audio flagged |
 | Server (`server.test.mjs`) | Listings with source, gzip and ETag/304. Status. Personal details stripped on the route. 400 for bad input. 413 for oversized JSON and audio over 2 MB. 429 after 30 AI calls in 10 minutes. 404. Static files. Access code (401 without it, cookie after `?code=`) |
+| WhatsApp flows (`flow-sim.test.mjs`) | The exported RapidPro file is walked by `flows/simulate.mjs` against a real server, with real webhook calls. Covers the plan flow in English, Pidgin, Hausa and Yoruba (language switch, translated questions, skills line, fields saved, campaign group joined, Skills Backpack). Also: a question in the middle of the plan flow (answered, then the same menu again), the catch-all questions flow (answer, Yoma search, urgent route, server down), Backpack "Not now", the 15-year-old with and without a guardian, ages outside 15–24, no plan possible, check-ins to the end of the plan, report a listing, delete my data (fields cleared, group left, plan gone from the server) |
+| Typed questions (`answers.test.mjs`) | Common questions get the right reviewed answer in all four languages, with the right keyword for the channel (RESTART on the web, PLAN on WhatsApp). Searches find real listings and skip scams, closed and foreign-language ones. "Data entry jobs" is a search, not the data answer. A match on a broad word alone ("repair") doesn't count. The AI can only pick an existing answer or a search. The WhatsApp route handles answers, search links, HELP and the urgent route. Typed text is never stored |
+| WhatsApp webhooks (`rapidpro.test.mjs`) | Token required. Same engine as the web app. Message under WhatsApp's limit. Check-ins, Backpack, report, delete |
 | App text (`html.test.mjs`) | The app's skill list matches the server's. Every English message has a Hausa and Yoruba version. Placeholders such as `{date}` are kept in every translation |
 
 ## Browser scenarios (`e2e/scenarios.mjs`)
@@ -105,18 +109,40 @@ Run on 2,706 live opportunities and 2,312 courses. Fixed with tests:
 
 Still approximate: tags come from keyword rules, so some Learn picks are loosely related. Azure AI tagging during the daily sync, plus AI course re-ranking, is the planned fix once keys arrive.
 
+## WhatsApp flows and matching, checked on real Yoma data (5 December 2026)
+
+Run on 2,554 live opportunities and 2,319 courses. Six personas went through the WhatsApp plan webhook: hairdresser, phone repairer, farmer, shop worker, "not sure" online, and cook. Fixed, with tests:
+- **Three flow branches skipped their first node.** The under-16 "Backpack starts at 16" message, saving "Not now" on the contact, and the Backpack failure message were never reached. Found by the new flow runner.
+- **The check-in campaign would never have fired.** Contacts weren't added to its group. Now they join **Pathfinder users** when a plan is saved, and leave it on DELETE.
+- **DELETE and REPORT were promised in messages but had no flows.** Both flows and their webhooks were added.
+- **A "no plan possible" reply was saved as an empty plan.** Now the contact gets the server's message and a facilitator case is opened.
+- **Courses in French, Portuguese or Spanish** were offered. They are now flagged and left out.
+- **"Driving Quality Projects" counted as driving work.** The rule now needs real driving words.
+- **Off-topic openings:**
+  - pharmacy internships for a hairdresser;
+  - big employers' jobs pushed out by the "different organisations" rule;
+  - weak openings padding a group.
+
+  Openings now get a bonus when on the person's sector or own work, and groups are no longer padded with weak openings.
+- **Someone who already had the skills lost the Passport to Earning course**, and with it the hand-off to SkillLens. A P2E course on their topic now stays as Start Here, because its certificate proves those skills.
+- **"Apply after your courses" appeared with no courses.** It now says "Apply to one or more of these".
+- **Start Here now prefers courses about the person's own work.** For example, "Introduction to Salon Management" for a hairdresser, "Essentials of IT Technician Skills" for a phone repairer, and "Agricultural Science" for a farmer.
+
+Still approximate: some Learn picks are only loosely related, because the course tags come from keyword rules. Azure listing tagging is the fix once keys arrive.
+
 ## Open issues for the next sprint
 
 1. **Live check with real services hasn't been run here.** Run it with the team's Azure keys before the demo (below).
 2. **Hausa, Yoruba and Pidgin text needs native-speaker review.** It was written for the prototype. Keyword rules for Hausa and Yoruba are also first drafts.
 3. **Speech-to-text accuracy for Pidgin, Hausa and Yoruba is unmeasured.** Test with 10 to 20 real voice notes per language. People can always correct or type instead.
 4. **Yoma listings have no Nigerian state or minimum age.** In-person listings count as nationwide and the age check assumes 15+.
-5. **Small mixed-language bits for Hausa and Yoruba users:** opportunity type labels ("Job", "Learnership"), the message box placeholder and the tester controls are still in English.
-6. **Typing while Pathfinder is still "typing" is ignored.** The text stays in the box, so a fast typist may need to press Enter again.
-7. **Basic-phone mode is a simulation** in the browser. A real SMS/USSD gateway and guardian SMS codes are next sprint.
-8. **Facilitator handoffs and listing reports are only recorded on the phone.** They need a real queue (see [INTEGRATION.md](INTEGRATION.md)).
-9. Fixed since review (with tests): access-code guess limit and Secure cookie; work-history years kept; a courses-only Yoma reply rejected; plan reasons now time out at 3.5 s with no retry; skill summaries checked for promises.
-10. **The urgent-help message only lists 112.** GenU needs to add vetted Nigerian youth and mental-health helplines.
+5. **Not yet imported into a real RapidPro workspace.** The flows pass in goflow (RapidPro's engine) and in `flows/simulate.mjs`. The import, the channel and the campaign timing are only checked by a real workspace: import once into TextIt or the Yoma sandbox ([RAPIDPRO.md](RAPIDPRO.md)) before a demo.
+6. **Small mixed-language bits for Hausa and Yoruba users:** opportunity type labels ("Job", "Learnership"), the message box placeholder and the tester controls are still in English.
+7. **Typing while Pathfinder is still "typing" is ignored.** The text stays in the box, so a fast typist may need to press Enter again.
+8. **Basic-phone mode is a simulation** in the browser. A real SMS/USSD gateway and guardian SMS codes are next sprint.
+9. **Facilitator handoffs and listing reports go to the staff inbox (`/staff`) on the Pathfinder server.** They are not yet connected to GenU's own case system (see [INTEGRATION.md](INTEGRATION.md)).
+10. Fixed since review (with tests): access-code guess limit and Secure cookie; work-history years kept; a courses-only Yoma reply rejected; plan reasons now time out at 3.5 s with no retry; skill summaries checked for promises.
+11. **The urgent-help message only lists 112.** GenU needs to add vetted Nigerian youth and mental-health helplines.
 
 ## Live check (run this before the demo)
 

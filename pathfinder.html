@@ -251,7 +251,7 @@ footer{color:var(--muted);font-size:13px;max-width:80ch}
         <div class="rec-status" id="rec-status" aria-live="assertive" hidden></div>
         <form class="composer" id="composer" autocomplete="off">
           <button type="button" class="mic" id="mic" aria-label="Record a voice note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3" fill="none"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none"/></svg></button>
-          <input id="msg-input" placeholder="Type a number or message" aria-label="Message">
+          <input id="msg-input" placeholder="Reply, or ask a question" aria-label="Message">
           <button type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button>
         </form>
       </div>
@@ -292,6 +292,7 @@ footer{color:var(--muted);font-size:13px;max-width:80ch}
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="engine/plan-engine.js"></script>
+<script src="engine/answers.js"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -522,7 +523,7 @@ const T = {
   applied:"Great! I've marked it as Applied on your Yoma profile, so it doesn't get lost once you leave the site.",
   complete:"You've finished all 3 steps. Your plan and application are saved on Yoma. When you hear back, tell me and I'll help you plan what comes next.",
   handoff:"I've asked {fac} to message you within 2 working days. If you meet, it will be at the partner centre, never somewhere private. Your plan stays saved.",
-  fallback:"I work best with the buttons. Tap an option, or reply with its number.",
+  fallback:"I work best with the buttons. Tap an option, or reply with its number.", typeHere:"Reply, or ask a question",
   deleted:"Done. Your answers and plan have been deleted. Send Hi to start again.",
   bye:"Good luck! Send Hi any time to make a new plan.",
   rStart:"Recommended because it has no entry requirements and fits your {h} hours a week.",
@@ -622,7 +623,7 @@ const T = {
   applied:"Correct! I don mark am as Applied for your Yoma profile, so e no go lost when you comot the site.",
   complete:"You don finish all 3 steps. Your plan and application dey saved for Yoma. When you hear from them, tell me and I go help you plan the next thing.",
   handoff:"I don tell {fac} make dem message you inside 2 working days. If una meet, na for the partner centre, no be private place. Your plan still dey saved.",
-  fallback:"I sabi buttons pass. Tap one option, or send the number.",
+  fallback:"I sabi buttons pass. Tap one option, or send the number.", typeHere:"Reply, or ask question",
   deleted:"E don do. I don delete your answers and plan. Send Hi to start again.",
   bye:"Good luck! Send Hi anytime to make new plan.",
   rStart:"I pick am because e no need any requirement and e fit your {h} hours for one week.",
@@ -707,7 +708,7 @@ T.ha = {
   applied:"Madalla! Na yi masa alama Applied a bayananka na Yoma, don kada ya ɓace.",
   complete:"Ka gama dukkan matakai 3. Shirinka da neman da ka yi an ajiye su a Yoma. Idan ka ji amsa, faɗa min zan taimaka maka da shirin na gaba.",
   handoff:"Na roƙi {fac} su aika maka da saƙo cikin kwanakin aiki 2. Idan kun haɗu, zai kasance a cibiyar abokan hulɗa, ba a wuri na sirri ba. Shirinka yana nan a ajiye.",
-  fallback:"Na fi aiki da maɓallan. Danna zaɓi, ko aika lambarsa.", deleted:"An gama. An goge amsoshinka da shirinka. Aika Hi don sake farawa.",
+  fallback:"Na fi aiki da maɓallan. Danna zaɓi, ko aika lambarsa.", typeHere:"Amsa, ko ka yi tambaya", deleted:"An gama. An goge amsoshinka da shirinka. Aika Hi don sake farawa.",
   bye:"Allah ya taimaka! Aika Hi a kowane lokaci don yin sabon shiri.",
   rStart:"An ba da shawara saboda ba ya buƙatar wani sharaɗi kuma ya dace da awanninka {h} a mako.",
   rStartPre:"An ba da shawara saboda yana koyar da {skill}, wanda kake buƙata kafin Mataki na 2, kuma ba ya buƙatar sharaɗi.",
@@ -803,7 +804,7 @@ T.yo = {
   applied:"O ṣeun! Mo ti sàmì sí i pé o ti béèrè (Applied) lórí àkọọ́lẹ̀ Yoma rẹ, kí ó má baà sọnù.",
   complete:"O ti parí gbogbo ìgbésẹ̀ mẹ́ta. Ètò rẹ àti ìbéèrè rẹ wà ní ìpamọ́ lórí Yoma. Tí o bá gbọ́ èsì, sọ fún mi, màá sì ràn ọ́ lọ́wọ́ láti ṣètò ohun tó kàn.",
   handoff:"Mo ti ní kí {fac} fi ọ̀rọ̀ ránṣẹ́ sí ọ láàrin ọjọ́ iṣẹ́ méjì. Tí ẹ bá pàdé, yóò jẹ́ ní ibùdó alábàáṣiṣẹ́pọ̀, kì í ṣe ní ibi ìkọ̀kọ̀. Ètò rẹ ṣì wà ní ìpamọ́.",
-  fallback:"Mo ń ṣiṣẹ́ dáadáa jù pẹ̀lú àwọn bọ́tìnnì. Tẹ ọ̀kan, tàbí fi nọ́ńbà rẹ̀ ránṣẹ́.", deleted:"Ó ti parí. Mo ti pa ìdáhùn àti ètò rẹ rẹ́. Fi Hi ránṣẹ́ láti bẹ̀rẹ̀ lẹ́ẹ̀kansi.",
+  fallback:"Mo ń ṣiṣẹ́ dáadáa jù pẹ̀lú àwọn bọ́tìnnì. Tẹ ọ̀kan, tàbí fi nọ́ńbà rẹ̀ ránṣẹ́.", typeHere:"Dáhùn, tàbí béèrè ìbéèrè", deleted:"Ó ti parí. Mo ti pa ìdáhùn àti ètò rẹ rẹ́. Fi Hi ránṣẹ́ láti bẹ̀rẹ̀ lẹ́ẹ̀kansi.",
   bye:"Orí ire o! Fi Hi ránṣẹ́ nígbàkigbà láti ṣe ètò tuntun.",
   rStart:"A dámọ̀ràn rẹ̀ nítorí pé kò nílò ohun àkọ́kọ́ kankan, ó sì bá wákàtí {h} rẹ ní ọ̀sẹ̀ mu.",
   rStartPre:"A dámọ̀ràn rẹ̀ nítorí pé ó ń kọ́ni ní {skill}, èyí tí o nílò kí o tó dé Ìgbésẹ̀ 2, kò sì nílò ohun àkọ́kọ́ kankan.",
@@ -1640,6 +1641,7 @@ function shareLink(steps){
   return 'https://wa.me/?text=' + encodeURIComponent(text);
 }
 function renderChat(){
+  try { $('#msg-input').placeholder = t('typeHere'); } catch {}
   const el = $('#chat'); const sms = channel === 'sms';
   const hadFocus = el.contains(document.activeElement);
   let h = '';
@@ -1742,11 +1744,33 @@ $('#chat').addEventListener('click', e => {
     const [title, plat] = o.dataset.open.split('|'); toast(`In the live version this opens "${title}" on ${plat}. This is a sample listing.`);
   }
 });
+/* ---------- Typed questions: answered instead of "use the buttons" ---------- */
+// The shared answer bank (engine/answers.js) works offline. When it has nothing, the server's AI may pick one of the
+// same reviewed answers or turn the question into a search. Nothing typed is stored; only "answered / not answered" is counted.
+const askOpts = () => ({channel: 'web', catalogue: catalogue(), block: x => S.reported.includes(x.id)});
+const courseView = c => ({id: c.id, title: c.title, org: c.src, platform: c.src, link: c.link || '',
+  src: `${c.src}${c.hours ? ' · ' + t('hrs', {h: c.hours}) : ''}`, meta: c.p2e ? 'Passport to Earning' : t('openNow'), signals: [], inPerson: false, informal: false});
+async function answerTyped(v, p){
+  let r = PF_ANSWERS.find(v, S.lang, askOpts());
+  if (!r && SERVER.ai.chat) {
+    try {
+      const s = await api('/api/ai/ask', {text: v, lang: S.lang}, 8000);
+      if (s.topic) { const CAT = catalogue(), all = [...CAT.opps, ...CAT.courses]; r = {...s, items: (s.items || []).map(id => all.find(x => x.id === id)).filter(Boolean)}; }
+    } catch {}
+  }
+  track(r ? 'question_answered' : 'question_unanswered');
+  if (!r) await say(PF_ANSWERS.text(p ? 'menuMiss' : 'unknown', S.lang, 'web'));
+  else if (r.items && r.items.length) await say(r.text, {openings: r.items.map(r.kind === 'courses' ? courseView : openingView)});
+  else await say(r.text);
+  if (p) return ask(p.msg.text, p.options, p.handler, {grid: p.msg.grid});
+  if (S.saved && S.stage !== 'done') { S.awaitWeek = true; renderChat(); }
+}
 $('#composer').addEventListener('submit', e => {
   e.preventDefault();
   const inp = $('#msg-input'), v = inp.value.trim(); if (!v || busy) return; inp.value = '';
   const low = v.toLowerCase();
   if (low === 'restart') return start();
+  if (low === 'checkin' && S.saved && S.stage !== 'done' && !busy) { S.msgs.push({from:'user', text:v}); renderChat(); return nextWeek(); }
   if (low === 'delete') {
     gen++; pending = null; busy = false; clearSaved();
     track('deleted');
@@ -1757,16 +1781,14 @@ $('#composer').addEventListener('submit', e => {
   if (S.deleted && /^(hi|hello|hey)\b/.test(low)) return start();
   const rep = low.match(/^report\s*([1-3])$/);
   if (rep && S.plan) { S.msgs.push({from:'user', text:v}); renderChat(); return report(S.plan.steps[+rep[1] - 1].item.id); }
-  // Words that suggest someone is unsafe go straight to a person, not back to the buttons.
-  // Hausa and Yoruba terms are first drafts for native-speaker review. Matched without tone marks.
-  const URGENT = /suicid|kill myself|want to die|end my life|hurt myself|abus|rape|beat(ing)? me|hit(ting)? me|touch(ed|ing)? me|threaten|unsafe|not safe|in danger|dem dey beat me|i no dey safe|ba ?na cikin aminci|ina cikin hadari|ana duka|ana dukana|fyade|zan kashe kaina|ana min barazana|mi o wa lailewu|mo wa ninu ewu|won n lu mi|won lu mi|ifipabanilopo|fipa ba mi lo|mo fe pa ara mi|won n halẹ mo mi|won n hale mo mi/;
-  const nlow = low.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ɗ/g, 'd').replace(/ƙ/g, 'k').replace(/ɓ/g, 'b');
+  // Words that suggest someone is unsafe go straight to a person, not back to the buttons (list in engine/answers.js).
   const wantsHelp = /^(help|i need help|talk to a person|agent|human)$/.test(low);
-  if (URGENT.test(nlow) || wantsHelp) {
+  const isUrgent = PF_ANSWERS.urgent(v);
+  if (isUrgent || wantsHelp) {
     S.msgs.push({from:'user', text:v}); renderChat();
     const p = pending; if (p) { p.msg.answered = true; pending = null; }
     run((async () => {
-      await handoff(URGENT.test(nlow) ? 'Urgent: message suggests they may be unsafe' : 'Asked for help in the chat', URGENT.test(nlow));
+      await handoff(isUrgent ? 'Urgent: message suggests they may be unsafe' : 'Asked for help in the chat', isUrgent);
       if (p) await ask(p.msg.text, p.options, p.handler, {grid: p.msg.grid});
       else if (S.saved && S.stage !== 'done') { S.awaitWeek = true; renderChat(); }
     })());
@@ -1781,6 +1803,12 @@ $('#composer').addEventListener('submit', e => {
     const opts = pending.options, labels = o => [o.en, o.pcm, o.ha, o.yo].filter(Boolean).map(x => String(x).toLowerCase());
     let i = /^\d+$/.test(v) ? +v - 1 : opts.findIndex(o => labels(o).includes(low) || (low.length >= 3 && labels(o).some(l => l.startsWith(low))));
     if (i >= 0 && i < opts.length) return pick(i);
+    // A question ("is it free?", "what is P2E?", "tailoring jobs"): answer it, then ask the menu question again
+    if (PF_ANSWERS.find(v, S.lang, askOpts())) {
+      const p = pending; p.msg.answered = true; pending = null;
+      S.msgs.push({from:'user', text:v}); renderChat();
+      return run(answerTyped(v, p));
+    }
     // Plain words ("I fit do like 4 hours"): ask the AI which option they mean. Not before age and guardian checks.
     if (SERVER.ai.chat && S.age !== null && (S.age >= 18 || S.guardian)) {
       const p = pending, g = gen; p.msg.answered = true; pending = null;
@@ -1791,7 +1819,8 @@ $('#composer').addEventListener('submit', e => {
         if (g !== gen) return;
         S.msgs = S.msgs.filter(m => m.from !== 'typing'); busy = false;
         if (val !== null && p.options[val]) { sys(t('understood', {opt: lbl(p.options[val])})); renderAll(); return p.handler(p.options[val].v); }
-        await say(t(busyNow ? 'busy' : 'fallback')); return ask(p.msg.text, p.options, p.handler, {grid: p.msg.grid});
+        if (busyNow) { await say(t('busy')); return ask(p.msg.text, p.options, p.handler, {grid: p.msg.grid}); }
+        return answerTyped(v, p);
       })());
       return;
     }
@@ -1799,7 +1828,7 @@ $('#composer').addEventListener('submit', e => {
   S.msgs.push({from:'user', text:v}); renderChat();
   const p = pending;
   if (p) { p.msg.answered = true; pending = null; }
-  run(say(t('fallback')).then(() => p && ask(p.msg.text, p.options, p.handler, {grid: p.msg.grid})));
+  run(answerTyped(v, p));
 });
 $('#mic').addEventListener('click', () => {
   if (rec) return stopRecording();

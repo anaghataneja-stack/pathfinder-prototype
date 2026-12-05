@@ -10,7 +10,470 @@
       "type": "messaging",
       "revision": 1,
       "expire_after_minutes": 10080,
-      "localization": {},
+      "localization": {
+        "pcm": {
+          "67faf98c-9717-4c4a-aaff-2b40017ff087": {
+            "text": [
+              "Before we start: I go keep only your answers and your plan. Send DELETE anytime make I clear am.\n\nHow old you be? (Reply with number)"
+            ]
+          },
+          "c3de7d03-6e72-440b-a94c-21c807ac31a7": {
+            "text": [
+              "Tell me about work wey you dey do already, even if na small-small business (selling, phone repair, farm work, cooking, hair…). No put your name or phone number. Or send SKIP."
+            ]
+          },
+          "67c02216-5153-4293-ac32-488725fff000": {
+            "text": [
+              "Because you never reach 18, your parent or guardian must agree before I save anything. Your parent or guardian agree?\n\n1️⃣ Yes, dem agree\n2️⃣ Not yet"
+            ],
+            "quick_replies": [
+              "Yes, dem agree",
+              "Not yet"
+            ]
+          },
+          "ccf9374d-41d5-4bf3-a243-3aa65cfddb8c": {
+            "text": [
+              "Pathfinder na for young people wey dey 15 reach 24. Send PLAN to start again, or check all opportunities for Yoma."
+            ]
+          },
+          "d901a087-8058-413c-a7aa-565656a7d5db": {
+            "text": [
+              "No wahala. I never save anything. When dem agree, send PLAN make we start again."
+            ]
+          },
+          "e64d8fb8-f750-4f09-a584-ee93cff7be59": {
+            "text": [
+              "Wetin be your main goal now?\n\n1️⃣ Find work\n2️⃣ Make money now\n3️⃣ Learn new skill\n4️⃣ Start business\n5️⃣ I never sure"
+            ],
+            "quick_replies": [
+              "Find work",
+              "Make money now",
+              "Learn new skill",
+              "Start business",
+              "I never sure"
+            ]
+          },
+          "37758f38-f436-4ea5-a69b-da33b3e34853": {
+            "text": [
+              "Which kind work dey interest you?\n\n1️⃣ Digital & tech\n2️⃣ Customer service & sales\n3️⃣ Farm work & agribusiness\n4️⃣ Fashion & beauty\n5️⃣ I never decide"
+            ],
+            "quick_replies": [
+              "Digital & tech",
+              "Customer service & sales",
+              "Farm work & agribusiness",
+              "Fashion & beauty",
+              "I never decide"
+            ]
+          },
+          "824d97e1-8d9c-403e-a05d-f1764c91ed5d": {
+            "text": [
+              "Which state you dey?\n\n1️⃣ Lagos\n2️⃣ Kano\n3️⃣ FCT Abuja\n4️⃣ Oyo\n5️⃣ Rivers\n6️⃣ Another state\n7️⃣ Online only"
+            ],
+            "quick_replies": [
+              "Lagos",
+              "Kano",
+              "FCT Abuja",
+              "Oyo",
+              "Rivers",
+              "Another state",
+              "Online only"
+            ]
+          },
+          "dfd45c64-5c5a-449f-a664-f279c43ea8fb": {
+            "text": [
+              "How many hours for one week you fit put for this?\n\n1️⃣ 1–2 hours\n2️⃣ 3–5 hours\n3️⃣ 6–10 hours\n4️⃣ Pass 10 hours"
+            ],
+            "quick_replies": [
+              "1–2 hours",
+              "3–5 hours",
+              "6–10 hours",
+              "Pass 10 hours"
+            ]
+          },
+          "7ced5722-72ea-4c09-a15b-05e09dd23686": {
+            "text": [
+              "How much data you fit use for learning?\n\n1️⃣ Small (na text only)\n2️⃣ Small-small video\n3️⃣ Plenty"
+            ],
+            "quick_replies": [
+              "Small (na text only)",
+              "Small-small video",
+              "Plenty"
+            ]
+          },
+          "d2145ebc-a606-4720-aa08-53470f90a0a7": {
+            "text": [
+              "How big you want your plan?\n\n1️⃣ Small: 3 steps\n2️⃣ Bigger: 5 steps\n3️⃣ Full: 7 steps"
+            ],
+            "quick_replies": [
+              "Small: 3 steps",
+              "Bigger: 5 steps",
+              "Full: 7 steps"
+            ]
+          },
+          "cc36ef90-5618-461c-a12c-fd9c0808136b": {
+            "text": [
+              "@webhook.message\n\nI go check on you every week. Send CHECKIN anytime to tell me how far."
+            ]
+          },
+          "6a88963d-431b-4f26-a2a1-88d33fbdc395": {
+            "text": [
+              "🎒 You wan open your Skills Backpack?\n\nE dey keep the certificates you get, the skills you learn and your Pathfinder plan for one place, for your Youth Identity (YoID).\n\nYour information:\n🔒 Private\n🔒 Safe\n🔒 Nobody go see am unless you allow\n\n1️⃣ Yes, open am\n2️⃣ Tell me more\n3️⃣ Not now"
+            ],
+            "quick_replies": [
+              "Yes, open am",
+              "Tell me more",
+              "Not now"
+            ]
+          },
+          "26aec3f3-9213-4845-ac7f-538b3a6ff0c0": {
+            "text": [
+              "Your Skills Backpack go help you:\n✅ Keep your certificates safe, so you no go lose dem.\n✅ Show employers wetin you sabi, with skills from programmes wey people trust like FunDoo and Yoma.\n✅ Find learning and earning opportunities for yoma.world.\n🔒 Na you go decide if and when you share am.\n\nYou ready to open am?\n\n1️⃣ Yes, open am\n2️⃣ Not now"
+            ],
+            "quick_replies": [
+              "Yes, open am",
+              "Not now"
+            ]
+          },
+          "99e8676e-eea6-4ce5-a08d-8e387f79bc05": {
+            "text": [
+              "Next for your journey: @fields.pf_handoff."
+            ]
+          },
+          "bbe0f57b-3247-440e-ac5e-faf2196966c5": {
+            "text": [
+              "Skills Backpack for YoID na from 16 years, so your plan go stay for this chat for now."
+            ]
+          },
+          "1f62b899-d796-4389-a906-9b1d302cac8c": {
+            "text": [
+              "No wahala. Nothing go enter Skills Backpack. Your plan still dey for this chat."
+            ]
+          },
+          "43f9a266-3bb1-4574-a5f9-1b4224c5d730": {
+            "text": [
+              "Next for your journey: @fields.pf_handoff."
+            ]
+          },
+          "f888d589-00cd-4fbf-a742-2941203bec5e": {
+            "text": [
+              "Sorry, I no fit open your Skills Backpack now. Send PLAN later make we try again."
+            ]
+          },
+          "b7becbe5-16b2-435e-ae78-8f949cb121a2": {
+            "text": [
+              "Sorry, Pathfinder no fit build your plan now. Abeg send PLAN later make we try again."
+            ]
+          }
+        },
+        "hau": {
+          "67faf98c-9717-4c4a-aaff-2b40017ff087": {
+            "text": [
+              "Kafin mu fara: Ina ajiye amsoshinka da shirinka kawai. Aika DELETE a kowane lokaci don goge su.\n\nShekarunka nawa? (Amsa da lamba)"
+            ]
+          },
+          "c3de7d03-6e72-440b-a94c-21c807ac31a7": {
+            "text": [
+              "Faɗa min aikin da kake yi yanzu, ko da ba na ofis ba ne (sayarwa, gyaran waya, noma, girki, kitso…). Kada ka saka sunanka ko lambar wayarka. Ko aika SKIP."
+            ]
+          },
+          "67c02216-5153-4293-ac32-488725fff000": {
+            "text": [
+              "Saboda shekarunka ba su kai 18 ba, iyaye ko mai kula da kai dole su amince kafin in ajiye komai. Shin iyayenka ko mai kula da kai sun amince?\n\n1️⃣ Ee, sun amince\n2️⃣ Tukuna"
+            ],
+            "quick_replies": [
+              "Ee, sun amince",
+              "Tukuna"
+            ]
+          },
+          "ccf9374d-41d5-4bf3-a243-3aa65cfddb8c": {
+            "text": [
+              "Pathfinder na matasa ne masu shekaru 15 zuwa 24. Aika PLAN don sake farawa, ko ka duba duk damammaki a Yoma."
+            ]
+          },
+          "d901a087-8058-413c-a7aa-565656a7d5db": {
+            "text": [
+              "Ba komai. Ban ajiye komai ba. Idan sun amince, aika PLAN don sake farawa."
+            ]
+          },
+          "e64d8fb8-f750-4f09-a584-ee93cff7be59": {
+            "text": [
+              "Menene babban burinka yanzu?\n\n1️⃣ Samun aiki\n2️⃣ Samun kuɗi yanzu\n3️⃣ Koyon sabbin ƙwarewa\n4️⃣ Fara kasuwanci\n5️⃣ Ban tabbata ba"
+            ],
+            "quick_replies": [
+              "Samun aiki",
+              "Samun kuɗi yanzu",
+              "Koyon sabbin ƙwarewa",
+              "Fara kasuwanci",
+              "Ban tabbata ba"
+            ]
+          },
+          "37758f38-f436-4ea5-a69b-da33b3e34853": {
+            "text": [
+              "Wane irin aiki kake so?\n\n1️⃣ Fasahar zamani\n2️⃣ Hidimar abokan ciniki da tallace-tallace\n3️⃣ Noma da kasuwancin noma\n4️⃣ Kayan ado da kwalliya\n5️⃣ Ban tabbata ba tukuna"
+            ],
+            "quick_replies": [
+              "Fasahar zamani",
+              "Hidimar abokan ciniki da tallace-tallace",
+              "Noma da kasuwancin noma",
+              "Kayan ado da kwalliya",
+              "Ban tabbata ba tukuna"
+            ]
+          },
+          "824d97e1-8d9c-403e-a05d-f1764c91ed5d": {
+            "text": [
+              "A wace jiha kake zaune?\n\n1️⃣ Legas\n2️⃣ Kano\n3️⃣ FCT Abuja\n4️⃣ Oyo\n5️⃣ Rivers\n6️⃣ Wata jiha\n7️⃣ Ta intanet kawai"
+            ],
+            "quick_replies": [
+              "Legas",
+              "Kano",
+              "FCT Abuja",
+              "Oyo",
+              "Rivers",
+              "Wata jiha",
+              "Ta intanet kawai"
+            ]
+          },
+          "dfd45c64-5c5a-449f-a664-f279c43ea8fb": {
+            "text": [
+              "Awa nawa a mako za ka iya bayarwa?\n\n1️⃣ 1–2 awanni\n2️⃣ 3–5 awanni\n3️⃣ 6–10 awanni\n4️⃣ Fiye da 10"
+            ],
+            "quick_replies": [
+              "1–2 awanni",
+              "3–5 awanni",
+              "6–10 awanni",
+              "Fiye da 10"
+            ]
+          },
+          "7ced5722-72ea-4c09-a15b-05e09dd23686": {
+            "text": [
+              "Data nawa za ka iya amfani da ita don koyo?\n\n1️⃣ Kaɗan (rubutu kawai)\n2️⃣ Matsakaici (gajerun bidiyo)\n3️⃣ Mai yawa"
+            ],
+            "quick_replies": [
+              "Kaɗan (rubutu kawai)",
+              "Matsakaici (gajerun bidiyo)",
+              "Mai yawa"
+            ]
+          },
+          "d2145ebc-a606-4720-aa08-53470f90a0a7": {
+            "text": [
+              "Yaya girman shirin da kake so?\n\n1️⃣ Gajere: matakai 3\n2️⃣ Babba: matakai 5\n3️⃣ Cikakke: matakai 7"
+            ],
+            "quick_replies": [
+              "Gajere: matakai 3",
+              "Babba: matakai 5",
+              "Cikakke: matakai 7"
+            ]
+          },
+          "cc36ef90-5618-461c-a12c-fd9c0808136b": {
+            "text": [
+              "@webhook.message\n\nZan duba ka kowane mako. Aika CHECKIN a kowane lokaci don sanar da ni ci gabanka."
+            ]
+          },
+          "6a88963d-431b-4f26-a2a1-88d33fbdc395": {
+            "text": [
+              "🎒 Kana son buɗe Jakar Ƙwarewarka (Skills Backpack)?\n\nTana ajiye takardun shaidar da ka samu, ƙwarewar da ka koya da shirinka na Pathfinder a wuri ɗaya, a kan Shaidar Matasa (YoID).\n\nBayananka:\n🔒 Na sirri ne\n🔒 Suna da tsaro\n🔒 Ba a raba su sai da izininka\n\n1️⃣ Ee, buɗe ta\n2️⃣ Ƙara min bayani\n3️⃣ Ba yanzu ba"
+            ],
+            "quick_replies": [
+              "Ee, buɗe ta",
+              "Ƙara min bayani",
+              "Ba yanzu ba"
+            ]
+          },
+          "26aec3f3-9213-4845-ac7f-538b3a6ff0c0": {
+            "text": [
+              "Jakar Ƙwarewarka tana taimaka maka:\n✅ Adana takardun shaidarka lafiya, don kada su ɓace.\n✅ Nuna wa masu ɗaukar aiki abin da za ka iya, da ƙwarewa daga shirye-shirye amintattu kamar FunDoo da Yoma.\n✅ Samun damar koyo da samun kuɗi a yoma.world.\n🔒 Kai ne ke yanke shawarar lokacin da za ka raba ta.\n\nKa shirya ka buɗe ta?\n\n1️⃣ Ee, buɗe ta\n2️⃣ Ba yanzu ba"
+            ],
+            "quick_replies": [
+              "Ee, buɗe ta",
+              "Ba yanzu ba"
+            ]
+          },
+          "99e8676e-eea6-4ce5-a08d-8e387f79bc05": {
+            "text": [
+              "Na gaba a tafiyarka: @fields.pf_handoff."
+            ]
+          },
+          "bbe0f57b-3247-440e-ac5e-faf2196966c5": {
+            "text": [
+              "Jakar Ƙwarewa a YoID tana farawa daga shekara 16, don haka shirinka zai kasance a nan cikin wannan hira a yanzu."
+            ]
+          },
+          "1f62b899-d796-4389-a906-9b1d302cac8c": {
+            "text": [
+              "Ba komai. Ba abin da zai shiga Jakar Ƙwarewa. Shirinka yana nan a cikin wannan hira."
+            ]
+          },
+          "43f9a266-3bb1-4574-a5f9-1b4224c5d730": {
+            "text": [
+              "Na gaba a tafiyarka: @fields.pf_handoff."
+            ]
+          },
+          "f888d589-00cd-4fbf-a742-2941203bec5e": {
+            "text": [
+              "Yi haƙuri, ba zan iya buɗe Jakar Ƙwarewarka yanzu ba. Aika PLAN daga baya don sake gwadawa."
+            ]
+          },
+          "b7becbe5-16b2-435e-ae78-8f949cb121a2": {
+            "text": [
+              "Yi haƙuri, Pathfinder ba zai iya yin shirinka yanzu ba. Don Allah aika PLAN daga baya."
+            ]
+          }
+        },
+        "yor": {
+          "67faf98c-9717-4c4a-aaff-2b40017ff087": {
+            "text": [
+              "Kí a tó bẹ̀rẹ̀: ìdáhùn rẹ àti ètò rẹ nìkan ni mo máa fipamọ́. Fi DELETE ránṣẹ́ nígbàkigbà láti pa wọ́n rẹ́.\n\nỌmọ ọdún mélòó ni ọ́? (Fi nọ́ńbà dáhùn)"
+            ]
+          },
+          "c3de7d03-6e72-440b-a94c-21c807ac31a7": {
+            "text": [
+              "Sọ fún mi nípa iṣẹ́ tí o ń ṣe tẹ́lẹ̀, kódà bí kì í ṣe iṣẹ́ ọ́fíìsì (títà ọjà, títún fóònù ṣe, iṣẹ́ oko, sísè, irun…). Má ṣe kọ orúkọ rẹ tàbí nọ́ńbà fóònù rẹ. Tàbí fi SKIP ránṣẹ́."
+            ]
+          },
+          "67c02216-5153-4293-ac32-488725fff000": {
+            "text": [
+              "Nítorí pé o kò tíì pé ọmọ ọdún 18, òbí tàbí alágbàtọ́ rẹ gbọ́dọ̀ gbà kí n tó fi ohunkóhun pamọ́. Ṣé òbí tàbí alágbàtọ́ rẹ gbà?\n\n1️⃣ Bẹ́ẹ̀ ni, wọ́n gbà\n2️⃣ Kò tíì"
+            ],
+            "quick_replies": [
+              "Bẹ́ẹ̀ ni, wọ́n gbà",
+              "Kò tíì"
+            ]
+          },
+          "ccf9374d-41d5-4bf3-a243-3aa65cfddb8c": {
+            "text": [
+              "Pathfinder wà fún àwọn ọ̀dọ́ tí ọjọ́ orí wọn wà láàrin 15 sí 24. Fi PLAN ránṣẹ́ láti bẹ̀rẹ̀ lẹ́ẹ̀kansi, tàbí wo gbogbo àǹfààní lórí Yoma."
+            ]
+          },
+          "d901a087-8058-413c-a7aa-565656a7d5db": {
+            "text": [
+              "Kò burú. Mi ò fi nǹkan kan pamọ́. Tí wọ́n bá gbà, fi PLAN ránṣẹ́ láti bẹ̀rẹ̀ lẹ́ẹ̀kansi."
+            ]
+          },
+          "e64d8fb8-f750-4f09-a584-ee93cff7be59": {
+            "text": [
+              "Kí ni àfojúsùn rẹ pàtàkì báyìí?\n\n1️⃣ Rí iṣẹ́\n2️⃣ Rí owó báyìí\n3️⃣ Kọ́ ọgbọ́n tuntun\n4️⃣ Bẹ̀rẹ̀ òwò\n5️⃣ Mi ò dá mi lójú"
+            ],
+            "quick_replies": [
+              "Rí iṣẹ́",
+              "Rí owó báyìí",
+              "Kọ́ ọgbọ́n tuntun",
+              "Bẹ̀rẹ̀ òwò",
+              "Mi ò dá mi lójú"
+            ]
+          },
+          "37758f38-f436-4ea5-a69b-da33b3e34853": {
+            "text": [
+              "Irú iṣẹ́ wo ló wù ọ́?\n\n1️⃣ Ìmọ̀ ẹ̀rọ àti díjítà\n2️⃣ Iṣẹ́ oníbàárà àti títà ọjà\n3️⃣ Iṣẹ́ oko àti òwò oko\n4️⃣ Aṣọ àti ẹwà\n5️⃣ Mi ò tíì pinnu"
+            ],
+            "quick_replies": [
+              "Ìmọ̀ ẹ̀rọ àti díjítà",
+              "Iṣẹ́ oníbàárà àti títà ọjà",
+              "Iṣẹ́ oko àti òwò oko",
+              "Aṣọ àti ẹwà",
+              "Mi ò tíì pinnu"
+            ]
+          },
+          "824d97e1-8d9c-403e-a05d-f1764c91ed5d": {
+            "text": [
+              "Ìpínlẹ̀ wo lo ń gbé?\n\n1️⃣ Èkó\n2️⃣ Kano\n3️⃣ FCT Àbújá\n4️⃣ Ọ̀yọ́\n5️⃣ Rivers\n6️⃣ Ìpínlẹ̀ míràn\n7️⃣ Lórí ayélujára nìkan"
+            ],
+            "quick_replies": [
+              "Èkó",
+              "Kano",
+              "FCT Àbújá",
+              "Ọ̀yọ́",
+              "Rivers",
+              "Ìpínlẹ̀ míràn",
+              "Lórí ayélujára nìkan"
+            ]
+          },
+          "dfd45c64-5c5a-449f-a664-f279c43ea8fb": {
+            "text": [
+              "Wákàtí mélòó ní ọ̀sẹ̀ lo lè fi sí èyí?\n\n1️⃣ 1–2 wákàtí\n2️⃣ 3–5 wákàtí\n3️⃣ 6–10 wákàtí\n4️⃣ Ju 10 lọ"
+            ],
+            "quick_replies": [
+              "1–2 wákàtí",
+              "3–5 wákàtí",
+              "6–10 wákàtí",
+              "Ju 10 lọ"
+            ]
+          },
+          "7ced5722-72ea-4c09-a15b-05e09dd23686": {
+            "text": [
+              "Dátà mélòó lo lè lò fún kíkọ́ ẹ̀kọ́?\n\n1️⃣ Díẹ̀ (ọ̀rọ̀ nìkan)\n2️⃣ Díẹ̀díẹ̀ (fídíò kúkúrú)\n3️⃣ Púpọ̀"
+            ],
+            "quick_replies": [
+              "Díẹ̀ (ọ̀rọ̀ nìkan)",
+              "Díẹ̀díẹ̀ (fídíò kúkúrú)",
+              "Púpọ̀"
+            ]
+          },
+          "d2145ebc-a606-4720-aa08-53470f90a0a7": {
+            "text": [
+              "Báwo ni ètò tí o fẹ́ ṣe tóbi tó?\n\n1️⃣ Kúkúrú: ìgbésẹ̀ 3\n2️⃣ Tóbi: ìgbésẹ̀ 5\n3️⃣ Kíkún: ìgbésẹ̀ 7"
+            ],
+            "quick_replies": [
+              "Kúkúrú: ìgbésẹ̀ 3",
+              "Tóbi: ìgbésẹ̀ 5",
+              "Kíkún: ìgbésẹ̀ 7"
+            ]
+          },
+          "cc36ef90-5618-461c-a12c-fd9c0808136b": {
+            "text": [
+              "@webhook.message\n\nMàá máa bá ọ sọ̀rọ̀ lọ́sọ̀ọ̀sẹ̀. Fi CHECKIN ránṣẹ́ nígbàkigbà láti sọ bí o ṣe ń ṣe fún mi."
+            ]
+          },
+          "6a88963d-431b-4f26-a2a1-88d33fbdc395": {
+            "text": [
+              "🎒 Ṣé o fẹ́ ṣí Àpò Ọgbọ́n rẹ (Skills Backpack)?\n\nÓ ń tọ́jú àwọn ìwé-ẹ̀rí tí o gbà, ọgbọ́n tí o kọ́ àti ètò Pathfinder rẹ sí ibì kan, lórí Ìdánimọ̀ Ọ̀dọ́ rẹ (YoID).\n\nÌwífún rẹ:\n🔒 Jẹ́ àṣírí\n🔒 Wà láìléwu\n🔒 A kò ní pín in láìsí àṣẹ rẹ\n\n1️⃣ Bẹ́ẹ̀ ni, ṣí i\n2️⃣ Sọ fún mi sí i\n3️⃣ Kì í ṣe báyìí"
+            ],
+            "quick_replies": [
+              "Bẹ́ẹ̀ ni, ṣí i",
+              "Sọ fún mi sí i",
+              "Kì í ṣe báyìí"
+            ]
+          },
+          "26aec3f3-9213-4845-ac7f-538b3a6ff0c0": {
+            "text": [
+              "Àpò Ọgbọ́n rẹ ń ràn ọ́ lọ́wọ́ láti:\n✅ Tọ́jú àwọn ìwé-ẹ̀rí rẹ láìléwu, kí wọ́n má baà sọnù.\n✅ Fi ohun tí o lè ṣe han àwọn agbanisíṣẹ́, pẹ̀lú ọgbọ́n láti àwọn ètò tí a gbẹ́kẹ̀lé bíi FunDoo àti Yoma.\n✅ Rí àǹfààní ẹ̀kọ́ àti owó lórí yoma.world.\n🔒 Ìwọ ni o máa pinnu ìgbà tí o bá fẹ́ pín in.\n\nṢé o ti ṣetán láti ṣí i?\n\n1️⃣ Bẹ́ẹ̀ ni, ṣí i\n2️⃣ Kì í ṣe báyìí"
+            ],
+            "quick_replies": [
+              "Bẹ́ẹ̀ ni, ṣí i",
+              "Kì í ṣe báyìí"
+            ]
+          },
+          "99e8676e-eea6-4ce5-a08d-8e387f79bc05": {
+            "text": [
+              "Èyí tó kàn nínú ìrìn àjò rẹ: @fields.pf_handoff."
+            ]
+          },
+          "bbe0f57b-3247-440e-ac5e-faf2196966c5": {
+            "text": [
+              "Àpò Ọgbọ́n lórí YoID bẹ̀rẹ̀ láti ọmọ ọdún 16, nítorí náà ètò rẹ yóò wà nínú ìjíròrò yìí fún báyìí."
+            ]
+          },
+          "1f62b899-d796-4389-a906-9b1d302cac8c": {
+            "text": [
+              "Kò burú. Kò sí ohun tí yóò wọ Àpò Ọgbọ́n. Ètò rẹ ṣì wà nínú ìjíròrò yìí."
+            ]
+          },
+          "43f9a266-3bb1-4574-a5f9-1b4224c5d730": {
+            "text": [
+              "Èyí tó kàn nínú ìrìn àjò rẹ: @fields.pf_handoff."
+            ]
+          },
+          "f888d589-00cd-4fbf-a742-2941203bec5e": {
+            "text": [
+              "Má bínú, mi ò lè ṣí Àpò Ọgbọ́n rẹ báyìí. Fi PLAN ránṣẹ́ lẹ́yìn náà láti gbìyànjú lẹ́ẹ̀kansi."
+            ]
+          },
+          "b7becbe5-16b2-435e-ae78-8f949cb121a2": {
+            "text": [
+              "Má bínú, Pathfinder kò lè ṣe ètò rẹ báyìí. Jọ̀wọ́ fi PLAN ránṣẹ́ lẹ́yìn náà."
+            ]
+          }
+        }
+      },
       "nodes": [
         {
           "uuid": "6f086f08-7de0-4127-a6f7-ab8b879501bb",
@@ -110,23 +573,110 @@
           "exits": [
             {
               "uuid": "322e8d12-e08c-4fe6-afb5-f8ce1c11d778",
-              "destination_uuid": "c4cd7896-7219-4f10-ac95-711d961b35d4"
+              "destination_uuid": "6232b869-1cb6-4a5c-a532-117b9d9b6e30"
             },
             {
               "uuid": "27bbd006-ed8f-4f51-adc9-7fa1d01b52ca",
-              "destination_uuid": "c4cd7896-7219-4f10-ac95-711d961b35d4"
+              "destination_uuid": "6232b869-1cb6-4a5c-a532-117b9d9b6e30"
             },
             {
               "uuid": "4d3d98a5-c65a-4d1b-a92c-751607f3b9b1",
-              "destination_uuid": "c4cd7896-7219-4f10-ac95-711d961b35d4"
+              "destination_uuid": "6232b869-1cb6-4a5c-a532-117b9d9b6e30"
             },
             {
               "uuid": "05d56704-78cb-4e27-a886-1ad2af1c67c8",
-              "destination_uuid": "c4cd7896-7219-4f10-ac95-711d961b35d4"
+              "destination_uuid": "6232b869-1cb6-4a5c-a532-117b9d9b6e30"
             },
             {
               "uuid": "3f8c7599-c7f7-41c2-ab93-4fdede4e16ff",
+              "destination_uuid": "b59c69f2-13c8-4c76-adc0-95bfeba83cf1"
+            }
+          ]
+        },
+        {
+          "uuid": "b59c69f2-13c8-4c76-adc0-95bfeba83cf1",
+          "actions": [
+            {
+              "type": "call_webhook",
+              "uuid": "8a98be25-02b6-4f65-a014-1ba0f928468e",
+              "method": "POST",
+              "url": "@globals.pathfinder_url/api/rapidpro/ask",
+              "headers": {
+                "Content-Type": "application/json",
+                "Authorization": "Token @globals.pathfinder_token"
+              },
+              "body": "@(json(object(\"text\", input.text, \"lang\", contact.language, \"context\", \"menu\", \"plan_id\", fields.pf_plan_id)))",
+              "result_name": "asked"
+            }
+          ],
+          "router": {
+            "type": "switch",
+            "operand": "@results.asked.category",
+            "default_category_uuid": "bf04d2eb-3ed5-4156-acc0-7bbf9478b364",
+            "categories": [
+              {
+                "uuid": "111b1076-7d8f-4c89-aded-e32781d1db2d",
+                "name": "Success",
+                "exit_uuid": "48e12dfb-f26a-40ee-a8fb-769680ed447f"
+              },
+              {
+                "uuid": "bf04d2eb-3ed5-4156-acc0-7bbf9478b364",
+                "name": "Failure",
+                "exit_uuid": "dfc7e007-bda6-4849-a4c7-b73787b7aa92"
+              }
+            ],
+            "cases": [
+              {
+                "uuid": "78acf943-a5c9-41ce-a513-b171d05e215b",
+                "type": "has_only_text",
+                "arguments": [
+                  "Success"
+                ],
+                "category_uuid": "111b1076-7d8f-4c89-aded-e32781d1db2d"
+              }
+            ]
+          },
+          "exits": [
+            {
+              "uuid": "48e12dfb-f26a-40ee-a8fb-769680ed447f",
+              "destination_uuid": "53b75676-6ecf-46f7-a2fb-904a21f6ee89"
+            },
+            {
+              "uuid": "dfc7e007-bda6-4849-a4c7-b73787b7aa92",
               "destination_uuid": "6f086f08-7de0-4127-a6f7-ab8b879501bb"
+            }
+          ]
+        },
+        {
+          "uuid": "53b75676-6ecf-46f7-a2fb-904a21f6ee89",
+          "actions": [
+            {
+              "type": "send_msg",
+              "uuid": "aa8480ed-7052-4dd9-adc8-37a1a241bf64",
+              "text": "@webhook.message",
+              "quick_replies": []
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "8ef55700-3476-45b8-ab28-208b090c16cb",
+              "destination_uuid": "6f086f08-7de0-4127-a6f7-ab8b879501bb"
+            }
+          ]
+        },
+        {
+          "uuid": "6232b869-1cb6-4a5c-a532-117b9d9b6e30",
+          "actions": [
+            {
+              "uuid": "a1bfd964-47dc-4289-a7f9-5c13fa643eee",
+              "type": "set_contact_language",
+              "language": "@(if(results.lang.category = \"ha\", \"hau\", if(results.lang.category = \"yo\", \"yor\", if(results.lang.category = \"pcm\", \"pcm\", \"eng\"))))"
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "0f7ec776-1064-4771-a651-3d3800e9b1ab",
+              "destination_uuid": "c4cd7896-7219-4f10-ac95-711d961b35d4"
             }
           ]
         },
@@ -356,6 +906,77 @@
             },
             {
               "uuid": "918beca6-9293-45ef-a682-2f7d501c8336",
+              "destination_uuid": "0bbfb627-6fb7-43c8-a2a3-fe6cbda1c8ed"
+            }
+          ]
+        },
+        {
+          "uuid": "0bbfb627-6fb7-43c8-a2a3-fe6cbda1c8ed",
+          "actions": [
+            {
+              "type": "call_webhook",
+              "uuid": "6ba850d9-c5c8-458b-adb4-be21513c4cc6",
+              "method": "POST",
+              "url": "@globals.pathfinder_url/api/rapidpro/ask",
+              "headers": {
+                "Content-Type": "application/json",
+                "Authorization": "Token @globals.pathfinder_token"
+              },
+              "body": "@(json(object(\"text\", input.text, \"lang\", contact.language, \"context\", \"menu\", \"plan_id\", fields.pf_plan_id)))",
+              "result_name": "asked"
+            }
+          ],
+          "router": {
+            "type": "switch",
+            "operand": "@results.asked.category",
+            "default_category_uuid": "49c9397c-0588-4811-afe7-256672ad2dcc",
+            "categories": [
+              {
+                "uuid": "3cd413e7-bf7e-4c9b-ad85-7c03bb7a38c5",
+                "name": "Success",
+                "exit_uuid": "828a2893-2d3b-483b-a5e0-df1f719eb65a"
+              },
+              {
+                "uuid": "49c9397c-0588-4811-afe7-256672ad2dcc",
+                "name": "Failure",
+                "exit_uuid": "9c9d2840-75a9-4faa-a91c-178c4b104908"
+              }
+            ],
+            "cases": [
+              {
+                "uuid": "ca5ee249-01d4-43c8-ae14-91ff1c49819a",
+                "type": "has_only_text",
+                "arguments": [
+                  "Success"
+                ],
+                "category_uuid": "3cd413e7-bf7e-4c9b-ad85-7c03bb7a38c5"
+              }
+            ]
+          },
+          "exits": [
+            {
+              "uuid": "828a2893-2d3b-483b-a5e0-df1f719eb65a",
+              "destination_uuid": "28571c0b-0586-4d52-a4dc-41fc47edc36f"
+            },
+            {
+              "uuid": "9c9d2840-75a9-4faa-a91c-178c4b104908",
+              "destination_uuid": "7f893a56-7cc6-41ee-acd8-fc19ea60ad21"
+            }
+          ]
+        },
+        {
+          "uuid": "28571c0b-0586-4d52-a4dc-41fc47edc36f",
+          "actions": [
+            {
+              "type": "send_msg",
+              "uuid": "722075c6-eb01-4d53-af02-3e017865a6ba",
+              "text": "@webhook.message",
+              "quick_replies": []
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "bf25b403-e490-464d-a758-e25c50cf37db",
               "destination_uuid": "7f893a56-7cc6-41ee-acd8-fc19ea60ad21"
             }
           ]
@@ -526,6 +1147,77 @@
             },
             {
               "uuid": "fe418d27-44a6-452e-a421-bf8332d42608",
+              "destination_uuid": "775c184a-622a-45d9-a5dd-a737522662cb"
+            }
+          ]
+        },
+        {
+          "uuid": "775c184a-622a-45d9-a5dd-a737522662cb",
+          "actions": [
+            {
+              "type": "call_webhook",
+              "uuid": "a072ad82-58e5-4767-a91f-69c0eb1f9e82",
+              "method": "POST",
+              "url": "@globals.pathfinder_url/api/rapidpro/ask",
+              "headers": {
+                "Content-Type": "application/json",
+                "Authorization": "Token @globals.pathfinder_token"
+              },
+              "body": "@(json(object(\"text\", input.text, \"lang\", contact.language, \"context\", \"menu\", \"plan_id\", fields.pf_plan_id)))",
+              "result_name": "asked"
+            }
+          ],
+          "router": {
+            "type": "switch",
+            "operand": "@results.asked.category",
+            "default_category_uuid": "39ff29e0-661a-4b6d-a494-3db9e0625eff",
+            "categories": [
+              {
+                "uuid": "498e38ef-88ee-4422-a1d6-6eb8e5a3e809",
+                "name": "Success",
+                "exit_uuid": "d762fbeb-6e4a-440e-ac31-f9b40bd3291d"
+              },
+              {
+                "uuid": "39ff29e0-661a-4b6d-a494-3db9e0625eff",
+                "name": "Failure",
+                "exit_uuid": "ff0624f5-46c1-4dba-afae-f735fc4f9b6c"
+              }
+            ],
+            "cases": [
+              {
+                "uuid": "9063e024-7613-46e6-a75d-46a5b9b4fddb",
+                "type": "has_only_text",
+                "arguments": [
+                  "Success"
+                ],
+                "category_uuid": "498e38ef-88ee-4422-a1d6-6eb8e5a3e809"
+              }
+            ]
+          },
+          "exits": [
+            {
+              "uuid": "d762fbeb-6e4a-440e-ac31-f9b40bd3291d",
+              "destination_uuid": "49d5fc02-12a0-4bea-a2b3-b1b34a556aab"
+            },
+            {
+              "uuid": "ff0624f5-46c1-4dba-afae-f735fc4f9b6c",
+              "destination_uuid": "eca51726-ebd6-4f9d-ac88-345e66e7a78a"
+            }
+          ]
+        },
+        {
+          "uuid": "49d5fc02-12a0-4bea-a2b3-b1b34a556aab",
+          "actions": [
+            {
+              "type": "send_msg",
+              "uuid": "c78cfb03-95a3-426d-a19a-ac442dc456f0",
+              "text": "@webhook.message",
+              "quick_replies": []
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "e5d132a3-d2b9-4bb7-a683-1acc06137898",
               "destination_uuid": "eca51726-ebd6-4f9d-ac88-345e66e7a78a"
             }
           ]
@@ -662,6 +1354,77 @@
             },
             {
               "uuid": "51d78768-ddfa-4b95-a60a-7dfced26b6f9",
+              "destination_uuid": "f53b80cb-e3d4-400e-ad70-5cf537e8834a"
+            }
+          ]
+        },
+        {
+          "uuid": "f53b80cb-e3d4-400e-ad70-5cf537e8834a",
+          "actions": [
+            {
+              "type": "call_webhook",
+              "uuid": "afde2aef-a205-4f87-ac4f-1e40aa8aaa18",
+              "method": "POST",
+              "url": "@globals.pathfinder_url/api/rapidpro/ask",
+              "headers": {
+                "Content-Type": "application/json",
+                "Authorization": "Token @globals.pathfinder_token"
+              },
+              "body": "@(json(object(\"text\", input.text, \"lang\", contact.language, \"context\", \"menu\", \"plan_id\", fields.pf_plan_id)))",
+              "result_name": "asked"
+            }
+          ],
+          "router": {
+            "type": "switch",
+            "operand": "@results.asked.category",
+            "default_category_uuid": "5dc4fad1-8342-4dc1-a04a-1929a251a1d8",
+            "categories": [
+              {
+                "uuid": "9bee4eb5-21cb-4bd2-a332-0d91a3f3f092",
+                "name": "Success",
+                "exit_uuid": "b5543b5e-f6f3-4545-a01d-a3f8649e5454"
+              },
+              {
+                "uuid": "5dc4fad1-8342-4dc1-a04a-1929a251a1d8",
+                "name": "Failure",
+                "exit_uuid": "7dfbb45e-31ec-4049-ad59-13d6ba423dd8"
+              }
+            ],
+            "cases": [
+              {
+                "uuid": "992b1323-0146-450c-a92f-d100b97b6d09",
+                "type": "has_only_text",
+                "arguments": [
+                  "Success"
+                ],
+                "category_uuid": "9bee4eb5-21cb-4bd2-a332-0d91a3f3f092"
+              }
+            ]
+          },
+          "exits": [
+            {
+              "uuid": "b5543b5e-f6f3-4545-a01d-a3f8649e5454",
+              "destination_uuid": "1ef8308a-2455-43d9-addf-e0df8b76153c"
+            },
+            {
+              "uuid": "7dfbb45e-31ec-4049-ad59-13d6ba423dd8",
+              "destination_uuid": "648b2ce8-3d55-4916-a411-a1ca22932f15"
+            }
+          ]
+        },
+        {
+          "uuid": "1ef8308a-2455-43d9-addf-e0df8b76153c",
+          "actions": [
+            {
+              "type": "send_msg",
+              "uuid": "98b81917-dd18-485a-a5bb-741f93ebef95",
+              "text": "@webhook.message",
+              "quick_replies": []
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "6c821773-c8e9-40a5-a2f1-6a50a9329f39",
               "destination_uuid": "648b2ce8-3d55-4916-a411-a1ca22932f15"
             }
           ]
@@ -834,6 +1597,77 @@
             },
             {
               "uuid": "1e717b7f-6595-49da-a5b7-4b9caa33511d",
+              "destination_uuid": "4149663a-ad3d-4fff-a22d-8f431f82eb68"
+            }
+          ]
+        },
+        {
+          "uuid": "4149663a-ad3d-4fff-a22d-8f431f82eb68",
+          "actions": [
+            {
+              "type": "call_webhook",
+              "uuid": "32e8db5e-ca56-4fc0-a85d-c48adb0be0f7",
+              "method": "POST",
+              "url": "@globals.pathfinder_url/api/rapidpro/ask",
+              "headers": {
+                "Content-Type": "application/json",
+                "Authorization": "Token @globals.pathfinder_token"
+              },
+              "body": "@(json(object(\"text\", input.text, \"lang\", contact.language, \"context\", \"menu\", \"plan_id\", fields.pf_plan_id)))",
+              "result_name": "asked"
+            }
+          ],
+          "router": {
+            "type": "switch",
+            "operand": "@results.asked.category",
+            "default_category_uuid": "5726a069-520c-4750-a38a-15bca3fdca87",
+            "categories": [
+              {
+                "uuid": "a176344b-c7d1-41cc-a28e-d7dafa1c3c35",
+                "name": "Success",
+                "exit_uuid": "190532ce-b61c-4b44-a523-5b8b84ee3749"
+              },
+              {
+                "uuid": "5726a069-520c-4750-a38a-15bca3fdca87",
+                "name": "Failure",
+                "exit_uuid": "d78bce2e-7e4d-4a81-a92e-dd919b44315c"
+              }
+            ],
+            "cases": [
+              {
+                "uuid": "74e7bbbd-9f28-4eb4-a9d5-21c8feeace17",
+                "type": "has_only_text",
+                "arguments": [
+                  "Success"
+                ],
+                "category_uuid": "a176344b-c7d1-41cc-a28e-d7dafa1c3c35"
+              }
+            ]
+          },
+          "exits": [
+            {
+              "uuid": "190532ce-b61c-4b44-a523-5b8b84ee3749",
+              "destination_uuid": "1fd52410-cd2b-464e-a614-1c700682485f"
+            },
+            {
+              "uuid": "d78bce2e-7e4d-4a81-a92e-dd919b44315c",
+              "destination_uuid": "fe417dfc-76f3-4d24-a05a-26c3e3d54d73"
+            }
+          ]
+        },
+        {
+          "uuid": "1fd52410-cd2b-464e-a614-1c700682485f",
+          "actions": [
+            {
+              "type": "send_msg",
+              "uuid": "bc4fd397-87fa-43d2-a5c1-c90cdc3e0bdf",
+              "text": "@webhook.message",
+              "quick_replies": []
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "e84ab109-dce3-4144-ae71-dfe1ca373ccd",
               "destination_uuid": "fe417dfc-76f3-4d24-a05a-26c3e3d54d73"
             }
           ]
@@ -903,7 +1737,7 @@
                 "uuid": "86f5bf76-7dc3-465a-a214-f5010b34e290",
                 "type": "has_any_word",
                 "arguments": [
-                  "1 2"
+                  "1"
                 ],
                 "category_uuid": "643041ba-efac-497f-a285-314116adbc15"
               },
@@ -911,7 +1745,7 @@
                 "uuid": "6194a796-a4a0-4a14-a387-3f413ab5ddff",
                 "type": "has_any_word",
                 "arguments": [
-                  "2 4"
+                  "2"
                 ],
                 "category_uuid": "efa3e799-262e-437d-ace2-b34ec8150e5e"
               },
@@ -919,7 +1753,7 @@
                 "uuid": "b8967a55-abcb-4429-a8c5-01747874e9a9",
                 "type": "has_any_word",
                 "arguments": [
-                  "3 8"
+                  "3"
                 ],
                 "category_uuid": "c287a017-7ba8-4c6b-a9d3-acf69ed640ea"
               },
@@ -927,7 +1761,7 @@
                 "uuid": "1e488b19-aa76-4444-a7c6-9d0648fe62ba",
                 "type": "has_any_word",
                 "arguments": [
-                  "4 12"
+                  "4"
                 ],
                 "category_uuid": "c7d9479d-d383-485e-a284-3a93df83c890"
               }
@@ -952,6 +1786,77 @@
             },
             {
               "uuid": "0966619c-4298-4402-a02b-2ce33905c53e",
+              "destination_uuid": "7e6eb1cc-0be1-47bc-a1a2-27aa19dd8fbe"
+            }
+          ]
+        },
+        {
+          "uuid": "7e6eb1cc-0be1-47bc-a1a2-27aa19dd8fbe",
+          "actions": [
+            {
+              "type": "call_webhook",
+              "uuid": "5268279a-da9f-4636-aced-85af697c576b",
+              "method": "POST",
+              "url": "@globals.pathfinder_url/api/rapidpro/ask",
+              "headers": {
+                "Content-Type": "application/json",
+                "Authorization": "Token @globals.pathfinder_token"
+              },
+              "body": "@(json(object(\"text\", input.text, \"lang\", contact.language, \"context\", \"menu\", \"plan_id\", fields.pf_plan_id)))",
+              "result_name": "asked"
+            }
+          ],
+          "router": {
+            "type": "switch",
+            "operand": "@results.asked.category",
+            "default_category_uuid": "b3657c49-e00a-4d0a-a243-7f8e8f927ecc",
+            "categories": [
+              {
+                "uuid": "1eeaf792-92c6-4ab2-aa41-7dc96c74a14e",
+                "name": "Success",
+                "exit_uuid": "a0892e59-1e11-46f4-a71f-1c5e4a8071ba"
+              },
+              {
+                "uuid": "b3657c49-e00a-4d0a-a243-7f8e8f927ecc",
+                "name": "Failure",
+                "exit_uuid": "56a099a7-c093-47d2-a0e2-32461dfb3af3"
+              }
+            ],
+            "cases": [
+              {
+                "uuid": "2b1b15ce-dca5-4a57-a8cf-8b310cfa87ae",
+                "type": "has_only_text",
+                "arguments": [
+                  "Success"
+                ],
+                "category_uuid": "1eeaf792-92c6-4ab2-aa41-7dc96c74a14e"
+              }
+            ]
+          },
+          "exits": [
+            {
+              "uuid": "a0892e59-1e11-46f4-a71f-1c5e4a8071ba",
+              "destination_uuid": "69d4a5c8-8914-43c7-ae38-0f731155f4b9"
+            },
+            {
+              "uuid": "56a099a7-c093-47d2-a0e2-32461dfb3af3",
+              "destination_uuid": "60a9e5ba-9ed7-4073-a5f3-fefc8ae964d6"
+            }
+          ]
+        },
+        {
+          "uuid": "69d4a5c8-8914-43c7-ae38-0f731155f4b9",
+          "actions": [
+            {
+              "type": "send_msg",
+              "uuid": "d3455eda-849f-4128-a29b-1495b6b0e25d",
+              "text": "@webhook.message",
+              "quick_replies": []
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "8c0b2f9a-8f95-4dfb-acc0-a360161a1f11",
               "destination_uuid": "60a9e5ba-9ed7-4073-a5f3-fefc8ae964d6"
             }
           ]
@@ -1052,6 +1957,77 @@
             },
             {
               "uuid": "52e73c1a-f1b9-4acd-a384-1f0ce44e1517",
+              "destination_uuid": "c6abf35f-f541-4b23-a485-974d9ee51db1"
+            }
+          ]
+        },
+        {
+          "uuid": "c6abf35f-f541-4b23-a485-974d9ee51db1",
+          "actions": [
+            {
+              "type": "call_webhook",
+              "uuid": "10820312-5e41-425e-a39f-40bf222b0ff7",
+              "method": "POST",
+              "url": "@globals.pathfinder_url/api/rapidpro/ask",
+              "headers": {
+                "Content-Type": "application/json",
+                "Authorization": "Token @globals.pathfinder_token"
+              },
+              "body": "@(json(object(\"text\", input.text, \"lang\", contact.language, \"context\", \"menu\", \"plan_id\", fields.pf_plan_id)))",
+              "result_name": "asked"
+            }
+          ],
+          "router": {
+            "type": "switch",
+            "operand": "@results.asked.category",
+            "default_category_uuid": "b004e547-edf1-4e7b-a570-5275f5b89192",
+            "categories": [
+              {
+                "uuid": "3f2bd608-0ee1-4b10-a87b-4c0722e12ecf",
+                "name": "Success",
+                "exit_uuid": "d48f5ad5-f219-4ed5-a94a-3a2f2ce6ebff"
+              },
+              {
+                "uuid": "b004e547-edf1-4e7b-a570-5275f5b89192",
+                "name": "Failure",
+                "exit_uuid": "cc9b843a-ddcc-490f-a778-18555d987a31"
+              }
+            ],
+            "cases": [
+              {
+                "uuid": "f516cbb6-653b-4c8c-a2df-0335a7922778",
+                "type": "has_only_text",
+                "arguments": [
+                  "Success"
+                ],
+                "category_uuid": "3f2bd608-0ee1-4b10-a87b-4c0722e12ecf"
+              }
+            ]
+          },
+          "exits": [
+            {
+              "uuid": "d48f5ad5-f219-4ed5-a94a-3a2f2ce6ebff",
+              "destination_uuid": "151e1144-2b50-4253-afbf-d40fe3562467"
+            },
+            {
+              "uuid": "cc9b843a-ddcc-490f-a778-18555d987a31",
+              "destination_uuid": "431999d7-a1ef-4e62-a8a6-82f57065ea49"
+            }
+          ]
+        },
+        {
+          "uuid": "151e1144-2b50-4253-afbf-d40fe3562467",
+          "actions": [
+            {
+              "type": "send_msg",
+              "uuid": "862fae26-76cc-4092-a31c-80f9334de7b7",
+              "text": "@webhook.message",
+              "quick_replies": []
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "cbe58ab4-19a6-4bf8-af76-30569d1ace30",
               "destination_uuid": "431999d7-a1ef-4e62-a8a6-82f57065ea49"
             }
           ]
@@ -1152,6 +2128,77 @@
             },
             {
               "uuid": "dff3095b-9582-457b-a83e-73ae71caa007",
+              "destination_uuid": "7e64dfc9-7067-4b2f-a71d-decbb4608def"
+            }
+          ]
+        },
+        {
+          "uuid": "7e64dfc9-7067-4b2f-a71d-decbb4608def",
+          "actions": [
+            {
+              "type": "call_webhook",
+              "uuid": "6a87a7fd-fa2e-4e19-ab00-fc12f028f9fb",
+              "method": "POST",
+              "url": "@globals.pathfinder_url/api/rapidpro/ask",
+              "headers": {
+                "Content-Type": "application/json",
+                "Authorization": "Token @globals.pathfinder_token"
+              },
+              "body": "@(json(object(\"text\", input.text, \"lang\", contact.language, \"context\", \"menu\", \"plan_id\", fields.pf_plan_id)))",
+              "result_name": "asked"
+            }
+          ],
+          "router": {
+            "type": "switch",
+            "operand": "@results.asked.category",
+            "default_category_uuid": "ceeef0bb-7d64-43cc-ab78-292330abe595",
+            "categories": [
+              {
+                "uuid": "3e376214-f4a3-4bff-a8bb-cc10e012948e",
+                "name": "Success",
+                "exit_uuid": "0e569249-84cc-4a5f-a2be-1c2ff9427187"
+              },
+              {
+                "uuid": "ceeef0bb-7d64-43cc-ab78-292330abe595",
+                "name": "Failure",
+                "exit_uuid": "f4c962c2-6253-4505-adeb-f8bf8295624e"
+              }
+            ],
+            "cases": [
+              {
+                "uuid": "e08ae104-a066-4461-a03c-b97e5aa5e4ca",
+                "type": "has_only_text",
+                "arguments": [
+                  "Success"
+                ],
+                "category_uuid": "3e376214-f4a3-4bff-a8bb-cc10e012948e"
+              }
+            ]
+          },
+          "exits": [
+            {
+              "uuid": "0e569249-84cc-4a5f-a2be-1c2ff9427187",
+              "destination_uuid": "e5eb400d-632b-4cfe-acff-b2b4191d0e90"
+            },
+            {
+              "uuid": "f4c962c2-6253-4505-adeb-f8bf8295624e",
+              "destination_uuid": "e6a9daa8-00da-4a94-a016-42b35d34b736"
+            }
+          ]
+        },
+        {
+          "uuid": "e5eb400d-632b-4cfe-acff-b2b4191d0e90",
+          "actions": [
+            {
+              "type": "send_msg",
+              "uuid": "df3ee528-1ef9-45ec-afd8-ed3e257e207c",
+              "text": "@webhook.message",
+              "quick_replies": []
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "0bfbe797-9e74-4ed1-aceb-889b67d98b28",
               "destination_uuid": "e6a9daa8-00da-4a94-a016-42b35d34b736"
             }
           ]
@@ -1202,11 +2249,52 @@
           "exits": [
             {
               "uuid": "78a10352-69ce-4a59-a474-ecf5e4612325",
-              "destination_uuid": "0e9bb5d6-3f66-419a-a309-3d6d081822dd"
+              "destination_uuid": "ae61b804-0854-4b02-a2cc-6345046cb859"
             },
             {
               "uuid": "82056b51-9841-435f-a26e-be9c0ca9ff36",
               "destination_uuid": "a2a5b003-2faa-4ccf-a33d-f4f14f06cbf7"
+            }
+          ]
+        },
+        {
+          "uuid": "ae61b804-0854-4b02-a2cc-6345046cb859",
+          "actions": [],
+          "router": {
+            "type": "switch",
+            "operand": "@webhook.ok",
+            "default_category_uuid": "3c19f935-b6cc-4b4f-a7de-0b779c70b5d4",
+            "categories": [
+              {
+                "uuid": "ceda978a-1d75-4b0f-a9d1-7522344ee8dc",
+                "name": "Made",
+                "exit_uuid": "4321ab65-3162-4285-a472-252fb31515b2"
+              },
+              {
+                "uuid": "3c19f935-b6cc-4b4f-a7de-0b779c70b5d4",
+                "name": "Other",
+                "exit_uuid": "663e2aa9-d1e4-4b17-a01e-72528f736772"
+              }
+            ],
+            "cases": [
+              {
+                "uuid": "5097672a-17f3-4e95-ae87-16b19369799f",
+                "type": "has_only_text",
+                "arguments": [
+                  "true"
+                ],
+                "category_uuid": "ceda978a-1d75-4b0f-a9d1-7522344ee8dc"
+              }
+            ]
+          },
+          "exits": [
+            {
+              "uuid": "4321ab65-3162-4285-a472-252fb31515b2",
+              "destination_uuid": "0e9bb5d6-3f66-419a-a309-3d6d081822dd"
+            },
+            {
+              "uuid": "663e2aa9-d1e4-4b17-a01e-72528f736772",
+              "destination_uuid": "08c9bac9-9aba-4014-a88f-f9e4ae4eb295"
             }
           ]
         },
@@ -1266,6 +2354,27 @@
           "exits": [
             {
               "uuid": "d3c5f8ff-be2d-4e8e-a141-fa9ccdbf2d89",
+              "destination_uuid": "20f51de0-091e-45e8-a902-254bb65a0512"
+            }
+          ]
+        },
+        {
+          "uuid": "20f51de0-091e-45e8-a902-254bb65a0512",
+          "actions": [
+            {
+              "uuid": "a876417c-9fbe-4404-a3ee-027f7c30a95e",
+              "type": "add_contact_groups",
+              "groups": [
+                {
+                  "uuid": "1fed1c4d-4e19-4291-aefa-d0c90c881fed",
+                  "name": "Pathfinder users"
+                }
+              ]
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "2c72ade2-e0b1-4c8b-acec-a65a38ca4110",
               "destination_uuid": "562b75f3-b7f9-4af8-a34d-d76c07e472ca"
             }
           ]
@@ -1284,6 +2393,23 @@
             {
               "uuid": "4fd53f76-835c-4ed6-aa9c-e2bb36dc9054",
               "destination_uuid": "01bc5d9a-0e23-4661-ad6c-54cbc391797f"
+            }
+          ]
+        },
+        {
+          "uuid": "08c9bac9-9aba-4014-a88f-f9e4ae4eb295",
+          "actions": [
+            {
+              "type": "send_msg",
+              "uuid": "9360914d-4c2b-40c3-a03e-e199a3b0280e",
+              "text": "@webhook.message",
+              "quick_replies": []
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "2308ea7c-c8fb-4563-a47c-4bc69e18bd75",
+              "destination_uuid": null
             }
           ]
         },
@@ -1325,7 +2451,7 @@
             },
             {
               "uuid": "14aa85d0-9758-4b54-aa16-ee0a1398c137",
-              "destination_uuid": "1d9b6b37-d09e-4bd7-addf-f668daed99f3"
+              "destination_uuid": "167f6d56-55cd-4df4-ab8f-cb1d9620e5c9"
             }
           ]
         },
@@ -1421,10 +2547,81 @@
             },
             {
               "uuid": "0c4edbbd-8c19-4f6b-ad8a-ced949dc781b",
-              "destination_uuid": "969357a8-4b17-495e-acd1-bd524dc80e99"
+              "destination_uuid": "9adaea2a-8626-4ee9-a0d2-9a0d753d3716"
             },
             {
               "uuid": "6dd7eb79-9b53-4ea1-ae9e-86b16f61c18d",
+              "destination_uuid": "d1a62db2-9096-4401-a565-67fc3a22d7ab"
+            }
+          ]
+        },
+        {
+          "uuid": "d1a62db2-9096-4401-a565-67fc3a22d7ab",
+          "actions": [
+            {
+              "type": "call_webhook",
+              "uuid": "2d03ed63-a5e9-4c0b-a89c-73a2f243d6f0",
+              "method": "POST",
+              "url": "@globals.pathfinder_url/api/rapidpro/ask",
+              "headers": {
+                "Content-Type": "application/json",
+                "Authorization": "Token @globals.pathfinder_token"
+              },
+              "body": "@(json(object(\"text\", input.text, \"lang\", contact.language, \"context\", \"menu\", \"plan_id\", fields.pf_plan_id)))",
+              "result_name": "asked"
+            }
+          ],
+          "router": {
+            "type": "switch",
+            "operand": "@results.asked.category",
+            "default_category_uuid": "39cfa7db-18af-4ce8-a88a-f503875e1b3f",
+            "categories": [
+              {
+                "uuid": "a19080a3-73cc-44a6-a81d-8e47d65048ef",
+                "name": "Success",
+                "exit_uuid": "49e2ff65-4264-4eb8-a76d-2ce0e7c23b60"
+              },
+              {
+                "uuid": "39cfa7db-18af-4ce8-a88a-f503875e1b3f",
+                "name": "Failure",
+                "exit_uuid": "49f5dd15-d9e0-4f88-a2e6-7c4ff54f96ef"
+              }
+            ],
+            "cases": [
+              {
+                "uuid": "a43c6a89-4cf5-490a-a2a9-e732f05fac57",
+                "type": "has_only_text",
+                "arguments": [
+                  "Success"
+                ],
+                "category_uuid": "a19080a3-73cc-44a6-a81d-8e47d65048ef"
+              }
+            ]
+          },
+          "exits": [
+            {
+              "uuid": "49e2ff65-4264-4eb8-a76d-2ce0e7c23b60",
+              "destination_uuid": "707f1c25-ab7e-4067-a280-d22a74148b08"
+            },
+            {
+              "uuid": "49f5dd15-d9e0-4f88-a2e6-7c4ff54f96ef",
+              "destination_uuid": "55b7ee8a-3b9f-4b2b-af05-b4c36560956c"
+            }
+          ]
+        },
+        {
+          "uuid": "707f1c25-ab7e-4067-a280-d22a74148b08",
+          "actions": [
+            {
+              "type": "send_msg",
+              "uuid": "afd8c2d2-a48d-4eaa-a981-938edb883e42",
+              "text": "@webhook.message",
+              "quick_replies": []
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "744485d7-14e0-4eef-aec9-0725e755777e",
               "destination_uuid": "55b7ee8a-3b9f-4b2b-af05-b4c36560956c"
             }
           ]
@@ -1503,10 +2700,81 @@
             },
             {
               "uuid": "7eb65d84-34a6-4ff3-a30a-56d46978e142",
-              "destination_uuid": "969357a8-4b17-495e-acd1-bd524dc80e99"
+              "destination_uuid": "9adaea2a-8626-4ee9-a0d2-9a0d753d3716"
             },
             {
               "uuid": "6d87d582-50dc-4cb0-aedd-eae537e474c1",
+              "destination_uuid": "abfbc0a6-ecd1-4619-a0a4-3f1f31ad8e67"
+            }
+          ]
+        },
+        {
+          "uuid": "abfbc0a6-ecd1-4619-a0a4-3f1f31ad8e67",
+          "actions": [
+            {
+              "type": "call_webhook",
+              "uuid": "70f71a97-717c-44d2-a381-73ddf6fe80ce",
+              "method": "POST",
+              "url": "@globals.pathfinder_url/api/rapidpro/ask",
+              "headers": {
+                "Content-Type": "application/json",
+                "Authorization": "Token @globals.pathfinder_token"
+              },
+              "body": "@(json(object(\"text\", input.text, \"lang\", contact.language, \"context\", \"menu\", \"plan_id\", fields.pf_plan_id)))",
+              "result_name": "asked"
+            }
+          ],
+          "router": {
+            "type": "switch",
+            "operand": "@results.asked.category",
+            "default_category_uuid": "20fc3e5b-7ee3-41da-a499-c1a5c66c4665",
+            "categories": [
+              {
+                "uuid": "b6dac3ec-e699-4e72-a197-42a6a864423d",
+                "name": "Success",
+                "exit_uuid": "cf6cd33c-cb4c-478b-a4b5-aeffaf1a30c2"
+              },
+              {
+                "uuid": "20fc3e5b-7ee3-41da-a499-c1a5c66c4665",
+                "name": "Failure",
+                "exit_uuid": "924fb384-a182-4975-a42b-f8e6d96e83e9"
+              }
+            ],
+            "cases": [
+              {
+                "uuid": "5ab425a8-4183-4127-a6d6-d96b8b0d6d5d",
+                "type": "has_only_text",
+                "arguments": [
+                  "Success"
+                ],
+                "category_uuid": "b6dac3ec-e699-4e72-a197-42a6a864423d"
+              }
+            ]
+          },
+          "exits": [
+            {
+              "uuid": "cf6cd33c-cb4c-478b-a4b5-aeffaf1a30c2",
+              "destination_uuid": "59e29713-936f-439e-a6ce-362c99df6ba6"
+            },
+            {
+              "uuid": "924fb384-a182-4975-a42b-f8e6d96e83e9",
+              "destination_uuid": "b1158f5a-d880-4f6e-a1d8-dbb2179d5aa4"
+            }
+          ]
+        },
+        {
+          "uuid": "59e29713-936f-439e-a6ce-362c99df6ba6",
+          "actions": [
+            {
+              "type": "send_msg",
+              "uuid": "cdf7641a-d9b8-4423-ab90-6ccb1999c506",
+              "text": "@webhook.message",
+              "quick_replies": []
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "12230d73-586e-406d-adc5-57516c7e2f76",
               "destination_uuid": "b1158f5a-d880-4f6e-a1d8-dbb2179d5aa4"
             }
           ]
@@ -1595,7 +2863,7 @@
             },
             {
               "uuid": "6cc4a927-c333-43d1-a4cd-4e44473fbb53",
-              "destination_uuid": "1d9b6b37-d09e-4bd7-addf-f668daed99f3"
+              "destination_uuid": "3dace331-0f26-404b-aca2-0867d0805567"
             }
           ]
         },
@@ -1741,290 +3009,458 @@
             },
             "type": "wait_for_response"
           },
-          "c4cd7896-7219-4f10-ac95-711d961b35d4": {
+          "b59c69f2-13c8-4c76-adc0-95bfeba83cf1": {
             "position": {
               "left": 0,
               "top": 540
             },
-            "type": "execute_actions"
+            "type": "split_by_webhook"
           },
-          "6cd5e4f5-f601-4d48-af7c-0a0623de9959": {
+          "53b75676-6ecf-46f7-a2fb-904a21f6ee89": {
             "position": {
               "left": 0,
               "top": 720
             },
-            "type": "wait_for_response"
+            "type": "execute_actions"
           },
-          "01bd4c8c-315c-426a-a62e-db90d0ffc2d6": {
+          "6232b869-1cb6-4a5c-a532-117b9d9b6e30": {
             "position": {
               "left": 0,
               "top": 900
             },
             "type": "execute_actions"
           },
-          "f954af51-a2d8-4f87-aa0d-eb8fa3b458f6": {
+          "c4cd7896-7219-4f10-ac95-711d961b35d4": {
             "position": {
               "left": 0,
               "top": 1080
             },
-            "type": "wait_for_response"
+            "type": "execute_actions"
           },
-          "c2d661bb-64bc-413f-aff9-a1adab5116cc": {
+          "6cd5e4f5-f601-4d48-af7c-0a0623de9959": {
             "position": {
               "left": 0,
               "top": 1260
             },
-            "type": "split_by_expression"
+            "type": "wait_for_response"
           },
-          "7f893a56-7cc6-41ee-acd8-fc19ea60ad21": {
+          "01bd4c8c-315c-426a-a62e-db90d0ffc2d6": {
             "position": {
               "left": 0,
               "top": 1440
             },
             "type": "execute_actions"
           },
-          "a40679d0-21ed-4c57-a83d-3734bf2e039b": {
+          "f954af51-a2d8-4f87-aa0d-eb8fa3b458f6": {
             "position": {
               "left": 0,
               "top": 1620
             },
             "type": "wait_for_response"
           },
-          "a13542fa-521f-413e-a624-9889afb821ed": {
+          "c2d661bb-64bc-413f-aff9-a1adab5116cc": {
             "position": {
               "left": 0,
               "top": 1800
             },
-            "type": "execute_actions"
+            "type": "split_by_expression"
           },
-          "7c7a805a-29dd-4fb9-a1f1-e582aeb59a0d": {
+          "7f893a56-7cc6-41ee-acd8-fc19ea60ad21": {
             "position": {
               "left": 0,
               "top": 1980
             },
             "type": "execute_actions"
           },
-          "eca51726-ebd6-4f9d-ac88-345e66e7a78a": {
+          "a40679d0-21ed-4c57-a83d-3734bf2e039b": {
             "position": {
               "left": 0,
               "top": 2160
             },
-            "type": "execute_actions"
+            "type": "wait_for_response"
           },
-          "33a7f984-9ec2-415b-afaf-319205eb86bb": {
+          "0bbfb627-6fb7-43c8-a2a3-fe6cbda1c8ed": {
             "position": {
               "left": 0,
               "top": 2340
             },
-            "type": "wait_for_response"
+            "type": "split_by_webhook"
           },
-          "648b2ce8-3d55-4916-a411-a1ca22932f15": {
+          "28571c0b-0586-4d52-a4dc-41fc47edc36f": {
             "position": {
               "left": 0,
               "top": 2520
             },
             "type": "execute_actions"
           },
-          "0380d984-fc50-452d-a3ef-5d1594dea002": {
+          "a13542fa-521f-413e-a624-9889afb821ed": {
             "position": {
               "left": 0,
               "top": 2700
             },
-            "type": "wait_for_response"
+            "type": "execute_actions"
           },
-          "fe417dfc-76f3-4d24-a05a-26c3e3d54d73": {
+          "7c7a805a-29dd-4fb9-a1f1-e582aeb59a0d": {
             "position": {
               "left": 0,
               "top": 2880
             },
             "type": "execute_actions"
           },
-          "5770d54c-9444-4963-a845-e97290086b80": {
+          "eca51726-ebd6-4f9d-ac88-345e66e7a78a": {
             "position": {
               "left": 0,
               "top": 3060
             },
-            "type": "wait_for_response"
+            "type": "execute_actions"
           },
-          "60a9e5ba-9ed7-4073-a5f3-fefc8ae964d6": {
+          "33a7f984-9ec2-415b-afaf-319205eb86bb": {
             "position": {
               "left": 0,
               "top": 3240
             },
-            "type": "execute_actions"
+            "type": "wait_for_response"
           },
-          "023b2dea-ea33-4f57-a8fc-09b479eefac1": {
+          "775c184a-622a-45d9-a5dd-a737522662cb": {
             "position": {
               "left": 0,
               "top": 3420
             },
-            "type": "wait_for_response"
+            "type": "split_by_webhook"
           },
-          "431999d7-a1ef-4e62-a8a6-82f57065ea49": {
+          "49d5fc02-12a0-4bea-a2b3-b1b34a556aab": {
             "position": {
               "left": 0,
               "top": 3600
             },
             "type": "execute_actions"
           },
-          "c3121bee-089c-4ed0-a0ce-e51173072fdb": {
+          "648b2ce8-3d55-4916-a411-a1ca22932f15": {
             "position": {
               "left": 0,
               "top": 3780
             },
-            "type": "wait_for_response"
+            "type": "execute_actions"
           },
-          "e6a9daa8-00da-4a94-a016-42b35d34b736": {
+          "0380d984-fc50-452d-a3ef-5d1594dea002": {
             "position": {
               "left": 0,
               "top": 3960
             },
-            "type": "execute_actions"
+            "type": "wait_for_response"
           },
-          "3341d82e-fd03-43cb-acac-488b595992d8": {
+          "f53b80cb-e3d4-400e-ad70-5cf537e8834a": {
             "position": {
               "left": 0,
               "top": 4140
             },
-            "type": "wait_for_response"
+            "type": "split_by_webhook"
           },
-          "289253f0-8730-49c8-acb6-5153756c896d": {
+          "1ef8308a-2455-43d9-addf-e0df8b76153c": {
             "position": {
               "left": 0,
               "top": 4320
             },
-            "type": "split_by_webhook"
+            "type": "execute_actions"
           },
-          "0e9bb5d6-3f66-419a-a309-3d6d081822dd": {
+          "fe417dfc-76f3-4d24-a05a-26c3e3d54d73": {
             "position": {
               "left": 0,
               "top": 4500
             },
             "type": "execute_actions"
           },
-          "5ae6c0d4-de12-4f32-a290-b4f4e5696712": {
+          "5770d54c-9444-4963-a845-e97290086b80": {
             "position": {
               "left": 0,
               "top": 4680
             },
-            "type": "execute_actions"
+            "type": "wait_for_response"
           },
-          "d6d1c226-9b28-4475-a625-b431bab4aab8": {
+          "4149663a-ad3d-4fff-a22d-8f431f82eb68": {
             "position": {
               "left": 0,
               "top": 4860
             },
-            "type": "execute_actions"
+            "type": "split_by_webhook"
           },
-          "562b75f3-b7f9-4af8-a34d-d76c07e472ca": {
+          "1fd52410-cd2b-464e-a614-1c700682485f": {
             "position": {
               "left": 0,
               "top": 5040
             },
             "type": "execute_actions"
           },
-          "01bc5d9a-0e23-4661-ad6c-54cbc391797f": {
+          "60a9e5ba-9ed7-4073-a5f3-fefc8ae964d6": {
             "position": {
               "left": 0,
               "top": 5220
             },
-            "type": "split_by_expression"
+            "type": "execute_actions"
           },
-          "55b7ee8a-3b9f-4b2b-af05-b4c36560956c": {
+          "023b2dea-ea33-4f57-a8fc-09b479eefac1": {
             "position": {
               "left": 0,
               "top": 5400
             },
-            "type": "execute_actions"
+            "type": "wait_for_response"
           },
-          "6ca6a259-70e1-4996-abd2-a3502b9f58e4": {
+          "7e6eb1cc-0be1-47bc-a1a2-27aa19dd8fbe": {
             "position": {
               "left": 0,
               "top": 5580
             },
-            "type": "wait_for_response"
+            "type": "split_by_webhook"
           },
-          "b1158f5a-d880-4f6e-a1d8-dbb2179d5aa4": {
+          "69d4a5c8-8914-43c7-ae38-0f731155f4b9": {
             "position": {
               "left": 0,
               "top": 5760
             },
             "type": "execute_actions"
           },
-          "681ce347-d2e5-455f-adc0-887291560db9": {
+          "431999d7-a1ef-4e62-a8a6-82f57065ea49": {
             "position": {
               "left": 0,
               "top": 5940
             },
-            "type": "wait_for_response"
+            "type": "execute_actions"
           },
-          "1d9b6b37-d09e-4bd7-addf-f668daed99f3": {
+          "c3121bee-089c-4ed0-a0ce-e51173072fdb": {
             "position": {
               "left": 0,
               "top": 6120
             },
-            "type": "execute_actions"
+            "type": "wait_for_response"
           },
-          "167f6d56-55cd-4df4-ab8f-cb1d9620e5c9": {
+          "c6abf35f-f541-4b23-a485-974d9ee51db1": {
             "position": {
               "left": 0,
               "top": 6300
             },
-            "type": "execute_actions"
+            "type": "split_by_webhook"
           },
-          "ce7546f1-a997-46b3-a4d6-733d4260c768": {
+          "151e1144-2b50-4253-afbf-d40fe3562467": {
             "position": {
               "left": 0,
               "top": 6480
             },
-            "type": "split_by_webhook"
+            "type": "execute_actions"
           },
-          "9adaea2a-8626-4ee9-a0d2-9a0d753d3716": {
+          "e6a9daa8-00da-4a94-a016-42b35d34b736": {
             "position": {
               "left": 0,
               "top": 6660
             },
             "type": "execute_actions"
           },
-          "969357a8-4b17-495e-acd1-bd524dc80e99": {
+          "3341d82e-fd03-43cb-acac-488b595992d8": {
             "position": {
               "left": 0,
               "top": 6840
             },
-            "type": "execute_actions"
+            "type": "wait_for_response"
           },
-          "32be45fc-d3f6-42d6-ad12-5ed9fd7a727a": {
+          "7e64dfc9-7067-4b2f-a71d-decbb4608def": {
             "position": {
               "left": 0,
               "top": 7020
             },
-            "type": "execute_actions"
+            "type": "split_by_webhook"
           },
-          "a60334b1-fd58-4e06-a497-52d939fd395c": {
+          "e5eb400d-632b-4cfe-acff-b2b4191d0e90": {
             "position": {
               "left": 0,
               "top": 7200
             },
             "type": "execute_actions"
           },
-          "99c8b179-6b4c-4dff-a9e9-fb60e64d8acb": {
+          "289253f0-8730-49c8-acb6-5153756c896d": {
             "position": {
               "left": 0,
               "top": 7380
+            },
+            "type": "split_by_webhook"
+          },
+          "ae61b804-0854-4b02-a2cc-6345046cb859": {
+            "position": {
+              "left": 0,
+              "top": 7560
+            },
+            "type": "split_by_expression"
+          },
+          "0e9bb5d6-3f66-419a-a309-3d6d081822dd": {
+            "position": {
+              "left": 0,
+              "top": 7740
+            },
+            "type": "execute_actions"
+          },
+          "5ae6c0d4-de12-4f32-a290-b4f4e5696712": {
+            "position": {
+              "left": 0,
+              "top": 7920
+            },
+            "type": "execute_actions"
+          },
+          "d6d1c226-9b28-4475-a625-b431bab4aab8": {
+            "position": {
+              "left": 0,
+              "top": 8100
+            },
+            "type": "execute_actions"
+          },
+          "20f51de0-091e-45e8-a902-254bb65a0512": {
+            "position": {
+              "left": 0,
+              "top": 8280
+            },
+            "type": "execute_actions"
+          },
+          "562b75f3-b7f9-4af8-a34d-d76c07e472ca": {
+            "position": {
+              "left": 0,
+              "top": 8460
+            },
+            "type": "execute_actions"
+          },
+          "08c9bac9-9aba-4014-a88f-f9e4ae4eb295": {
+            "position": {
+              "left": 0,
+              "top": 8640
+            },
+            "type": "execute_actions"
+          },
+          "01bc5d9a-0e23-4661-ad6c-54cbc391797f": {
+            "position": {
+              "left": 0,
+              "top": 8820
+            },
+            "type": "split_by_expression"
+          },
+          "55b7ee8a-3b9f-4b2b-af05-b4c36560956c": {
+            "position": {
+              "left": 0,
+              "top": 9000
+            },
+            "type": "execute_actions"
+          },
+          "6ca6a259-70e1-4996-abd2-a3502b9f58e4": {
+            "position": {
+              "left": 0,
+              "top": 9180
+            },
+            "type": "wait_for_response"
+          },
+          "d1a62db2-9096-4401-a565-67fc3a22d7ab": {
+            "position": {
+              "left": 0,
+              "top": 9360
+            },
+            "type": "split_by_webhook"
+          },
+          "707f1c25-ab7e-4067-a280-d22a74148b08": {
+            "position": {
+              "left": 0,
+              "top": 9540
+            },
+            "type": "execute_actions"
+          },
+          "b1158f5a-d880-4f6e-a1d8-dbb2179d5aa4": {
+            "position": {
+              "left": 0,
+              "top": 9720
+            },
+            "type": "execute_actions"
+          },
+          "681ce347-d2e5-455f-adc0-887291560db9": {
+            "position": {
+              "left": 0,
+              "top": 9900
+            },
+            "type": "wait_for_response"
+          },
+          "abfbc0a6-ecd1-4619-a0a4-3f1f31ad8e67": {
+            "position": {
+              "left": 0,
+              "top": 10080
+            },
+            "type": "split_by_webhook"
+          },
+          "59e29713-936f-439e-a6ce-362c99df6ba6": {
+            "position": {
+              "left": 0,
+              "top": 10260
+            },
+            "type": "execute_actions"
+          },
+          "1d9b6b37-d09e-4bd7-addf-f668daed99f3": {
+            "position": {
+              "left": 0,
+              "top": 10440
+            },
+            "type": "execute_actions"
+          },
+          "167f6d56-55cd-4df4-ab8f-cb1d9620e5c9": {
+            "position": {
+              "left": 0,
+              "top": 10620
+            },
+            "type": "execute_actions"
+          },
+          "ce7546f1-a997-46b3-a4d6-733d4260c768": {
+            "position": {
+              "left": 0,
+              "top": 10800
+            },
+            "type": "split_by_webhook"
+          },
+          "9adaea2a-8626-4ee9-a0d2-9a0d753d3716": {
+            "position": {
+              "left": 0,
+              "top": 10980
+            },
+            "type": "execute_actions"
+          },
+          "969357a8-4b17-495e-acd1-bd524dc80e99": {
+            "position": {
+              "left": 0,
+              "top": 11160
+            },
+            "type": "execute_actions"
+          },
+          "32be45fc-d3f6-42d6-ad12-5ed9fd7a727a": {
+            "position": {
+              "left": 0,
+              "top": 11340
+            },
+            "type": "execute_actions"
+          },
+          "a60334b1-fd58-4e06-a497-52d939fd395c": {
+            "position": {
+              "left": 0,
+              "top": 11520
+            },
+            "type": "execute_actions"
+          },
+          "99c8b179-6b4c-4dff-a9e9-fb60e64d8acb": {
+            "position": {
+              "left": 0,
+              "top": 11700
             },
             "type": "execute_actions"
           },
           "3dace331-0f26-404b-aca2-0867d0805567": {
             "position": {
               "left": 0,
-              "top": 7560
+              "top": 11880
             },
             "type": "execute_actions"
           },
           "a2a5b003-2faa-4ccf-a33d-f4f14f06cbf7": {
             "position": {
               "left": 0,
-              "top": 7740
+              "top": 12060
             },
             "type": "execute_actions"
           }
@@ -2040,8 +3476,134 @@
       "type": "messaging",
       "revision": 1,
       "expire_after_minutes": 10080,
-      "localization": {},
+      "localization": {
+        "pcm": {
+          "7d718826-c053-40b3-a97c-751f5cd1f656": {
+            "text": [
+              "You never get Pathfinder plan. Send PLAN make we do one."
+            ]
+          },
+          "caa8e6ec-edcd-4862-a920-69c4e20adb0a": {
+            "text": [
+              "Pathfinder check-in: how your current step dey go?\n\n1️⃣ I don finish\n2️⃣ I still dey do am\n3️⃣ I never start\n4️⃣ I need help"
+            ],
+            "quick_replies": [
+              "I don finish",
+              "I still dey do am",
+              "I never start",
+              "I need help"
+            ]
+          },
+          "2d72808d-977b-4448-abcd-4140d01a72db": {
+            "text": [
+              "Sorry, I no fit update your plan now. Abeg try again later."
+            ]
+          }
+        },
+        "hau": {
+          "7d718826-c053-40b3-a97c-751f5cd1f656": {
+            "text": [
+              "Ba ka da shirin Pathfinder tukuna. Aika PLAN don yin ɗaya."
+            ]
+          },
+          "caa8e6ec-edcd-4862-a920-69c4e20adb0a": {
+            "text": [
+              "Binciken Pathfinder: yaya matakinka na yanzu ke tafiya?\n\n1️⃣ Na gama\n2️⃣ Ina kan yi\n3️⃣ Ban fara ba\n4️⃣ Ina buƙatar taimako"
+            ],
+            "quick_replies": [
+              "Na gama",
+              "Ina kan yi",
+              "Ban fara ba",
+              "Ina buƙatar taimako"
+            ]
+          },
+          "2d72808d-977b-4448-abcd-4140d01a72db": {
+            "text": [
+              "Yi haƙuri, ba zan iya sabunta shirinka yanzu ba. Don Allah sake gwadawa daga baya."
+            ]
+          }
+        },
+        "yor": {
+          "7d718826-c053-40b3-a97c-751f5cd1f656": {
+            "text": [
+              "O kò tíì ní ètò Pathfinder. Fi PLAN ránṣẹ́ láti ṣe ọ̀kan."
+            ]
+          },
+          "caa8e6ec-edcd-4862-a920-69c4e20adb0a": {
+            "text": [
+              "Àyẹ̀wò Pathfinder: báwo ni ìgbésẹ̀ rẹ lọ́wọ́lọ́wọ́ ṣe ń lọ?\n\n1️⃣ Mo ti parí\n2️⃣ Mo ṣì ń ṣe é\n3️⃣ Mi ò tíì bẹ̀rẹ̀\n4️⃣ Mo nílò ìrànlọ́wọ́"
+            ],
+            "quick_replies": [
+              "Mo ti parí",
+              "Mo ṣì ń ṣe é",
+              "Mi ò tíì bẹ̀rẹ̀",
+              "Mo nílò ìrànlọ́wọ́"
+            ]
+          },
+          "2d72808d-977b-4448-abcd-4140d01a72db": {
+            "text": [
+              "Má bínú, mi ò lè ṣe àtúnṣe ètò rẹ báyìí. Jọ̀wọ́ gbìyànjú lẹ́ẹ̀kansi lẹ́yìn náà."
+            ]
+          }
+        }
+      },
       "nodes": [
+        {
+          "uuid": "e06809e8-54e7-4066-ab35-3118bbe022c1",
+          "actions": [],
+          "router": {
+            "type": "switch",
+            "operand": "@fields.pf_plan_id",
+            "default_category_uuid": "914ddae0-625b-4ba3-a103-61b735a339dc",
+            "categories": [
+              {
+                "uuid": "5817b742-30b8-4170-abc7-619a592a2c6d",
+                "name": "Has plan",
+                "exit_uuid": "757af63e-c1f9-473a-a3c4-fcc18940652b"
+              },
+              {
+                "uuid": "914ddae0-625b-4ba3-a103-61b735a339dc",
+                "name": "Other",
+                "exit_uuid": "34077a33-90e5-4ec5-a702-1ffc9c2d8d18"
+              }
+            ],
+            "cases": [
+              {
+                "uuid": "ae26d08d-eb75-482c-a1c6-00fad74a36f8",
+                "type": "has_text",
+                "arguments": [],
+                "category_uuid": "5817b742-30b8-4170-abc7-619a592a2c6d"
+              }
+            ]
+          },
+          "exits": [
+            {
+              "uuid": "757af63e-c1f9-473a-a3c4-fcc18940652b",
+              "destination_uuid": "a0ce64b4-6a0a-4936-a2ee-7d7817be3a85"
+            },
+            {
+              "uuid": "34077a33-90e5-4ec5-a702-1ffc9c2d8d18",
+              "destination_uuid": "57887834-2b39-4f33-a7c7-e6bdf0ea5ff5"
+            }
+          ]
+        },
+        {
+          "uuid": "57887834-2b39-4f33-a7c7-e6bdf0ea5ff5",
+          "actions": [
+            {
+              "type": "send_msg",
+              "uuid": "7d718826-c053-40b3-a97c-751f5cd1f656",
+              "text": "You don't have a Pathfinder plan yet. Reply PLAN to make one.",
+              "quick_replies": []
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "ad003b62-ca9b-45a7-aba8-767a67c885b6",
+              "destination_uuid": null
+            }
+          ]
+        },
         {
           "uuid": "a0ce64b4-6a0a-4936-a2ee-7d7817be3a85",
           "actions": [
@@ -2156,6 +3718,77 @@
             },
             {
               "uuid": "9f384c36-b8a7-45f9-a320-9d2d69e56048",
+              "destination_uuid": "8a390682-0fc7-44c9-ac2b-d8e35e20bd3a"
+            }
+          ]
+        },
+        {
+          "uuid": "8a390682-0fc7-44c9-ac2b-d8e35e20bd3a",
+          "actions": [
+            {
+              "type": "call_webhook",
+              "uuid": "7c14172b-6a1a-438b-a2dd-6874de68c14f",
+              "method": "POST",
+              "url": "@globals.pathfinder_url/api/rapidpro/ask",
+              "headers": {
+                "Content-Type": "application/json",
+                "Authorization": "Token @globals.pathfinder_token"
+              },
+              "body": "@(json(object(\"text\", input.text, \"lang\", contact.language, \"context\", \"menu\", \"plan_id\", fields.pf_plan_id)))",
+              "result_name": "asked"
+            }
+          ],
+          "router": {
+            "type": "switch",
+            "operand": "@results.asked.category",
+            "default_category_uuid": "652d9f94-cbd9-48d6-a096-cd35a9fc9bde",
+            "categories": [
+              {
+                "uuid": "e9ad4855-ada4-4408-a507-3fbb8f374ec8",
+                "name": "Success",
+                "exit_uuid": "f0dbfee6-4e3f-4107-ac74-67bee91f95cf"
+              },
+              {
+                "uuid": "652d9f94-cbd9-48d6-a096-cd35a9fc9bde",
+                "name": "Failure",
+                "exit_uuid": "98f804c7-18a5-4715-afe1-a1f9bab7a979"
+              }
+            ],
+            "cases": [
+              {
+                "uuid": "7f915703-e2da-4df3-a6f6-b9331f36030e",
+                "type": "has_only_text",
+                "arguments": [
+                  "Success"
+                ],
+                "category_uuid": "e9ad4855-ada4-4408-a507-3fbb8f374ec8"
+              }
+            ]
+          },
+          "exits": [
+            {
+              "uuid": "f0dbfee6-4e3f-4107-ac74-67bee91f95cf",
+              "destination_uuid": "0d6da459-ab92-4c63-a479-768eb1567ce4"
+            },
+            {
+              "uuid": "98f804c7-18a5-4715-afe1-a1f9bab7a979",
+              "destination_uuid": "a0ce64b4-6a0a-4936-a2ee-7d7817be3a85"
+            }
+          ]
+        },
+        {
+          "uuid": "0d6da459-ab92-4c63-a479-768eb1567ce4",
+          "actions": [
+            {
+              "type": "send_msg",
+              "uuid": "f9dde529-dc2a-4a77-a508-65d451bf4439",
+              "text": "@webhook.message",
+              "quick_replies": []
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "264d8ded-b2b4-49bc-a5f7-69dff7c1ab6c",
               "destination_uuid": "a0ce64b4-6a0a-4936-a2ee-7d7817be3a85"
             }
           ]
@@ -2210,7 +3843,7 @@
             },
             {
               "uuid": "827892c2-6156-4de3-ac7e-c9b6c1db6915",
-              "destination_uuid": "20e79367-c49b-4973-a92b-731990e3f633"
+              "destination_uuid": "edb324ef-9f27-42a9-aa13-3833fd7a31a0"
             }
           ]
         },
@@ -2252,18 +3885,18 @@
           ]
         },
         {
-          "uuid": "20e79367-c49b-4973-a92b-731990e3f633",
+          "uuid": "edb324ef-9f27-42a9-aa13-3833fd7a31a0",
           "actions": [
             {
               "type": "send_msg",
-              "uuid": "c178a3e0-7b95-4fd3-a689-d897a92e7405",
+              "uuid": "2d72808d-977b-4448-abcd-4140d01a72db",
               "text": "Sorry, I couldn't update your plan right now. Please try again later.",
               "quick_replies": []
             }
           ],
           "exits": [
             {
-              "uuid": "9f269d9e-2061-436f-a411-9f957bc89169",
+              "uuid": "cedff7e2-98d3-463f-ad1e-9db635a168b1",
               "destination_uuid": null
             }
           ]
@@ -2271,45 +3904,1077 @@
       ],
       "_ui": {
         "nodes": {
-          "a0ce64b4-6a0a-4936-a2ee-7d7817be3a85": {
+          "e06809e8-54e7-4066-ab35-3118bbe022c1": {
             "position": {
               "left": 0,
               "top": 180
+            },
+            "type": "split_by_expression"
+          },
+          "57887834-2b39-4f33-a7c7-e6bdf0ea5ff5": {
+            "position": {
+              "left": 0,
+              "top": 360
+            },
+            "type": "execute_actions"
+          },
+          "a0ce64b4-6a0a-4936-a2ee-7d7817be3a85": {
+            "position": {
+              "left": 0,
+              "top": 540
             },
             "type": "execute_actions"
           },
           "401cd63c-a90c-4ddc-a717-10ba82b46c43": {
             "position": {
               "left": 0,
-              "top": 360
+              "top": 720
             },
             "type": "wait_for_response"
+          },
+          "8a390682-0fc7-44c9-ac2b-d8e35e20bd3a": {
+            "position": {
+              "left": 0,
+              "top": 900
+            },
+            "type": "split_by_webhook"
+          },
+          "0d6da459-ab92-4c63-a479-768eb1567ce4": {
+            "position": {
+              "left": 0,
+              "top": 1080
+            },
+            "type": "execute_actions"
           },
           "8d348f32-829a-45f0-a2f3-f5a808aa7ccd": {
             "position": {
               "left": 0,
-              "top": 540
+              "top": 1260
             },
             "type": "split_by_webhook"
           },
           "3b7062ce-11d0-41f0-a380-0a15850b4ef0": {
             "position": {
               "left": 0,
-              "top": 720
+              "top": 1440
             },
             "type": "execute_actions"
           },
           "d122c6bd-262c-4243-abab-bd4683d0ef10": {
             "position": {
               "left": 0,
-              "top": 900
+              "top": 1620
             },
             "type": "execute_actions"
           },
-          "20e79367-c49b-4973-a92b-731990e3f633": {
+          "edb324ef-9f27-42a9-aa13-3833fd7a31a0": {
+            "position": {
+              "left": 0,
+              "top": 1800
+            },
+            "type": "execute_actions"
+          }
+        },
+        "stickies": {}
+      }
+    },
+    {
+      "uuid": "92b75943-fe8d-4af3-a146-b7fd1bbf845f",
+      "name": "Pathfinder: delete my data",
+      "spec_version": "13.1.0",
+      "language": "eng",
+      "type": "messaging",
+      "revision": 1,
+      "expire_after_minutes": 10080,
+      "localization": {
+        "pcm": {
+          "84e6c500-fbbc-4ba3-ae23-6d22746ff293": {
+            "text": [
+              "You wan delete your Pathfinder answers and plan? Dem no go fit come back.\n\n1️⃣ Yes, delete am\n2️⃣ No, keep am"
+            ],
+            "quick_replies": [
+              "Yes, delete am",
+              "No, keep am"
+            ]
+          },
+          "23a93e69-d890-45c6-aa9c-de90e6dc9f8c": {
+            "text": [
+              "Okay, I keep your plan."
+            ]
+          },
+          "21ee7b72-7c66-4874-af28-3056081ae174": {
+            "text": [
+              "E don do. I don delete your answers and plan. Send PLAN to start again."
+            ]
+          }
+        },
+        "hau": {
+          "84e6c500-fbbc-4ba3-ae23-6d22746ff293": {
+            "text": [
+              "Kana son goge amsoshinka da shirinka na Pathfinder? Ba za a iya dawo da su ba.\n\n1️⃣ Ee, goge su\n2️⃣ A'a, bar su"
+            ],
+            "quick_replies": [
+              "Ee, goge su",
+              "A'a, bar su"
+            ]
+          },
+          "23a93e69-d890-45c6-aa9c-de90e6dc9f8c": {
+            "text": [
+              "To, na bar shirinka."
+            ]
+          },
+          "21ee7b72-7c66-4874-af28-3056081ae174": {
+            "text": [
+              "An gama. An goge amsoshinka da shirinka. Aika PLAN don sake farawa."
+            ]
+          }
+        },
+        "yor": {
+          "84e6c500-fbbc-4ba3-ae23-6d22746ff293": {
+            "text": [
+              "Ṣé o fẹ́ pa ìdáhùn àti ètò Pathfinder rẹ rẹ́? A kò ní lè dá wọn padà.\n\n1️⃣ Bẹ́ẹ̀ ni, pa á rẹ́\n2️⃣ Rárá, fi sílẹ̀"
+            ],
+            "quick_replies": [
+              "Bẹ́ẹ̀ ni, pa á rẹ́",
+              "Rárá, fi sílẹ̀"
+            ]
+          },
+          "23a93e69-d890-45c6-aa9c-de90e6dc9f8c": {
+            "text": [
+              "Ó dáa, mo fi ètò rẹ sílẹ̀."
+            ]
+          },
+          "21ee7b72-7c66-4874-af28-3056081ae174": {
+            "text": [
+              "Ó ti parí. Mo ti pa ìdáhùn àti ètò rẹ rẹ́. Fi PLAN ránṣẹ́ láti bẹ̀rẹ̀ lẹ́ẹ̀kansi."
+            ]
+          }
+        }
+      },
+      "nodes": [
+        {
+          "uuid": "a81c620f-1cb4-49d8-a6fc-8c877783af15",
+          "actions": [
+            {
+              "type": "send_msg",
+              "uuid": "84e6c500-fbbc-4ba3-ae23-6d22746ff293",
+              "text": "Do you want to delete your Pathfinder answers and plan? This cannot be undone.\n\n1️⃣ Yes, delete it\n2️⃣ No, keep it",
+              "quick_replies": [
+                "Yes, delete it",
+                "No, keep it"
+              ]
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "031738e0-9812-4f6d-a7fc-73a97f4e6ee0",
+              "destination_uuid": "2260c947-a776-4cf7-aabe-99e35a5b1709"
+            }
+          ]
+        },
+        {
+          "uuid": "2260c947-a776-4cf7-aabe-99e35a5b1709",
+          "actions": [],
+          "router": {
+            "type": "switch",
+            "operand": "@input.text",
+            "result_name": "delete",
+            "wait": {
+              "type": "msg"
+            },
+            "default_category_uuid": "b1c75c66-9e44-47c6-ad02-48aca0c9078b",
+            "categories": [
+              {
+                "uuid": "a3896027-f1b2-4b76-ae68-a00af8e7cb29",
+                "name": "yes",
+                "exit_uuid": "9d2a0994-3205-4dc2-ac2a-4c00eb6c27fd"
+              },
+              {
+                "uuid": "6f4f7c30-9863-42a1-a9a3-8167c0043268",
+                "name": "no",
+                "exit_uuid": "16d7ff93-0cfd-42f8-ac94-09fa8afd08ed"
+              },
+              {
+                "uuid": "b1c75c66-9e44-47c6-ad02-48aca0c9078b",
+                "name": "Other",
+                "exit_uuid": "b19dba98-c2bb-46e7-a983-418945ae632f"
+              }
+            ],
+            "cases": [
+              {
+                "uuid": "caa53611-8716-4ec0-aadf-ca1a90f2aa89",
+                "type": "has_any_word",
+                "arguments": [
+                  "1 yes delete"
+                ],
+                "category_uuid": "a3896027-f1b2-4b76-ae68-a00af8e7cb29"
+              },
+              {
+                "uuid": "865187d2-2f4c-4622-aaf2-5b4ba6ffcba6",
+                "type": "has_any_word",
+                "arguments": [
+                  "2 no keep"
+                ],
+                "category_uuid": "6f4f7c30-9863-42a1-a9a3-8167c0043268"
+              }
+            ]
+          },
+          "exits": [
+            {
+              "uuid": "9d2a0994-3205-4dc2-ac2a-4c00eb6c27fd",
+              "destination_uuid": "e58a5a0b-227f-4f5e-aa2f-be8f668b0a2a"
+            },
+            {
+              "uuid": "16d7ff93-0cfd-42f8-ac94-09fa8afd08ed",
+              "destination_uuid": "6b1971f6-72e0-4fc4-a75d-d0ae268b0112"
+            },
+            {
+              "uuid": "b19dba98-c2bb-46e7-a983-418945ae632f",
+              "destination_uuid": "35d48646-4f76-4fa3-a56b-394eceb166a4"
+            }
+          ]
+        },
+        {
+          "uuid": "35d48646-4f76-4fa3-a56b-394eceb166a4",
+          "actions": [
+            {
+              "type": "call_webhook",
+              "uuid": "c3b9ea9c-eb9c-4223-a09e-fa8c18ee39f5",
+              "method": "POST",
+              "url": "@globals.pathfinder_url/api/rapidpro/ask",
+              "headers": {
+                "Content-Type": "application/json",
+                "Authorization": "Token @globals.pathfinder_token"
+              },
+              "body": "@(json(object(\"text\", input.text, \"lang\", contact.language, \"context\", \"menu\", \"plan_id\", fields.pf_plan_id)))",
+              "result_name": "asked"
+            }
+          ],
+          "router": {
+            "type": "switch",
+            "operand": "@results.asked.category",
+            "default_category_uuid": "e76d3fe3-63b3-48e7-afee-280b6c230904",
+            "categories": [
+              {
+                "uuid": "98a348e7-cca0-4165-aef4-7cd1af6ee227",
+                "name": "Success",
+                "exit_uuid": "e5e949be-d580-4d4c-aea6-008334663389"
+              },
+              {
+                "uuid": "e76d3fe3-63b3-48e7-afee-280b6c230904",
+                "name": "Failure",
+                "exit_uuid": "332866ea-c578-41a3-a54b-eb887470e41a"
+              }
+            ],
+            "cases": [
+              {
+                "uuid": "6681d900-5ca7-4c89-ab25-87b45fded0e6",
+                "type": "has_only_text",
+                "arguments": [
+                  "Success"
+                ],
+                "category_uuid": "98a348e7-cca0-4165-aef4-7cd1af6ee227"
+              }
+            ]
+          },
+          "exits": [
+            {
+              "uuid": "e5e949be-d580-4d4c-aea6-008334663389",
+              "destination_uuid": "70bc6fff-336b-4af3-aa42-33b71771ecec"
+            },
+            {
+              "uuid": "332866ea-c578-41a3-a54b-eb887470e41a",
+              "destination_uuid": "a81c620f-1cb4-49d8-a6fc-8c877783af15"
+            }
+          ]
+        },
+        {
+          "uuid": "70bc6fff-336b-4af3-aa42-33b71771ecec",
+          "actions": [
+            {
+              "type": "send_msg",
+              "uuid": "a62bf745-df66-4c4c-aeb0-207193c0dedc",
+              "text": "@webhook.message",
+              "quick_replies": []
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "1252b1b6-ebc7-47cb-ad27-8ca4a83fd5b5",
+              "destination_uuid": "a81c620f-1cb4-49d8-a6fc-8c877783af15"
+            }
+          ]
+        },
+        {
+          "uuid": "e58a5a0b-227f-4f5e-aa2f-be8f668b0a2a",
+          "actions": [
+            {
+              "type": "call_webhook",
+              "uuid": "95c7cb69-4719-4914-aff4-58af6b9bddaa",
+              "method": "POST",
+              "url": "@globals.pathfinder_url/api/rapidpro/delete",
+              "headers": {
+                "Content-Type": "application/json",
+                "Authorization": "Token @globals.pathfinder_token"
+              },
+              "body": "@(json(object(\"plan_id\", fields.pf_plan_id)))",
+              "result_name": "deleted"
+            }
+          ],
+          "router": {
+            "type": "switch",
+            "operand": "@results.deleted.category",
+            "default_category_uuid": "25459fa9-74f4-4815-a843-df9da43ab70a",
+            "categories": [
+              {
+                "uuid": "84399020-250b-4a0d-a1d9-d3848de7ad9a",
+                "name": "Success",
+                "exit_uuid": "128f9cb6-54ca-4653-ae4d-5ab2ff89c1f5"
+              },
+              {
+                "uuid": "25459fa9-74f4-4815-a843-df9da43ab70a",
+                "name": "Failure",
+                "exit_uuid": "d3462a46-eaad-484d-a85f-3edb4bab452a"
+              }
+            ],
+            "cases": [
+              {
+                "uuid": "4bfebf58-c938-42e6-a819-f5f87c78ac90",
+                "type": "has_only_text",
+                "arguments": [
+                  "Success"
+                ],
+                "category_uuid": "84399020-250b-4a0d-a1d9-d3848de7ad9a"
+              }
+            ]
+          },
+          "exits": [
+            {
+              "uuid": "128f9cb6-54ca-4653-ae4d-5ab2ff89c1f5",
+              "destination_uuid": "0b9a1bd5-e205-41f4-a646-31d77630280c"
+            },
+            {
+              "uuid": "d3462a46-eaad-484d-a85f-3edb4bab452a",
+              "destination_uuid": "0b9a1bd5-e205-41f4-a646-31d77630280c"
+            }
+          ]
+        },
+        {
+          "uuid": "6b1971f6-72e0-4fc4-a75d-d0ae268b0112",
+          "actions": [
+            {
+              "type": "send_msg",
+              "uuid": "23a93e69-d890-45c6-aa9c-de90e6dc9f8c",
+              "text": "Okay, I kept your plan.",
+              "quick_replies": []
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "d3882872-b98e-4d7c-a6ad-4f36de3fdc08",
+              "destination_uuid": null
+            }
+          ]
+        },
+        {
+          "uuid": "0b9a1bd5-e205-41f4-a646-31d77630280c",
+          "actions": [
+            {
+              "type": "set_contact_field",
+              "uuid": "10b92c3b-9d56-486d-ab83-d09880cb6581",
+              "field": {
+                "key": "pf_plan_id",
+                "name": "PathFinder plan id"
+              },
+              "value": ""
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "874763f5-4e85-42e0-a244-6520f785b154",
+              "destination_uuid": "67d6564b-26ce-44e9-a255-421c1a52f0d4"
+            }
+          ]
+        },
+        {
+          "uuid": "67d6564b-26ce-44e9-a255-421c1a52f0d4",
+          "actions": [
+            {
+              "type": "set_contact_field",
+              "uuid": "4555a5c5-5fa6-4644-aa6a-8d8f52fcda82",
+              "field": {
+                "key": "pf_backpack",
+                "name": "Skills Backpack on"
+              },
+              "value": ""
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "293603f8-7cc6-4d55-a9a5-685771ad5d22",
+              "destination_uuid": "aeb0a206-6b57-45bc-a808-1d7e22162dcb"
+            }
+          ]
+        },
+        {
+          "uuid": "aeb0a206-6b57-45bc-a808-1d7e22162dcb",
+          "actions": [
+            {
+              "type": "set_contact_field",
+              "uuid": "f8935649-7ec3-4dc0-a3db-ae929ec301d1",
+              "field": {
+                "key": "pf_handoff",
+                "name": "PathFinder handoff item"
+              },
+              "value": ""
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "b288b376-07bf-479c-a7fa-5a35047545ea",
+              "destination_uuid": "9a864b15-023f-4d6f-a95e-e5e977a41eae"
+            }
+          ]
+        },
+        {
+          "uuid": "9a864b15-023f-4d6f-a95e-e5e977a41eae",
+          "actions": [
+            {
+              "type": "set_contact_field",
+              "uuid": "d0917460-5453-4cac-ae4a-21a160668b48",
+              "field": {
+                "key": "pf_plan_saved_on",
+                "name": "PathFinder plan saved on"
+              },
+              "value": ""
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "eb240de3-cc96-4cc1-a285-9e132498cd00",
+              "destination_uuid": "3724c61d-4a1c-46c2-a842-5c7fa56c7b15"
+            }
+          ]
+        },
+        {
+          "uuid": "3724c61d-4a1c-46c2-a842-5c7fa56c7b15",
+          "actions": [
+            {
+              "type": "set_contact_field",
+              "uuid": "878cbe41-ae52-4cc8-a4d7-d0633efe1572",
+              "field": {
+                "key": "pf_step",
+                "name": "PathFinder current step"
+              },
+              "value": ""
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "dcbba99d-282a-4582-af22-4c467bd5f05f",
+              "destination_uuid": "444ba99b-d9ce-43e3-a864-91b3b5f3929e"
+            }
+          ]
+        },
+        {
+          "uuid": "444ba99b-d9ce-43e3-a864-91b3b5f3929e",
+          "actions": [
+            {
+              "uuid": "fc217a12-a083-410b-acef-579e68bb2c3d",
+              "type": "remove_contact_groups",
+              "groups": [
+                {
+                  "uuid": "1fed1c4d-4e19-4291-aefa-d0c90c881fed",
+                  "name": "Pathfinder users"
+                }
+              ],
+              "all_groups": false
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "a3659324-97d1-47bd-ad81-4c0543c8a388",
+              "destination_uuid": "dbafc6da-d996-412f-ab82-493cb449310d"
+            }
+          ]
+        },
+        {
+          "uuid": "dbafc6da-d996-412f-ab82-493cb449310d",
+          "actions": [
+            {
+              "type": "send_msg",
+              "uuid": "21ee7b72-7c66-4874-af28-3056081ae174",
+              "text": "Done. Your answers and plan have been deleted. Reply PLAN to start again.",
+              "quick_replies": []
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "436dec61-2487-4294-ab47-aa1a2cd413c6",
+              "destination_uuid": null
+            }
+          ]
+        }
+      ],
+      "_ui": {
+        "nodes": {
+          "a81c620f-1cb4-49d8-a6fc-8c877783af15": {
+            "position": {
+              "left": 0,
+              "top": 180
+            },
+            "type": "execute_actions"
+          },
+          "2260c947-a776-4cf7-aabe-99e35a5b1709": {
+            "position": {
+              "left": 0,
+              "top": 360
+            },
+            "type": "wait_for_response"
+          },
+          "35d48646-4f76-4fa3-a56b-394eceb166a4": {
+            "position": {
+              "left": 0,
+              "top": 540
+            },
+            "type": "split_by_webhook"
+          },
+          "70bc6fff-336b-4af3-aa42-33b71771ecec": {
+            "position": {
+              "left": 0,
+              "top": 720
+            },
+            "type": "execute_actions"
+          },
+          "e58a5a0b-227f-4f5e-aa2f-be8f668b0a2a": {
+            "position": {
+              "left": 0,
+              "top": 900
+            },
+            "type": "split_by_webhook"
+          },
+          "6b1971f6-72e0-4fc4-a75d-d0ae268b0112": {
             "position": {
               "left": 0,
               "top": 1080
+            },
+            "type": "execute_actions"
+          },
+          "0b9a1bd5-e205-41f4-a646-31d77630280c": {
+            "position": {
+              "left": 0,
+              "top": 1260
+            },
+            "type": "execute_actions"
+          },
+          "67d6564b-26ce-44e9-a255-421c1a52f0d4": {
+            "position": {
+              "left": 0,
+              "top": 1440
+            },
+            "type": "execute_actions"
+          },
+          "aeb0a206-6b57-45bc-a808-1d7e22162dcb": {
+            "position": {
+              "left": 0,
+              "top": 1620
+            },
+            "type": "execute_actions"
+          },
+          "9a864b15-023f-4d6f-a95e-e5e977a41eae": {
+            "position": {
+              "left": 0,
+              "top": 1800
+            },
+            "type": "execute_actions"
+          },
+          "3724c61d-4a1c-46c2-a842-5c7fa56c7b15": {
+            "position": {
+              "left": 0,
+              "top": 1980
+            },
+            "type": "execute_actions"
+          },
+          "444ba99b-d9ce-43e3-a864-91b3b5f3929e": {
+            "position": {
+              "left": 0,
+              "top": 2160
+            },
+            "type": "execute_actions"
+          },
+          "dbafc6da-d996-412f-ab82-493cb449310d": {
+            "position": {
+              "left": 0,
+              "top": 2340
+            },
+            "type": "execute_actions"
+          }
+        },
+        "stickies": {}
+      }
+    },
+    {
+      "uuid": "fd108b7e-dfd5-45d8-aff3-197afd33eb39",
+      "name": "Pathfinder: report a listing",
+      "spec_version": "13.1.0",
+      "language": "eng",
+      "type": "messaging",
+      "revision": 1,
+      "expire_after_minutes": 10080,
+      "localization": {
+        "pcm": {
+          "900d55c3-eaac-438b-acfd-650595990bbe": {
+            "text": [
+              "No pay anybody money to apply. I no see Pathfinder plan for you, so send HELP and facilitator go check the listing with you."
+            ]
+          },
+          "f060c563-eaf3-451b-aa89-a02968a09ab3": {
+            "text": [
+              "Which step get the opening wey ask you for money or wey no look correct? Reply with the step number."
+            ]
+          },
+          "50973ad4-7ab7-4a3c-a39e-c0aac9545e99": {
+            "text": [
+              "@webhook.message"
+            ]
+          },
+          "734ca541-2569-4acd-aab6-3681a7b4954f": {
+            "text": [
+              "Thank you. I no fit send your report now. Abeg no pay anybody, and try again later."
+            ]
+          }
+        },
+        "hau": {
+          "900d55c3-eaac-438b-acfd-650595990bbe": {
+            "text": [
+              "Kada ka biya kowa don nema. Ban ga shirin Pathfinder naka ba, don haka aika HELP wani mai taimako zai duba damar tare da kai."
+            ]
+          },
+          "f060c563-eaf3-451b-aa89-a02968a09ab3": {
+            "text": [
+              "Wane mataki ne ke da damar da ta nemi kuɗi ko wadda ba ta yi daidai ba? Amsa da lambar matakin."
+            ]
+          },
+          "50973ad4-7ab7-4a3c-a39e-c0aac9545e99": {
+            "text": [
+              "@webhook.message"
+            ]
+          },
+          "734ca541-2569-4acd-aab6-3681a7b4954f": {
+            "text": [
+              "Na gode. Ba zan iya aika rahotonka yanzu ba. Kada ka biya kowa, ka sake gwadawa daga baya."
+            ]
+          }
+        },
+        "yor": {
+          "900d55c3-eaac-438b-acfd-650595990bbe": {
+            "text": [
+              "Má ṣe sanwó fún ẹnikẹ́ni láti béèrè. Mi ò rí ètò Pathfinder rẹ, nítorí náà fi HELP ránṣẹ́, olùrànlọ́wọ́ kan yóò ṣàyẹ̀wò àǹfààní náà pẹ̀lú rẹ."
+            ]
+          },
+          "f060c563-eaf3-451b-aa89-a02968a09ab3": {
+            "text": [
+              "Ìgbésẹ̀ wo ló ní àǹfààní tí ó béèrè owó tàbí tí kò dà bí ẹni pé ó tọ̀nà? Fi nọ́ńbà ìgbésẹ̀ náà dáhùn."
+            ]
+          },
+          "50973ad4-7ab7-4a3c-a39e-c0aac9545e99": {
+            "text": [
+              "@webhook.message"
+            ]
+          },
+          "734ca541-2569-4acd-aab6-3681a7b4954f": {
+            "text": [
+              "Ẹ ṣé. Mi ò lè fi ìròyìn rẹ ránṣẹ́ báyìí. Má ṣe sanwó fún ẹnikẹ́ni, kí o sì gbìyànjú lẹ́ẹ̀kansi lẹ́yìn náà."
+            ]
+          }
+        }
+      },
+      "nodes": [
+        {
+          "uuid": "4446517b-51d3-407c-a466-22cd2a3f1258",
+          "actions": [],
+          "router": {
+            "type": "switch",
+            "operand": "@fields.pf_plan_id",
+            "default_category_uuid": "b4006b50-31ac-4ec5-a625-a6326bad30fe",
+            "categories": [
+              {
+                "uuid": "968a280e-e2d0-4812-af2d-6a4e5cebec0c",
+                "name": "Has plan",
+                "exit_uuid": "7e9527c5-110e-4ca3-ad8e-314ef19d43dc"
+              },
+              {
+                "uuid": "b4006b50-31ac-4ec5-a625-a6326bad30fe",
+                "name": "Other",
+                "exit_uuid": "1c0c6866-0cfd-4169-a4e5-5b283a6cb2c6"
+              }
+            ],
+            "cases": [
+              {
+                "uuid": "fdb910ae-05e9-47ca-a9cc-bd766a058941",
+                "type": "has_text",
+                "arguments": [],
+                "category_uuid": "968a280e-e2d0-4812-af2d-6a4e5cebec0c"
+              }
+            ]
+          },
+          "exits": [
+            {
+              "uuid": "7e9527c5-110e-4ca3-ad8e-314ef19d43dc",
+              "destination_uuid": "0f7e8b40-c583-46c0-a094-a613285647cb"
+            },
+            {
+              "uuid": "1c0c6866-0cfd-4169-a4e5-5b283a6cb2c6",
+              "destination_uuid": "f3ee76ff-a4c0-4e3c-a821-0db46fbfb057"
+            }
+          ]
+        },
+        {
+          "uuid": "f3ee76ff-a4c0-4e3c-a821-0db46fbfb057",
+          "actions": [
+            {
+              "type": "send_msg",
+              "uuid": "900d55c3-eaac-438b-acfd-650595990bbe",
+              "text": "Never pay anyone to apply. I can't see a Pathfinder plan for you, so reply HELP and a facilitator will check the listing with you.",
+              "quick_replies": []
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "c196f3e2-62aa-4683-a7df-f826498a05df",
+              "destination_uuid": null
+            }
+          ]
+        },
+        {
+          "uuid": "0f7e8b40-c583-46c0-a094-a613285647cb",
+          "actions": [
+            {
+              "type": "send_msg",
+              "uuid": "f060c563-eaf3-451b-aa89-a02968a09ab3",
+              "text": "Which step has the opening that asked you for money or looks wrong? Reply with the step number.",
+              "quick_replies": []
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "f8b8584e-2f8c-4d9e-aaa7-ccbef34bc2dc",
+              "destination_uuid": "f403466f-77a5-4a32-a927-ae989a9ceeca"
+            }
+          ]
+        },
+        {
+          "uuid": "f403466f-77a5-4a32-a927-ae989a9ceeca",
+          "actions": [],
+          "router": {
+            "type": "switch",
+            "operand": "@input.text",
+            "result_name": "report_step",
+            "wait": {
+              "type": "msg"
+            },
+            "default_category_uuid": "79d188f3-9529-4cec-ae1b-d95674019bed",
+            "categories": [
+              {
+                "uuid": "79d188f3-9529-4cec-ae1b-d95674019bed",
+                "name": "All Responses",
+                "exit_uuid": "c8f30025-ea90-474a-a6a7-ccf1e5aa0794"
+              }
+            ],
+            "cases": []
+          },
+          "exits": [
+            {
+              "uuid": "c8f30025-ea90-474a-a6a7-ccf1e5aa0794",
+              "destination_uuid": "eca8d47b-5967-4a13-a0e0-0e489dce57f1"
+            }
+          ]
+        },
+        {
+          "uuid": "eca8d47b-5967-4a13-a0e0-0e489dce57f1",
+          "actions": [
+            {
+              "type": "call_webhook",
+              "uuid": "f62171f6-a7e4-4d28-ab0c-36e115fc6ec2",
+              "method": "POST",
+              "url": "@globals.pathfinder_url/api/rapidpro/report",
+              "headers": {
+                "Content-Type": "application/json",
+                "Authorization": "Token @globals.pathfinder_token"
+              },
+              "body": "@(json(object(\"plan_id\", fields.pf_plan_id, \"step\", results.report_step.value)))",
+              "result_name": "reported"
+            }
+          ],
+          "router": {
+            "type": "switch",
+            "operand": "@results.reported.category",
+            "default_category_uuid": "a90dce81-430a-42b7-add8-dd9391056c76",
+            "categories": [
+              {
+                "uuid": "1686a879-4e6e-43e0-a5d4-a61a4764d4f2",
+                "name": "Success",
+                "exit_uuid": "59088518-8ea1-49a0-a72a-de8197cd5647"
+              },
+              {
+                "uuid": "a90dce81-430a-42b7-add8-dd9391056c76",
+                "name": "Failure",
+                "exit_uuid": "842bfa07-9dfc-417b-a490-70abe880f90b"
+              }
+            ],
+            "cases": [
+              {
+                "uuid": "176bc1ee-4e56-480e-afbb-da2870c8a49f",
+                "type": "has_only_text",
+                "arguments": [
+                  "Success"
+                ],
+                "category_uuid": "1686a879-4e6e-43e0-a5d4-a61a4764d4f2"
+              }
+            ]
+          },
+          "exits": [
+            {
+              "uuid": "59088518-8ea1-49a0-a72a-de8197cd5647",
+              "destination_uuid": "cb4d6ee1-f7d4-4932-a8fe-4d7c67834012"
+            },
+            {
+              "uuid": "842bfa07-9dfc-417b-a490-70abe880f90b",
+              "destination_uuid": "b5feaa86-cf20-4d25-aa47-8672bb9c07e9"
+            }
+          ]
+        },
+        {
+          "uuid": "cb4d6ee1-f7d4-4932-a8fe-4d7c67834012",
+          "actions": [
+            {
+              "type": "send_msg",
+              "uuid": "50973ad4-7ab7-4a3c-a39e-c0aac9545e99",
+              "text": "@webhook.message",
+              "quick_replies": []
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "445595bc-f77f-4e9f-a23c-dc90671187ba",
+              "destination_uuid": null
+            }
+          ]
+        },
+        {
+          "uuid": "b5feaa86-cf20-4d25-aa47-8672bb9c07e9",
+          "actions": [
+            {
+              "type": "send_msg",
+              "uuid": "734ca541-2569-4acd-aab6-3681a7b4954f",
+              "text": "Thank you. I couldn't send your report right now. Please don't pay anyone, and try again later.",
+              "quick_replies": []
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "2ea04239-6361-4c59-a25a-1284bddda95f",
+              "destination_uuid": null
+            }
+          ]
+        }
+      ],
+      "_ui": {
+        "nodes": {
+          "4446517b-51d3-407c-a466-22cd2a3f1258": {
+            "position": {
+              "left": 0,
+              "top": 180
+            },
+            "type": "split_by_expression"
+          },
+          "f3ee76ff-a4c0-4e3c-a821-0db46fbfb057": {
+            "position": {
+              "left": 0,
+              "top": 360
+            },
+            "type": "execute_actions"
+          },
+          "0f7e8b40-c583-46c0-a094-a613285647cb": {
+            "position": {
+              "left": 0,
+              "top": 540
+            },
+            "type": "execute_actions"
+          },
+          "f403466f-77a5-4a32-a927-ae989a9ceeca": {
+            "position": {
+              "left": 0,
+              "top": 720
+            },
+            "type": "wait_for_response"
+          },
+          "eca8d47b-5967-4a13-a0e0-0e489dce57f1": {
+            "position": {
+              "left": 0,
+              "top": 900
+            },
+            "type": "split_by_webhook"
+          },
+          "cb4d6ee1-f7d4-4932-a8fe-4d7c67834012": {
+            "position": {
+              "left": 0,
+              "top": 1080
+            },
+            "type": "execute_actions"
+          },
+          "b5feaa86-cf20-4d25-aa47-8672bb9c07e9": {
+            "position": {
+              "left": 0,
+              "top": 1260
+            },
+            "type": "execute_actions"
+          }
+        },
+        "stickies": {}
+      }
+    },
+    {
+      "uuid": "3dfc5181-9cfb-44d5-af74-12673d1b3c6a",
+      "name": "Pathfinder: questions",
+      "spec_version": "13.1.0",
+      "language": "eng",
+      "type": "messaging",
+      "revision": 1,
+      "expire_after_minutes": 10080,
+      "localization": {
+        "pcm": {
+          "f5058b22-c997-45c9-af01-7d78e3aec47b": {
+            "text": [
+              "Sorry, I no fit answer now. Abeg try again later, or send PLAN make we do your plan."
+            ]
+          }
+        },
+        "hau": {
+          "f5058b22-c997-45c9-af01-7d78e3aec47b": {
+            "text": [
+              "Yi haƙuri, ba zan iya ba da amsa yanzu ba. Da fatan za a sake gwadawa daga baya, ko aika PLAN don yin shiri."
+            ]
+          }
+        },
+        "yor": {
+          "f5058b22-c997-45c9-af01-7d78e3aec47b": {
+            "text": [
+              "Má bínú, mi ò lè dáhùn báyìí. Jọ̀ọ́ gbìyànjú lẹ́ẹ̀kansi, tàbí fi PLAN ránṣẹ́ láti ṣe ètò."
+            ]
+          }
+        }
+      },
+      "nodes": [
+        {
+          "uuid": "b3e9ae9c-8d1f-479b-adc0-cdf07195b9aa",
+          "actions": [
+            {
+              "type": "call_webhook",
+              "uuid": "ec729e3f-bf43-4970-aa81-378bac43f58e",
+              "method": "POST",
+              "url": "@globals.pathfinder_url/api/rapidpro/ask",
+              "headers": {
+                "Content-Type": "application/json",
+                "Authorization": "Token @globals.pathfinder_token"
+              },
+              "body": "@(json(object(\"text\", input.text, \"lang\", contact.language, \"context\", \"free\", \"plan_id\", fields.pf_plan_id)))",
+              "result_name": "asked"
+            }
+          ],
+          "router": {
+            "type": "switch",
+            "operand": "@results.asked.category",
+            "default_category_uuid": "5b3b8259-168c-41fb-a0ba-5c03417b56e6",
+            "categories": [
+              {
+                "uuid": "e9d28db9-beb1-4dd3-a063-aff84778076f",
+                "name": "Success",
+                "exit_uuid": "3270b5e8-7f8b-4f51-a476-81ccee3d748b"
+              },
+              {
+                "uuid": "5b3b8259-168c-41fb-a0ba-5c03417b56e6",
+                "name": "Failure",
+                "exit_uuid": "366ed0ff-3f96-4666-a2c6-2e210cdc1331"
+              }
+            ],
+            "cases": [
+              {
+                "uuid": "47b46128-39da-4f28-a01a-92ea7c7b7b59",
+                "type": "has_only_text",
+                "arguments": [
+                  "Success"
+                ],
+                "category_uuid": "e9d28db9-beb1-4dd3-a063-aff84778076f"
+              }
+            ]
+          },
+          "exits": [
+            {
+              "uuid": "3270b5e8-7f8b-4f51-a476-81ccee3d748b",
+              "destination_uuid": "cfa7fb5d-a2aa-43f5-a616-d6c41f80b56d"
+            },
+            {
+              "uuid": "366ed0ff-3f96-4666-a2c6-2e210cdc1331",
+              "destination_uuid": "6cc66db6-540a-44f2-af2b-d7c1d99c8238"
+            }
+          ]
+        },
+        {
+          "uuid": "cfa7fb5d-a2aa-43f5-a616-d6c41f80b56d",
+          "actions": [
+            {
+              "type": "send_msg",
+              "uuid": "85591b72-51bd-4e39-a2cb-2989dbbeedf3",
+              "text": "@webhook.message",
+              "quick_replies": []
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "b2602304-b804-4b5e-a669-7d36b16c490a",
+              "destination_uuid": null
+            }
+          ]
+        },
+        {
+          "uuid": "6cc66db6-540a-44f2-af2b-d7c1d99c8238",
+          "actions": [
+            {
+              "type": "send_msg",
+              "uuid": "f5058b22-c997-45c9-af01-7d78e3aec47b",
+              "text": "Sorry, I can't answer right now. Please try again later, or reply PLAN to make a plan.",
+              "quick_replies": []
+            }
+          ],
+          "exits": [
+            {
+              "uuid": "2c039422-1905-4377-a0f9-45d9e0462fcb",
+              "destination_uuid": null
+            }
+          ]
+        }
+      ],
+      "_ui": {
+        "nodes": {
+          "b3e9ae9c-8d1f-479b-adc0-cdf07195b9aa": {
+            "position": {
+              "left": 0,
+              "top": 180
+            },
+            "type": "split_by_webhook"
+          },
+          "cfa7fb5d-a2aa-43f5-a616-d6c41f80b56d": {
+            "position": {
+              "left": 0,
+              "top": 360
+            },
+            "type": "execute_actions"
+          },
+          "6cc66db6-540a-44f2-af2b-d7c1d99c8238": {
+            "position": {
+              "left": 0,
+              "top": 540
             },
             "type": "execute_actions"
           }
@@ -2450,6 +5115,40 @@
       "exclude_groups": [],
       "channel": null,
       "match_type": "F"
+    },
+    {
+      "trigger_type": "K",
+      "keyword": "delete",
+      "flow": {
+        "uuid": "92b75943-fe8d-4af3-a146-b7fd1bbf845f",
+        "name": "Pathfinder: delete my data"
+      },
+      "groups": [],
+      "exclude_groups": [],
+      "channel": null,
+      "match_type": "F"
+    },
+    {
+      "trigger_type": "K",
+      "keyword": "report",
+      "flow": {
+        "uuid": "fd108b7e-dfd5-45d8-aff3-197afd33eb39",
+        "name": "Pathfinder: report a listing"
+      },
+      "groups": [],
+      "exclude_groups": [],
+      "channel": null,
+      "match_type": "F"
+    },
+    {
+      "trigger_type": "C",
+      "flow": {
+        "uuid": "3dfc5181-9cfb-44d5-af74-12673d1b3c6a",
+        "name": "Pathfinder: questions"
+      },
+      "groups": [],
+      "exclude_groups": [],
+      "channel": null
     }
   ],
   "fields": [

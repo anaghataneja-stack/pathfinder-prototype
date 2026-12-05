@@ -37,13 +37,14 @@ test('placeholders are kept in every translation', () => {
   }
 });
 
-test('urgent-help words are caught in Hausa and Yoruba too, with or without tone marks', () => {
-  const src = html.match(/const URGENT = (\/.*\/[a-z]*);/)[1];
-  const URGENT = eval(src);
-  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[ɗ]/g, 'd').replace(/[ƙ]/g, 'k').replace(/[ɓ]/g, 'b');
+test('urgent-help words are caught in Hausa and Yoruba too, with or without tone marks', async () => {
+  // The list lives in engine/answers.js, shared by the web app and the WhatsApp webhook
+  const { answers } = await import('../lib/answers.mjs');
+  assert.match(html, /<script src="engine\/answers\.js"><\/script>/);
+  assert.match(html, /PF_ANSWERS\.urgent\(v\)/);
   for (const msg of ['my boss is threatening me', 'ba na cikin aminci', 'ana dukana a gida', 'zan kashe kaina', 'mi ò wà láìléwu', 'mi o wa lailewu', 'wọ́n ń lù mí', 'mo fẹ́ pa ara mi'])
-    assert.ok(URGENT.test(norm(msg)), msg);
-  assert.ok(!URGENT.test(norm('ina sayar da kaya a kasuwa')));
+    assert.ok(answers.urgent(msg), msg);
+  assert.ok(!answers.urgent('ina sayar da kaya a kasuwa'));
 });
 
 test('colours come from the shared Yoma tokens, not hard-coded in the app', () => {

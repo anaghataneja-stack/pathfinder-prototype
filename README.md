@@ -18,7 +18,17 @@ This version adds:
   - Off until Yoma registers a Pathfinder client; see [docs/INTEGRATION.md](docs/INTEGRATION.md).
 - **Yoma's look:** colours, fonts and spacing come from the shared tokens file `tokens/yoma-tokens.css` (Yoma's own brand values). No colours are hard-coded.
 - **YoID as the thread:** skills, the plan, finished courses and applications are recorded on the young person's YoID (mocked writes). There's also a link to the next prototype in the joined-up demo. See [docs/COHESION.md](docs/COHESION.md).
-- **WhatsApp through RapidPro:** a ready-to-import RapidPro file and two webhooks, using the same plan engine as the web app. It follows UNICEF's FunDoo bot: the same Skills Backpack question, YoID only from 16, and 1️⃣ 2️⃣ 3️⃣ menus. Setup: [docs/RAPIDPRO.md](docs/RAPIDPRO.md).
+- **WhatsApp through RapidPro:** a ready-to-import RapidPro file with four flows (make a plan, weekly check-in, delete my data, report a listing), translated into Pidgin, Hausa and Yoruba, and five webhooks using the same plan engine as the web app.
+  - Skills are drawn from the work the person types in their own language.
+  - It follows UNICEF's FunDoo bot: the same Skills Backpack question, YoID only from 16, and 1️⃣ 2️⃣ 3️⃣ menus.
+  - Every conversation is tested end to end with a built-in flow runner. Setup: [docs/RAPIDPRO.md](docs/RAPIDPRO.md).
+- **Ask a question, any time:** typing instead of tapping a button no longer gets "use the buttons".
+  - Questions like "what is P2E?", "is it free?", "someone asked me to pay", "how do I get Zlto?" or "can I change my plan?" get a reviewed answer in English, Pidgin, Hausa or Yoruba.
+  - "Tailoring jobs in Kano" or "CV courses" search the real Yoma listings.
+  - HELP reaches a facilitator. Words suggesting someone is unsafe go to the same-day urgent route.
+  - On the web and WhatsApp alike, the conversation then carries on where it was.
+  - Answers are fixed text (`engine/answers.js`), never written by the AI. With Azure on, the AI may only pick which answer fits.
+- **Ready to put online:** a Render Blueprint (`render.yaml`), a `Dockerfile` and a `/healthz` check. Step by step, from an iPad: [docs/DEPLOY.md](docs/DEPLOY.md).
 - **One journey across four prototypes:** Yoma's design tokens, YoID records, shared mock data and handoffs in and out. Open `/?journey=demo` to see Halima's journey from the team's shared mock data. See [docs/COHESION.md](docs/COHESION.md).
 
 - **Real Yoma data, refreshed daily.** The server syncs every published Nigeria and Worldwide opportunity from the public Yoma API once a day. If Yoma is down it keeps the last good copy.
@@ -161,10 +171,10 @@ The **Behind the scenes** panel shows:
 ## Tests
 
 ```bash
-npm test                    # 98 unit and API tests, no installs, about 2 seconds
+npm test                    # 117 unit, API and WhatsApp-flow tests, no installs, a few seconds
 ```
 
-Browser scenarios (23 of them) run the real server against a mock Yoma API and a mock Azure, in Chromium:
+Browser scenarios (24 of them) run the real server against a mock Yoma API and a mock Azure, in Chromium:
 
 ```bash
 npm i --no-save playwright && npx playwright install chromium
@@ -181,17 +191,14 @@ Scenarios, results, issues fixed and open issues: [docs/TESTING.md](docs/TESTING
 - **Privacy notice:** `/privacy.html`, linked at the top of every chat.
 - **What's stored on the server:** `data/cases.ndjson` and `data/events.ndjson` hold fixed values only (state, age band, language, step, reason). They're git-ignored.
 
-## Hosting a pilot on Azure App Service
+## Putting it online
 
-1. Create a **Web App**: Linux, Node 20 LTS, in the same region as the Azure OpenAI resource.
-2. Deploy this repo, either from GitHub (Deployment Center) or with `az webapp up`.
-3. Under **Configuration**:
-   - set the startup command to `node serve.mjs`;
-   - add the `.env` values as **Application settings**, including `TRUST_PROXY=true`. App Service sets `PORT` itself.
-4. Turn on **Always On** so the daily sync timer keeps running. The saved Yoma copy lives under `/home/site/wwwroot/data`, which is kept across restarts.
-5. Optionally set `PILOT_ACCESS_CODE` for a closed pilot.
+See **[docs/DEPLOY.md](docs/DEPLOY.md)**:
+- **Render**, with the included `render.yaml`. About 10 minutes, all from a browser.
+- **Azure App Service.**
+- **Any Docker host.**
 
-HTTPS is required for voice notes and offline mode on phones. App Service provides it.
+Set `DATA_DIR` to a persistent disk so plans and cases survive restarts. HTTPS is required for voice notes, offline mode and RapidPro webhooks. All three hosts provide it.
 
 ## Privacy and safety
 

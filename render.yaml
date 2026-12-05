@@ -1,0 +1,38 @@
+# Render Blueprint: Render → New → Blueprint → pick this repository. See docs/DEPLOY.md.
+services:
+  - type: web
+    name: pathfinder
+    runtime: node
+    region: frankfurt        # closest Render region to Nigeria
+    plan: starter            # always on, with a disk. "free" works for a demo but sleeps after 15 minutes, which breaks WhatsApp replies
+    buildCommand: "true"     # nothing to install: no dependencies
+    startCommand: node serve.mjs
+    healthCheckPath: /healthz
+    autoDeploy: true
+    disk:
+      name: pathfinder-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATA_DIR
+        value: /var/data
+      - key: TRUST_PROXY
+        value: "true"
+      - key: RAPIDPRO_TOKEN     # shared secret for the WhatsApp webhooks; Render makes a long random one
+        generateValue: true
+      - key: STAFF_CODE         # opens the facilitator case inbox at /staff
+        generateValue: true
+      - key: PUBLIC_URL         # e.g. https://pathfinder-xxxx.onrender.com (shown on the service page after the first deploy)
+        sync: false
+      - key: PILOT_ACCESS_CODE  # optional: leave empty for an open demo
+        sync: false
+      - key: AZURE_OPENAI_ENDPOINT
+        sync: false
+      - key: AZURE_OPENAI_API_KEY
+        sync: false
+      - key: AZURE_OPENAI_CHAT_DEPLOYMENT
+        sync: false
+      - key: NEXT_PROTOTYPE_URL # SkillLens address, when the team has one
+        sync: false

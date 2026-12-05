@@ -1,0 +1,7 @@
+.env
+.git
+node_modules
+data/*.ndjson
+data/yoma-cache.json
+*.zip
+*.log
