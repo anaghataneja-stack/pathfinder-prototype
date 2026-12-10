@@ -4,7 +4,7 @@ Last run: 10 December 2026, Node 22, Chromium (Playwright).
 
 | Suite | Command | Result |
 |---|---|---|
-| Unit, API and WhatsApp-flow tests | `npm test` | **124 / 124 pass** (a few seconds) |
+| Unit, API and WhatsApp-flow tests | `npm test` | **126 / 126 pass** (a few seconds) |
 | Browser scenarios | `npm run e2e` | **25 / 25 pass** |
 | WhatsApp flows in RapidPro's own engine (goflow v0.304.3) | `node flows/goflow-check.mjs ./pfcheck <url> <token>` | **All pass: 44 conversations, 100 / 100 steps and 168 / 168 branches of all 5 flows**, no inspection issues or engine errors (5 Dec 2026, live Yoma data). Setup in [RAPIDPRO.md](RAPIDPRO.md#checking-in-rapidpros-own-engine-goflow-every-step-and-branch) |
 | Live check, real Yoma API | `node sync.mjs` + the app | **Done 14 Nov 2026**: 5,171 real listings. Results and fixes [below](#live-check-real-yoma-14-november-2026) |
@@ -25,7 +25,7 @@ The automated tests use **mock** Yoma and Azure servers (`test/helpers/`) that c
 | WhatsApp flows (`flow-sim.test.mjs`) | The exported RapidPro file is walked by `flows/simulate.mjs` against a real server, with real webhook calls. Covers the plan flow in English, Pidgin, Hausa and Yoruba (language switch, translated questions, skills line, fields saved, campaign group joined, Skills Backpack). Also: a question in the middle of the plan flow (answered, then the same menu again), the catch-all questions flow (answer, Yoma search, urgent route, server down), Backpack "Not now", the 15-year-old with and without a guardian, ages outside 15–24, no plan possible, check-ins to the end of the plan, report a listing, delete my data (fields cleared, group left, plan gone from the server) |
 | Typed questions (`answers.test.mjs`) | Common questions get the right reviewed answer in all four languages, with the right keyword for the channel (RESTART on the web, PLAN on WhatsApp). Searches find real listings and skip scams, closed and foreign-language ones. "Data entry jobs" is a search, not the data answer. A match on a broad word alone ("repair") doesn't count. The AI can only pick an existing answer or a search. The WhatsApp route handles answers, search links, HELP and the urgent route. Typed text is never stored |
 | WhatsApp webhooks (`rapidpro.test.mjs`) | Token required. Same engine as the web app. Message under WhatsApp's limit. Check-ins, Backpack, report, delete |
-| Plan engine (`engine.test.mjs`) | A job goal gets jobs. 3-, 5- and 7-step plans have exactly that many steps, even with few openings and courses. Senior roles left out when entry-level ones fit. Openings outside the chosen area left out even when Yoma tags them with it. A business goal puts business openings first. Spare course slots go to the person's area and interview skills, not unrelated career courses. Swapping an Apply step pages through openings and never removes the step |
+| Plan engine (`engine.test.mjs`) | A job goal gets jobs. 3-, 5- and 7-step plans have exactly that many steps, even with few openings and courses. Senior roles left out when entry-level ones fit. Openings outside the chosen area left out even when Yoma tags them with it. A business goal puts business openings first. Spare course slots go to the person's area and interview skills, not unrelated career courses. Swapping an Apply step pages through openings and never removes the step. Under 18: no 18+ jobs, courses aimed at the jobs in their area that open at 18, no investing or trading courses. A business goal keeps an all-sector venture challenge first |
 | App text (`html.test.mjs`) | The app's skill list matches the server's. Every English message has a Hausa and Yoruba version. Placeholders such as `{date}` are kept in every translation |
 
 ## Browser scenarios (`e2e/scenarios.mjs`)
@@ -152,6 +152,16 @@ Run on 2,420 live opportunities and 2,317 courses, plus the built-in sample data
 - **Off-sector openings**, e.g. "IT & Systems Administrator" and "Field Data Collector" for a farmer, "Health Technologist" for tech. Yoma's category tags are broad, so an opening now counts as in the chosen area only when its title says so or it asks for a skill from that area. "Tech" no longer matches "Technologist".
 - **Unrelated filler courses**, e.g. "Find your best next step on Yoma" and "Explore Career Opportunities in Tourism" in a digital plan. Spare Learn slots now go first to more skills from the chosen area (new reason: "This builds more of the skills your chosen area asks for"), then to CV and interview courses.
 - **"Technician" and "repair" were read as phone repair**, so a hospital sterilising course showed up in a farming plan. The rule now needs phone, gadget or electronics words.
+
+### Under-18 plans and business challenges (10 December 2026)
+
+- **Under-18s almost always got "I couldn't find a strong match".** Only 16 of 2,420 live Yoma openings can be used under 18. Every job is 18+, which leaves tasks, volunteering and programmes. Now:
+  - their plans prefer volunteering, programmes, tasks and challenges;
+  - their courses are aimed at the best jobs in their chosen area that open at 18, so they're ready when they can apply;
+  - the message says so: "Most jobs on Yoma are for people aged 18 and over…" (new text in all four languages, still to be reviewed);
+  - investing, trading and betting courses are left out under 18.
+- **A business goal could lose its best venture challenge.** All-sector challenges and Yoma "Other" programmes with venture or business words weren't counted as in the person's sector or as matching the goal. Now they are, and jobs that only mention "business" in the title don't get that bonus.
+- **"No strong match" was judged on the first opening shown, not the best one.** It now checks the best opening in the plan. For adults it shows in 2% of plans, down from 12%.
 
 ## Open issues for the next sprint
 

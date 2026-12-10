@@ -13,7 +13,7 @@ This is the final prototype for GenU's team to take forward. It is not productio
 | What's real and what's simulated, in full | [README.md](../README.md#whats-real-and-whats-simulated) |
 | Prompts, as reviewable files | [prompts/](../prompts) (copies of `lib/ai-tasks.mjs`; the code wins if they differ) |
 | How a plan is scored and filtered | [rubrics/plan-scoring.md](../rubrics/plan-scoring.md) |
-| Test cases | `test/` (124 unit, API and WhatsApp-flow tests) and `e2e/scenarios.mjs` (25 browser scenarios); results in [TESTING.md](TESTING.md) |
+| Test cases | `test/` (126 unit, API and WhatsApp-flow tests) and `e2e/scenarios.mjs` (25 browser scenarios); results in [TESTING.md](TESTING.md) |
 | Costs and assumptions | [COSTS.md](COSTS.md) |
 | Go-live checklist for a pilot | [PILOT.md](PILOT.md) |
 | Putting it online (Render, Azure, Docker) | [DEPLOY.md](DEPLOY.md), `render.yaml`, `Dockerfile` |

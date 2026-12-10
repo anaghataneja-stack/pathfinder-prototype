@@ -44,6 +44,7 @@ function courseBlock(c){
   if (c.otherLanguage) return 'Not in English or a Nigerian language';
   if (c.expired || (c.deadline && parseD(c.deadline) < TODAY)) return 'Course closed (expired)';
   if (S.a.data === 'low' && c.data === 3 && !c.offline) return 'Video-heavy, over data budget';
+  if (S.age < 18 && /invest|forex|crypto|gold trading|stock market|betting|gambl/i.test(c.title)) return 'Not suitable under 18 (investing or trading)';
   return null;
 }
 
@@ -90,7 +91,7 @@ const META = /\b(on yoma|information session|webinar|onboarding activation)\b/i;
 // Courses whose title is about getting a job in general: CVs, interviews, job search, work readiness
 const JOB_READY_TITLE = /\b(cv|resume|r[ée]sum[ée]|interview\w*|job[- ]?(search|seeking|hunting|ready|readiness)|finding work|employab\w*|work[- ]?readiness|career readiness|workplace skills|soft skills)\b/i;
 // Fields none of the sector choices cover: a course about one of them is off-topic unless it matches their own goal
-const OTHER_FIELD = /touris|hospitality|health|nurs|medic|aviation|maritime|oil and gas|mining|real estate/i;
+const OTHER_FIELD = /touris|hospitality|health|nurs|medic|aviation|maritime|oil and gas|mining|real estate|invest|forex|crypto|gold trading|stock market/i;
 const STOPWORDS = new Set(['with','your','from','into','skills','skill','course','introduction','basic','basics','work','working','assistant','officer','become','learn','master','nigeria','lagos','abuja','remote','home','state','junior','senior','level','entry']);
 const words = s => new Set(String(s || '').toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 4 && !STOPWORDS.has(w)));
 const hasKey = (o, ids) => ids.includes(o.id);
@@ -111,9 +112,19 @@ function compute(){
   const teachable = new Set(courses.flatMap(c => c.skills));
   // The verified opportunity from Phase 1 stays in the plan (only scam and age checks apply to it)
   const block = o => pin && o.id === pin.id ? (o.scam ? 'Asks for a fee or payment' : S.age < o.minAge ? `Needs age ${o.minAge}+` : null) : oppBlock(o);
-  const opps = CAT.opps.filter(o => { const r = block(o); if (r) excluded.push({name:o.title, src:o.src, why:r}); return !r; })
-    .map(o => {
-      const pref = GOAL_TYPES[a.goal], ti = pref.indexOf(o.type);
+  // Under 18, almost every Yoma job is out of reach (they're 18+). Volunteering, programmes and tasks are what they can do now.
+  const minor = S.age !== null && S.age !== undefined && S.age < 18;
+  const pref = minor ? [...new Set([...GOAL_TYPES[a.goal].filter(x => x !== 'job'), 'volunteer', 'other', 'task', 'challenge'])] : GOAL_TYPES[a.goal];
+  const ageOnly = [];   // openings they could act on except for their age: the jobs their courses prepare them for
+  const opps = CAT.opps.filter(o => { const r = block(o); if (r) { excluded.push({name:o.title, src:o.src, why:r}); if (/^Needs age/.test(r) && o.minAge - S.age <= 3) ageOnly.push(o); } return !r; })
+    .map(o => ({o, score: fitScore(o)})).sort((x, y) => y.score - x.score);
+  // For under-18s: the best-fitting jobs in their chosen area that open up at 18, used to aim their courses
+  const future = minor ? ageOnly.filter(o => o.type === 'job' && !SENIOR.test(o.title) && (a.sector === 'notsure' || inSector(o)) && oppBlock({...o, minAge: 0}) === null)
+    .map(o => ({o, score: fitScore(o)})).sort((x, y) => y.score - x.score).slice(0, 6) : [];
+  function fitScore(o){
+      // Yoma files programmes and competitions under "Other": one whose title matches the goal counts as that kind of opening
+      const ty = o.type === 'other' && goalWords(o) ? ({business: 'challenge', skills: 'learnership'})[a.goal] || o.type : o.type;
+      const ti = pref.indexOf(ty);
       let s = ti >= 0 ? 4 - ti * .5 : -2;
       if (a.goal === 'earn' && o.informal && o.informal.earnNow) s += 1.5;
       if (a.sector !== 'notsure') s += inSector(o) ? 4 : o.sectors.includes(a.sector) ? 1.5 : o.sectors.includes('all') ? 1 : -3;
@@ -135,9 +146,9 @@ function compute(){
       else if (a.goal === 'earn' && (goalWords(o) || o.zlto > 0)) s += 1.5;
       if (META.test(o.title)) s -= 3;
       if (pin && o.id === pin.id) s += 100;
-      return {o, score: Math.round(s * 10) / 10};
-    }).sort((x, y) => y.score - x.score);
-  S.calc = {courses, opps, excluded, considered: CAT.courses.length + CAT.opps.length, live: liveOn()};
+      return Math.round(s * 10) / 10;
+  }
+  S.calc = {courses, opps, excluded, future, considered: CAT.courses.length + CAT.opps.length, live: liveOn()};
   if (!opps.length) { S.plan = null; return; }
   S.swap = {};
   buildPlan();
@@ -162,7 +173,8 @@ function groupCandidates(group, used, gapOf){
   const best = free.reduce((m, x) => Math.max(m, x.score), -Infinity), good = free.filter(x => x.score >= Math.max(MIN_FIT, best - 6));
   const pref = GOAL_TYPES[S.a.goal] || [];
   const onGoal = x => pref.includes(x.o.type) || goalWords(x.o);
-  const onSector = x => inSector(x.o);
+  // A business goal's challenges and venture programmes are open to every sector
+  const onSector = x => inSector(x.o) || (S.a.goal === 'business' && (x.o.type === 'challenge' || x.o.type === 'self' || (goalWords(x.o) && x.o.type !== 'job')) && (x.o.sectors.includes('all') || x.o.sectors.includes(S.a.sector)));
   const fits = {now: x => !gapOf(x.o).length, later: x => gapOf(x.o).length > 0, earn: x => earns(x.o), best: () => true}[group] || (() => true);
   const goalOK = x => group === 'earn' || onGoal(x);
   // Tiers from the best fit down. The group fills from the first tiers; weaker tiers only fill what's left,
@@ -205,7 +217,9 @@ function buildPlan(){
   // 2. Skills the career openings ask for that the person doesn't have yet, weighted by how many need them
   //    ("earn now" tasks and openings they can already apply to don't drive the courses)
   const targets = applySteps.filter(s => s.group === 'later' || s.group === 'best').flatMap(s => s.items);
-  const tgt = targets.length ? targets : applySteps.flatMap(s => s.items);
+  // Under 18: the jobs in their area that open up at 18 also shape the courses, so they're ready when they can apply
+  const future = (c.future || []).map(x => x.o);
+  const tgt = [...(targets.length ? targets : applySteps.flatMap(s => s.items)), ...future];
   const need = {};
   tgt.forEach(o => gapOf(o).forEach(k => { need[k] = (need[k] || 0) + 1; }));
   const tWords = new Set(tgt.flatMap(o => [...words(o.title), ...o.skills.flatMap(k => [...words(SK[k])])]));
@@ -323,7 +337,8 @@ function buildPlan(){
   // "Apply after your courses" only makes sense when the plan has a real course before it
   if (start.item.pseudo && learnSteps.every(s => s.item.pseudo)) applySteps.forEach(s => { if (s.group === 'later') s.item.title = t('applyTitleBest'); });
   const old = S.plan;
-  const top = applySteps[0].items[0];
-  S.plan = {steps: [start, ...learnSteps, ...applySteps], need, covered: [...covered], targets: tgt, weak: (scoreOf.get(top.id) ?? 0) < 5};
+  S.plan = {steps: [start, ...learnSteps, ...applySteps], need, covered: [...covered], targets: tgt, future: future.length,
+    // Weak = even the best opening in the plan is a poor fit (not just the first one shown)
+    weak: Math.max(...applySteps.flatMap(s => s.items).map(o => scoreOf.get(o.id) ?? 0)) < 5};
   if (old && S.saved) S.plan.steps.forEach(st => { const o = old.steps.find(x => x.item.id === st.item.id); if (o) { st.status = o.status; st.applied = o.applied; } });
 }

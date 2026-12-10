@@ -95,3 +95,24 @@ function buildPlanWithSwap(S, answers, catalogue) {
   vm.runInContext('compute(); S.swap = SW; buildPlan()', Object.assign(ctx, { SW: S.swap }));
   return S.plan;
 }
+
+test('under 18: openings they can do now, courses aimed at the jobs in their area that open at 18', () => {
+  const c = cat([job(1, 'Customer Service Assistant in Lagos', { skills: [{ name: 'Customer service' }] }), job(2, 'Sales Attendant in Lagos', { skills: [{ name: 'Sales' }] }),
+    yomaItem(3, { title: 'Community Clean-up Volunteer', type: 'Event', skills: [{ name: 'Teamwork' }] }), yomaItem(4, { title: 'Youth Survey Task', type: 'Task', zltoReward: 20 }),
+    course(10, 'Customer Service Basics'), course(11, 'Selling to Customers', { skills: [{ name: 'Sales' }] }), course(12, 'Introduction to Gold Trading', { skills: [{ name: 'Sales' }, { name: 'Bookkeeping' }] })]);
+  const p = buildPlan({ answers: normalise({ age: 17, state: 'lagos', hours: 4, data: 'some', goal: 'job', sector: 'customer', size: 5 }), catalogue: c, today: Date.UTC(2026, 11, 1) });
+  assert.ok(applyItems(p).every(o => o.type !== 'job'), 'an 18+ job was offered to a 17-year-old');
+  assert.ok(p.future > 0, 'the plan should know which jobs open at 18 (shows the under-18 message)');
+  const learn = p.steps.filter(s => s.kind !== 'apply').map(s => s.item.title).join(' | ');
+  assert.match(learn, /Customer Service Basics|Selling to Customers/, learn);
+  assert.ok(!/Gold Trading/.test(learn), learn);
+});
+
+test('a business goal keeps an all-sector venture challenge ahead of jobs that only mention "business"', () => {
+  const c = cat([yomaItem(1, { title: 'Youth Venture Challenge', type: 'Other', categories: [{ name: 'Business and Entrepreneurship' }], skills: [{ name: 'Business planning' }] }),
+    job(2, 'Business Development Trainee in Lagos', { skills: [{ name: 'Sales' }] }), job(3, 'Fashion Design Intern in Lagos', { skills: [{ name: 'Fashion design' }, { name: 'Tailoring' }] }),
+    job(4, 'Tailoring Assistant in Lagos', { skills: [{ name: 'Tailoring' }] }), course(10, 'Start Your Fashion Business', { skills: [{ name: 'Business planning' }, { name: 'Tailoring' }] })]);
+  const items = applyItems(plan({ goal: 'business', sector: 'fashion', size: 3 }, c)).map(o => o.title);
+  assert.equal(items[0], 'Youth Venture Challenge', items.join(' | '));
+  assert.ok(!items.includes('Business Development Trainee in Lagos'), items.join(' | '));
+});
