@@ -1,11 +1,11 @@
 # Testing
 
-Last run: 5 December 2026, Node 22, Chromium (Playwright).
+Last run: 10 December 2026, Node 22, Chromium (Playwright).
 
 | Suite | Command | Result |
 |---|---|---|
-| Unit, API and WhatsApp-flow tests | `npm test` | **117 / 117 pass** (a few seconds) |
-| Browser scenarios | `npm run e2e` | **24 / 24 pass** |
+| Unit, API and WhatsApp-flow tests | `npm test` | **124 / 124 pass** (a few seconds) |
+| Browser scenarios | `npm run e2e` | **25 / 25 pass** |
 | WhatsApp flows in RapidPro's own engine (goflow v0.304.3) | `node flows/goflow-check.mjs ./pfcheck <url> <token>` | **All pass: 44 conversations, 100 / 100 steps and 168 / 168 branches of all 5 flows**, no inspection issues or engine errors (5 Dec 2026, live Yoma data). Setup in [RAPIDPRO.md](RAPIDPRO.md#checking-in-rapidpros-own-engine-goflow-every-step-and-branch) |
 | Live check, real Yoma API | `node sync.mjs` + the app | **Done 14 Nov 2026**: 5,171 real listings. Results and fixes [below](#live-check-real-yoma-14-november-2026) |
 | Live check, real Azure OpenAI | see [Live check](#live-check-run-this-before-the-demo) | **Not run yet.** Needs the team's Azure keys |
@@ -25,6 +25,7 @@ The automated tests use **mock** Yoma and Azure servers (`test/helpers/`) that c
 | WhatsApp flows (`flow-sim.test.mjs`) | The exported RapidPro file is walked by `flows/simulate.mjs` against a real server, with real webhook calls. Covers the plan flow in English, Pidgin, Hausa and Yoruba (language switch, translated questions, skills line, fields saved, campaign group joined, Skills Backpack). Also: a question in the middle of the plan flow (answered, then the same menu again), the catch-all questions flow (answer, Yoma search, urgent route, server down), Backpack "Not now", the 15-year-old with and without a guardian, ages outside 15–24, no plan possible, check-ins to the end of the plan, report a listing, delete my data (fields cleared, group left, plan gone from the server) |
 | Typed questions (`answers.test.mjs`) | Common questions get the right reviewed answer in all four languages, with the right keyword for the channel (RESTART on the web, PLAN on WhatsApp). Searches find real listings and skip scams, closed and foreign-language ones. "Data entry jobs" is a search, not the data answer. A match on a broad word alone ("repair") doesn't count. The AI can only pick an existing answer or a search. The WhatsApp route handles answers, search links, HELP and the urgent route. Typed text is never stored |
 | WhatsApp webhooks (`rapidpro.test.mjs`) | Token required. Same engine as the web app. Message under WhatsApp's limit. Check-ins, Backpack, report, delete |
+| Plan engine (`engine.test.mjs`) | A job goal gets jobs. 3-, 5- and 7-step plans have exactly that many steps, even with few openings and courses. Senior roles left out when entry-level ones fit. Openings outside the chosen area left out even when Yoma tags them with it. A business goal puts business openings first. Spare course slots go to the person's area and interview skills, not unrelated career courses. Swapping an Apply step pages through openings and never removes the step |
 | App text (`html.test.mjs`) | The app's skill list matches the server's. Every English message has a Hausa and Yoruba version. Placeholders such as `{date}` are kept in every translation |
 
 ## Browser scenarios (`e2e/scenarios.mjs`)
@@ -51,6 +52,7 @@ The automated tests use **mock** Yoma and Azure servers (`test/helpers/`) that c
 | 20 | Continue with Yoma | Sign-in through a fake Yoma Keycloak (PKCE). Real Yoma skills are read. "Save my plan" saves the opportunities to the Yoma account | Pass |
 | 21 | Skills Backpack (YoID) and next prototype | Nothing is written before the Skills Backpack question. "Tell me more" then "Yes, activate it" adds the confirmed skills and the plan. "Not now" (scenarios 9 and 19) writes nothing. The "Next: continue in YoCV" button has the right link and readable colours | Pass |
 | 22 | Journey from Ziqi to SkillLens (team's shared mock data) | `?journey=demo`: "Saved Opportunity" card for Halima's solar job, goal not asked again. The plan matches the shared Learning Plan (height safety → solar PV → the saved job). The pay-to-apply job is removed. The SkillLens link carries `plan-001`, `opp-course-001` and `opp-job-001` | Pass |
+| 24 | Full plan, 7 steps | "Full: 7 steps" shows seven step cards with a step 7. Changing step 7 keeps all seven | Pass |
 | 23 | 15-year-old | Guardian agrees and the plan is saved, but the Skills Backpack isn't offered (YoID starts at 16, as in FunDoo) | Pass |
 | 17 | Demo voice without Azure | With `DEMO_BROWSER_VOICE=true`, voice uses Chrome speech recognition (a stand-in in the test), is labelled "Demo only", and the words become skills | Pass |
 | 16 | Pilot: urgent message | A case reaches the staff inbox with a code shown to the young person. No message text is stored. A listing report and the pilot counts are recorded | Pass |
@@ -129,6 +131,27 @@ Run on 2,554 live opportunities and 2,319 courses. Six personas went through the
 - **Start Here now prefers courses about the person's own work.** For example, "Introduction to Salon Management" for a hairdresser, "Essentials of IT Technician Skills" for a phone repairer, and "Agricultural Science" for a farmer.
 
 Still approximate: some Learn picks are only loosely related, because the course tags come from keyword rules. Azure listing tagging is the fix once keys arrive.
+
+## 7-step plans and goal fit, checked on real Yoma data (10 December 2026)
+
+Run on 2,420 live opportunities and 2,317 courses, plus the built-in sample data, across every goal, sector, state, persona, age (15, 17, 21), data budget and hours choice (6,300 plans each). Fixed, with tests:
+- **7-step plans could lose steps.** An Apply step with no openings left, or a short course list, was dropped silently. On the sample data, 64% of 7-step plans came out with 4 to 6 steps. On live data, swapping an Apply step could remove it, and sometimes the whole plan. Now:
+  - weaker tiers fill a step before it's dropped;
+  - scarce openings are shared so each Apply step gets at least one;
+  - spare Learn slots fall back to an on-topic course, then "Complete your Yoma profile";
+  - "Change a step" pages through the openings and wraps round.
+
+  Result: 6,300 of 6,300 plans have 7 steps, before and after swapping every step.
+- **Senior roles for young people**, e.g. "Operations and Marketing Manager", "Senior Sales Representative", "Farm Manager". They're now only used when nothing else fits, and entry-level titles (intern, trainee, assistant, junior) get a bonus.
+- **The goal barely changed the plan.** A business goal got sales jobs, and a skills goal got partner webinars. Now:
+  - a business goal prefers ventures, challenges and entrepreneurship listings;
+  - a skills goal prefers internships, traineeships and programmes;
+  - an earn goal prefers part-time, sales and Zlto-earning listings.
+
+  Yoma information sessions and webinars get a penalty.
+- **Off-sector openings**, e.g. "IT & Systems Administrator" and "Field Data Collector" for a farmer, "Health Technologist" for tech. Yoma's category tags are broad, so an opening now counts as in the chosen area only when its title says so or it asks for a skill from that area. "Tech" no longer matches "Technologist".
+- **Unrelated filler courses**, e.g. "Find your best next step on Yoma" and "Explore Career Opportunities in Tourism" in a digital plan. Spare Learn slots now go first to more skills from the chosen area (new reason: "This builds more of the skills your chosen area asks for"), then to CV and interview courses.
+- **"Technician" and "repair" were read as phone repair**, so a hospital sterilising course showed up in a farming plan. The rule now needs phone, gadget or electronics words.
 
 ## Open issues for the next sprint
 

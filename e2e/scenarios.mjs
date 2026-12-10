@@ -341,6 +341,23 @@ await scenario('Bigger plan: 5 steps, several openings per Apply step, and more 
   await ctx.close();
 });
 
+await scenario('Full plan: 7 steps shown, and changing step 7 keeps all 7', async () => {
+  const { ctx, page } = await open(noAI);
+  await page.click('#persona button[data-v="amina"]');
+  await tap(page, 'English'); await tap(page, '21'); await tap(page, 'Yes, use my profile'); await tap(page, 'Skip');
+  await tap(page, 'Get a job'); await tap(page, 'Customer service'); await tap(page, 'Lagos'); await tap(page, '3–5 hours'); await tap(page, 'Some');
+  await tap(page, 'Full');
+  await page.waitForSelector('.opts button:has-text("Save my plan")', { timeout: 20000 });
+  const count = async () => page.locator('.plan').last().locator('.pstep').count();
+  assert(await count() === 7, 'expected 7 steps, got ' + await count());
+  assert(/Step 7/i.test(await page.locator('.plan').last().innerText()), 'no step 7 on the plan card');
+  await tap(page, 'Change a step'); await tap(page, 'Step 7');
+  await page.waitForSelector('.opts button:has-text("Save my plan")', { timeout: 20000 });
+  assert(await count() === 7, 'after changing step 7, expected 7 steps, got ' + await count());
+  assert(!page.errors.length, 'page errors: ' + page.errors.join('; '));
+  await ctx.close();
+});
+
 await scenario('Finishing a plan offers a next plan that builds on the new skills', async () => {
   const { ctx, page } = await open(withAI);
   await page.click('#persona button[data-v="tunde"]');

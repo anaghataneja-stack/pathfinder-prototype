@@ -171,10 +171,10 @@ The **Behind the scenes** panel shows:
 ## Tests
 
 ```bash
-npm test                    # 117 unit, API and WhatsApp-flow tests, no installs, a few seconds
+npm test                    # 124 unit, API and WhatsApp-flow tests, no installs, a few seconds
 ```
 
-Browser scenarios (24 of them) run the real server against a mock Yoma API and a mock Azure, in Chromium:
+Browser scenarios (25 of them) run the real server against a mock Yoma API and a mock Azure, in Chromium:
 
 ```bash
 npm i --no-save playwright && npx playwright install chromium
