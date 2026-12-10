@@ -171,7 +171,7 @@ The **Behind the scenes** panel shows:
 ## Tests
 
 ```bash
-npm test                    # 124 unit, API and WhatsApp-flow tests, no installs, a few seconds
+npm test                    # 126 unit, API and WhatsApp-flow tests, no installs, a few seconds
 ```
 
 Browser scenarios (25 of them) run the real server against a mock Yoma API and a mock Azure, in Chromium:

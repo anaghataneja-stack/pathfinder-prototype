@@ -507,6 +507,7 @@ const T = {
   building:"Checking today's live courses and openings for you...",
   planIntro:"Here is your plan. Every step says why I picked it, and you can swap any step.",
   planWeak:"I couldn't find a strong match for your answers today, so this is the closest plan I have. A facilitator can help you look further.",
+  planMinor:"Most jobs on Yoma are for people aged 18 and over, so your plan uses courses, volunteering and challenges you can do now. The courses build the skills that jobs in your area ask for, so you'll be ready at 18.",
   tight:"Heads up: applications close on {date}, before you'd finish steps 1 and 2 (about {weeks} weeks). You can apply now and keep learning.",
   planAsk:"What would you like to do?",
   saved:"Saved to your Yoma profile. I'll check in every Monday to see how it's going.",
@@ -608,6 +609,7 @@ const T = {
   building:"I dey check the courses and openings wey dey live today...",
   planIntro:"See your plan. Each step get reason why I pick am, and you fit change any one.",
   planWeak:"I no see strong match for your answers today, so na the closest plan be this. Facilitator fit help you find more.",
+  planMinor:"Most jobs for Yoma na for people wey don reach 18, so your plan use courses, volunteering and challenges wey you fit do now. The courses go build the skills wey jobs for your area dey ask for, so you go ready when you reach 18.",
   tight:"Hear this: application go close {date}, before you finish step 1 and 2 (like {weeks} weeks). You fit apply now and dey learn dey go.",
   planAsk:"Wetin you wan do?",
   saved:"I don save am for your Yoma profile. Every Monday I go check how e dey go.",
@@ -698,6 +700,7 @@ T.ha = {
   building:"Ina duba kwasa-kwasai da damammaki na yau...",
   planIntro:"Ga shirinka. Kowane mataki ya faɗi dalilin da ya sa na zaɓe shi, kuma kana iya canza kowane mataki.",
   planWeak:"Ban sami cikakken dacewa da amsoshinka yau ba, don haka wannan shi ne shiri mafi kusa. Mai taimako zai iya taimaka maka ka ƙara nema.",
+  planMinor:"Yawancin ayyuka a Yoma na mutane ne masu shekara 18 zuwa sama, don haka shirinka yana amfani da kwasa-kwasai, aikin sa-kai da gasa da za ka iya yi yanzu. Kwasa-kwasan suna gina ƙwarewar da ayyuka a fannin ka ke buƙata, don ka kasance a shirye idan ka kai 18.",
   tight:"Ka lura: za a rufe nema a {date}, kafin ka gama mataki na 1 da 2 (kusan mako {weeks}). Kana iya nema yanzu ka ci gaba da koyo.",
   planAsk:"Me kake so ka yi?", saved:"An ajiye a bayananka na Yoma. Zan duba ka kowace Litinin don ganin yadda ake ciki.",
   swapped:"An gama. Ga sabon shirinka.", swappedApply:"An gama. Canza inda za ka nema yana canza abin da kake buƙatar koya, don haka an sabunta mataki na 1 da 2 ma.",
@@ -795,6 +798,7 @@ T.yo = {
   building:"Mò ń ṣàyẹ̀wò àwọn ẹ̀kọ́ àti àǹfààní òde òní fún ọ...",
   planIntro:"Ètò rẹ nìyí. Ìgbésẹ̀ kọ̀ọ̀kan sọ ìdí tí mo fi yàn án, o sì lè pààrọ̀ ìgbésẹ̀ èyíkéyìí.",
   planWeak:"Mi ò rí ohun tó bá ìdáhùn rẹ mu dáadáa lónìí, nítorí náà ètò tó sún mọ́ jù lọ nìyí. Olùrànlọ́wọ́ lè ràn ọ́ lọ́wọ́ láti wá síwájú sí i.",
+  planMinor:"Ọ̀pọ̀ iṣẹ́ lórí Yoma jẹ́ fún àwọn tó ti pé ọmọ ọdún 18 sókè, nítorí náà ètò rẹ ń lo ẹ̀kọ́, iṣẹ́ àṣesíni àti ìdíje tí o lè ṣe báyìí. Àwọn ẹ̀kọ́ náà ń kọ́ ọ ní ọgbọ́n tí iṣẹ́ ní agbègbè rẹ ń béèrè, kí o lè ṣetán nígbà tí o bá pé 18.",
   tight:"Ṣọ́ra: wọ́n máa ti ìbéèrè ní {date}, kí o tó parí ìgbésẹ̀ 1 àti 2 (bí ọ̀sẹ̀ {weeks}). O lè béèrè báyìí kí o sì máa kọ́ ẹ̀kọ́ lọ.",
   planAsk:"Kí lo fẹ́ ṣe?", saved:"Mo ti fi pamọ́ sí àkọọ́lẹ̀ Yoma rẹ. Màá yẹ̀ ọ́ wò ní gbogbo ọjọ́ Ajé láti mọ bí nǹkan ṣe ń lọ.",
   swapped:"Ó ti parí. Ètò tuntun rẹ nìyí.", swappedApply:"Ó ti parí. Yíyí ibi tí o ti máa béèrè padà tún yí ohun tí o nílò láti kọ́ padà, nítorí náà mo ṣe àtúnṣe ìgbésẹ̀ 1 àti 2 pẹ̀lú.",
@@ -1051,7 +1055,7 @@ async function askSize(){
     compute();
     if (S.plan) { await aiRankCourses(); track('plan_built'); }
     if (!S.plan) { renderPanel(); await say(t('noMatch')); await handoff('No opening matched their answers'); return; }
-    await showPlan(t(S.plan.weak ? 'planWeak' : 'planIntro'));
+    await showPlan(t(S.age < 18 && S.plan.future ? 'planMinor' : S.plan.weak ? 'planWeak' : 'planIntro'));
   });
 }
 async function showPlan(intro){

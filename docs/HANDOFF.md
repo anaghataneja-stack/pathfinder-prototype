@@ -203,4 +203,4 @@ Not done:
 - **Found and fixed:**
   - The hours menu mapped numbered replies to the wrong option (reply 4 gave 3–5 hours). Numeric option values no longer count as match words.
   - The RapidPro webhooks used the per-address rate limit (120 per 10 minutes). All WhatsApp traffic comes from RapidPro's one server, so that would have blocked a pilot. They now share `RAPIDPRO_RATE_LIMIT` (default 3000).
-- **Tests.** 124 unit, API and flow tests, and 25 browser scenarios, all passing.
+- **Tests.** 126 unit, API and flow tests, and 25 browser scenarios, all passing.
