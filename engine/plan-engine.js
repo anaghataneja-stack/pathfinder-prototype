@@ -59,13 +59,13 @@ const SECTOR_SKILLS = {digital: ['digital-basics', 'spreadsheets', 'social-media
   customer: ['customer', 'pricing', 'market-trading', 'bookkeeping'], agri: ['agri-practice', 'poultry', 'food-prep'],
   fashion: ['tailoring', 'hair-beauty', 'design-basics'], notsure: []};
 // Title words for each sector choice: a listing whose title has none of them, and no specific skill of theirs, is off-topic
-const SECTOR_WORDS = {digital: /digital|computer|data|tech|software|cod(e|ing)|programm|developer|\bit\b|ict|web|phone|repair|ai\b|online|graphic|design|cyber/i,
+const SECTOR_WORDS = {digital: /digital|computer|data|\btech\b|technology|software|cod(e|ing)|programm|developer|\bit\b|ict|web|phone|gadget|electronic|ai\b|online|graphic|design|cyber/i,
   customer: /sales|sell|customer|retail|shop|store|cashier|market|service|business|trader|trading|front desk|call cent|hospitality|waiter|attendant/i,
   agri: /farm|agri|agro|crop|poultry|livestock|fish|aquacult|food|plant|garden|harvest|cassava|rice|maize/i,
   fashion: /fashion|hair|beauty|tailor|sew|cloth|garment|textile|design|makeup|make-up|barber|stylist|cosmet|salon|nail/i, notsure: /$^/};
 // Title words for the work they already do (from their own description), so a keke rider sees driver and delivery jobs
 const SKILL_WORDS = {'driving-delivery': /driver|delivery|dispatch|rider|logistics|courier/i, 'hair-beauty': /hair|beauty|barber|salon|stylist|makeup|nail|cosmet/i,
-  'phone-repair': /phone|technician|repair|electronic|gadget|solar|inverter/i, 'food-prep': /food|cook|chef|kitchen|catering|bak(er|ing)|restaurant|pastry/i,
+  'phone-repair': /phone|gadget|electronic|solar|inverter|(computer|laptop) (technician|repair)/i, 'food-prep': /food|cook|chef|kitchen|catering|bak(er|ing)|restaurant|pastry/i,
   tailoring: /tailor|fashion|sew|garment|cloth/i, 'market-trading': /sales|trader|retail|shop|store|market/i, 'agri-practice': /farm|agri|agro|crop|harvest/i,
   poultry: /poultry|livestock|farm/i, childcare: /child|nanny|crèche|creche|early years|teacher assistant/i, 'social-media': /social media|digital market|content/i,
   'coding-basics': /develop|software|cod(e|ing)|programm/i, 'design-basics': /graphic|design/i, bookkeeping: /account|bookkeep|cashier|finance/i};
@@ -75,9 +75,28 @@ let OWN = [];     // the patterns for their own work only (a closer match than t
 const ownTopic = x => OWN.some(re => re.test(x.title));
 // Courses written for experienced professionals aren't a sensible step for a young person starting out
 const ADVANCED = /\b(professionals?|advanced|masterclass|executives?|managers?|for leaders|phd|msc|mba|postgraduate|diploma in)\b/i;
+// Roles that ask for years of experience aren't a realistic next step for a young person starting out
+const SENIOR = /\b(senior|snr|sr|manager|head of|director|supervisor|principal|chief|lead(?!\s*gen)|experienced|architect)\b/i;
+const ENTRY_LEVEL = /\b(intern|internship|trainee|junior|entry[- ]level|assistant|apprentice\w*|graduate|attendant|learnership|fellowship|volunteer|cadet)\b/i;
+// Words that tie an opening to each goal, for listings whose Yoma type is too broad ("Other", "Task", "Job")
+const GOAL_WORDS = {business: /\b(entrepreneur\w*|business|startup|start-up|venture|enterprise|founder|smes?|accelerat\w*|incubat\w*|pitch|innovat\w*|self[- ]employ\w*)\b/i,
+  skills: /\b(intern|internship|trainee\w*|learnership|apprentice\w*|fellowship|bootcamp|programme|program|academy|mentorship|volunteer)\b/i,
+  earn: /\b(part[- ]time|freelance|commission|gig|paid|earn|delivery|rider|sales|agent|cashier|attendant)\b/i,
+  job: /$^/, notsure: /$^/};
+const goalWords = o => (GOAL_WORDS[S.a.goal] || GOAL_WORDS.notsure).test(o.title);
+const earns = o => !!(o.informal && o.informal.earnNow) || o.type === 'task' || o.type === 'self' || GOAL_WORDS.earn.test(o.title);
+// Listings about Yoma itself or for organisations (information sessions, partner webinars) rarely move someone towards their goal
+const META = /\b(on yoma|information session|webinar|onboarding activation)\b/i;
+// Courses whose title is about getting a job in general: CVs, interviews, job search, work readiness
+const JOB_READY_TITLE = /\b(cv|resume|r[ée]sum[ée]|interview\w*|job[- ]?(search|seeking|hunting|ready|readiness)|finding work|employab\w*|work[- ]?readiness|career readiness|workplace skills|soft skills)\b/i;
+// Fields none of the sector choices cover: a course about one of them is off-topic unless it matches their own goal
+const OTHER_FIELD = /touris|hospitality|health|nurs|medic|aviation|maritime|oil and gas|mining|real estate/i;
 const STOPWORDS = new Set(['with','your','from','into','skills','skill','course','introduction','basic','basics','work','working','assistant','officer','become','learn','master','nigeria','lagos','abuja','remote','home','state','junior','senior','level','entry']);
 const words = s => new Set(String(s || '').toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 4 && !STOPWORDS.has(w)));
 const hasKey = (o, ids) => ids.includes(o.id);
+// Yoma's category tags are broad (a job board's "IT Administrator" can carry an agriculture tag), so an opening only
+// counts as in their chosen area when its title says so or it asks for a skill that belongs to that area
+const inSector = o => S.a.sector === 'notsure' || topical(o) || (o.sectors.includes(S.a.sector) && o.skills.some(k => SECTOR_SKILLS[S.a.sector].includes(k)));
 
 function compute(){
   const a = S.a, have = held(), excluded = [], CAT = catalogue();
@@ -97,7 +116,7 @@ function compute(){
       const pref = GOAL_TYPES[a.goal], ti = pref.indexOf(o.type);
       let s = ti >= 0 ? 4 - ti * .5 : -2;
       if (a.goal === 'earn' && o.informal && o.informal.earnNow) s += 1.5;
-      if (a.sector !== 'notsure') s += o.sectors.includes(a.sector) ? 4 : o.sectors.includes('all') ? 1 : -3;
+      if (a.sector !== 'notsure') s += inSector(o) ? 4 : o.sectors.includes(a.sector) ? 1.5 : o.sectors.includes('all') ? 1 : -3;
       else if (o.sectors.includes('all')) s += 1;
       const st = o.states || [];
       if (st.includes(a.state)) s += 2; else if (st.includes('all')) s += 1.5; else if (o.remote) s += a.data === 'low' ? 0 : 1;
@@ -109,6 +128,12 @@ function compute(){
       if (topical(o)) s += 2;
       else if (a.sector !== 'notsure' && !o.sectors.includes(a.sector) && !specific.some(k => have.has(k) || (S.a.sector !== 'notsure' && SECTOR_SKILLS[a.sector].includes(k)))) s -= 3;
       s -= gap.filter(k => !teachable.has(k)).length * 1.5;
+      // Pitched at someone starting out, and the kind of opening their goal asks for
+      if (SENIOR.test(o.title)) s -= 5; else if (ENTRY_LEVEL.test(o.title)) s += 1.5;
+      if (a.goal === 'business') s += goalWords(o) || o.type === 'challenge' || o.type === 'self' ? 3 : o.type === 'job' ? -2 : 0;
+      else if (a.goal === 'skills') s += goalWords(o) ? 2.5 : o.type === 'job' && !ENTRY_LEVEL.test(o.title) ? -1.5 : 0;
+      else if (a.goal === 'earn' && (goalWords(o) || o.zlto > 0)) s += 1.5;
+      if (META.test(o.title)) s -= 3;
       if (pin && o.id === pin.id) s += 100;
       return {o, score: Math.round(s * 10) / 10};
     }).sort((x, y) => y.score - x.score);
@@ -132,22 +157,25 @@ function diversify(list){
 const MIN_FIT = 2;   // openings below this fit score only fill a group when nothing better is left
 function groupCandidates(group, used, gapOf){
   const free = S.calc.opps.filter(x => !used.has(x.o.id));
+  if (!free.length) return [];
   // Good = a decent score and not far below the best one left (so one strong match isn't padded with poor ones)
   const best = free.reduce((m, x) => Math.max(m, x.score), -Infinity), good = free.filter(x => x.score >= Math.max(MIN_FIT, best - 6));
-  // Career groups keep to the kinds of opening the goal asks for (a job goal gets jobs, apprenticeships…), when there are enough
-  const pref = GOAL_TYPES[S.a.goal] || [], onGoal = good.filter(x => pref.includes(x.o.type));
-  // Fewer good openings beat a full list padded with poor ones; only when nothing fits well do weaker ones show
-  const all = group !== 'earn' && onGoal.length ? onGoal : good.length ? good : free;
-  if (group === 'now') {
-    const ready = all.filter(x => !gapOf(x.o).length);
-    return diversify(ready.length ? ready : [...all].sort((p, q) => gapOf(p.o).length - gapOf(q.o).length || q.score - p.score));
-  }
-  if (group === 'later') { const need = all.filter(x => gapOf(x.o).length); return diversify(need.length >= PER_GROUP ? need : all); }
-  if (group === 'earn') {
-    const earn = all.filter(x => (x.o.informal && x.o.informal.earnNow) || x.o.type === 'task' || x.o.type === 'self');
-    return diversify(earn.length ? earn : all);
-  }
-  return diversify(all);
+  const pref = GOAL_TYPES[S.a.goal] || [];
+  const onGoal = x => pref.includes(x.o.type) || goalWords(x.o);
+  const onSector = x => inSector(x.o);
+  const fits = {now: x => !gapOf(x.o).length, later: x => gapOf(x.o).length > 0, earn: x => earns(x.o), best: () => true}[group] || (() => true);
+  const goalOK = x => group === 'earn' || onGoal(x);
+  // Tiers from the best fit down. The group fills from the first tiers; weaker tiers only fill what's left,
+  // so a step is never dropped while there is still an opening that suits the person.
+  // An opening in their chosen area with a decent score beats a stronger one in a different area
+  const near = free.filter(x => x.score >= MIN_FIT && onSector(x) && !SENIOR.test(x.o.title));
+  const tiers = [near.filter(x => fits(x) && goalOK(x)), near.filter(fits), near.filter(goalOK), near, good.filter(fits)];
+  if (group === 'now') tiers[2].sort((p, q) => gapOf(p.o).length - gapOf(q.o).length || q.score - p.score);
+  const seen = new Set(), out = [];
+  for (const tier of tiers) for (const x of diversify(tier)) if (!seen.has(x.o.id)) { seen.add(x.o.id); out.push(x); }
+  if (out.length) return out;
+  // Nothing fits well: the best of what's left, so the plan still has this step
+  return diversify(good.length ? good : free);
 }
 function buildPlan(){
   const a = S.a, have = held(), c = S.calc, shape = PLAN_SHAPES[a.size] || PLAN_SHAPES[3], sw = S.swap || {};
@@ -160,13 +188,17 @@ function buildPlan(){
   // 1. Apply steps (the verified opportunity from Phase 1 leads the first career group)
   const applySteps = [];
   shape.apply.forEach((group, gi) => {
-    const cands = groupCandidates(group, used, gapOf), off = (sw['apply' + gi] || 0) * PER_GROUP;
+    // "Swap" pages through the candidates and wraps round to the first page, so a swap never empties the step
+    const cands = groupCandidates(group, used, gapOf), pages = Math.max(1, Math.ceil(cands.length / PER_GROUP)), off = ((sw['apply' + gi] || 0) % pages) * PER_GROUP;
     const lead = pinX && !pinned && (group === 'best' || group === 'later');
-    const items = (lead ? [pinX, ...cands.slice(off, off + PER_GROUP - 1)] : cands.slice(off, off + PER_GROUP)).map(x => x.o);
+    // When openings are scarce, share them out so every Apply step the person asked for gets at least one
+    const left = c.opps.filter(x => !used.has(x.o.id)).length + (lead ? 1 : 0), groupsLeft = shape.apply.length - gi;
+    const take = Math.max(1, Math.min(PER_GROUP, Math.floor(left / groupsLeft)));
+    const items = (lead ? [pinX, ...cands.slice(off, off + take - 1)] : cands.slice(off, off + take)).map(x => x.o);
     if (lead) pinned = true;
     if (!items.length) return;
     items.forEach(o => used.add(o.id));
-    applySteps.push({kind:'apply', group, items, more: cands.length > off + PER_GROUP, status:'todo', applied:0,
+    applySteps.push({kind:'apply', group, items, more: cands.length > PER_GROUP, status:'todo', applied:0,
       item: {id: 'g:' + items.map(o => o.id).join(','), title: t({best:'applyTitleBest', now:'applyTitleNow', later:'applyTitleLater', earn:'applyTitleEarn'}[group])}});
   });
   if (!applySteps.length) { S.plan = null; return; }
@@ -208,6 +240,8 @@ function buildPlan(){
       if (a.data === 'low' && x.data > 1) s -= 1;
       s += aiBonus(x.id);
       if (ADVANCED.test(x.title)) s -= 4;
+      if (META.test(x.title)) s -= 4;
+      if (OTHER_FIELD.test(x.title) && !topical(x)) s -= 3;   // e.g. a tourism course for someone heading into tech
       if (topical(x)) s += 2;
       if (ownTopic(x)) s += 2;   // about the work they already do
       if (a.sector !== 'notsure' && !topical(x) && overlap(x) === 0) s -= 2;   // nothing to do with their sector or the openings
@@ -220,16 +254,40 @@ function buildPlan(){
     used.add(pick.c.id); pick.cov.forEach(k => covered.add(k));
     learnSteps.push({kind:'learn', item: pick.c, cov: pick.cov, more: scored.length > off + 1, status:'todo'});
   }
-  // Spare Learn slots: job-ready skills (CV, interviews, finding work) help with every application
+  // Spare Learn slots: first, more of the skills their chosen area (or business goal) uses; then job-ready
+  // courses (CV, interviews, finding work) that help with every application; then any course on their topic.
+  const want = new Set([...(a.sector !== 'notsure' ? SECTOR_SKILLS[a.sector] : []), ...(a.goal === 'business' ? ['business-plan', 'bookkeeping', 'pricing'] : [])].filter(k => !have.has(k)));
   const JOB_READY = ['cv', 'interview', 'job-search'];
-  while (learnSteps.length < shape.learn) {
-    const extra = c.courses.filter(x => !used.has(x.id) && x.skills.some(k => JOB_READY.includes(k) && !have.has(k)))
-      .sort((p, q) => (q.p2e ? 1 : 0) - (p.p2e ? 1 : 0) || p.hours - q.hours)[0];
-    if (!extra) break;
-    used.add(extra.id);
-    learnSteps.push({kind:'learn', item: extra, cov: [], extra: extra.skills.filter(k => JOB_READY.includes(k) && !have.has(k)), more: false, status:'todo'});
+  const certifiesTopic = x => x.p2e && (topical(x) || overlap(x) > 0);
+  const fillers = c.courses.filter(x => !used.has(x.id) && !x.pseudo && !ADVANCED.test(x.title) && !META.test(x.title)).map(x => {
+    const onTopic = topical(x) || ownTopic(x) || overlap(x) > 0, otherField = OTHER_FIELD.test(x.title) && !onTopic;
+    const deep = x.skills.filter(k => want.has(k) && !covered.has(k));
+    const ready = x.skills.filter(k => JOB_READY.includes(k) && !have.has(k));
+    const jobReady = JOB_READY_TITLE.test(x.title) && ready.length && !otherField;
+    let tier = 0, s = 0;
+    if (deep.length && !otherField && (onTopic || x.sectors.includes(a.sector) || (a.goal === 'business' && goalWords(x)))) { tier = 3; s = deep.length * 2; }
+    else if (jobReady && a.goal !== 'business') tier = 2;
+    else if (onTopic && !otherField && x.skills.some(k => !have.has(k) && !GENERIC.has(k))) tier = 1;
+    // Last resort (small catalogues): a general course for everyone that still teaches them something new
+    else if (!otherField && x.skills.some(k => !have.has(k)) && (x.sectors.includes('all') || x.sectors.includes(a.sector))) tier = 0.5;
+    if (!tier && !(onTopic && certifiesTopic(x))) return null;
+    if (x.p2e) s += 1;
+    if (topical(x)) s += 2;
+    if (ownTopic(x)) s += 2;
+    s += x.hours <= a.hours * 3 ? 1 : -1;
+    if (a.data === 'low' && x.data > 1) s -= 1;
+    return {c: x, tier, score: s, extra: tier === 3 ? deep : tier === 2 ? ready : x.skills.filter(k => !have.has(k)), deep: tier === 3 || tier === 1};
+  }).filter(Boolean).sort((p, q) => q.tier - p.tier || q.score - p.score || p.c.hours - q.c.hours);
+  for (const f of fillers) {
+    if (learnSteps.length >= shape.learn) break;
+    // One course per skill: skip a filler whose skills are already covered by an earlier Learn step
+    const fresh = f.extra.filter(k => !covered.has(k));
+    if (f.extra.length && !fresh.length) continue;
+    used.add(f.c.id); fresh.forEach(k => covered.add(k));
+    learnSteps.push({kind:'learn', item: f.c, cov: [], extra: fresh.length ? fresh : f.c.skills, deep: f.deep, more: false, status:'todo'});
   }
-  if (!learnSteps.length) {
+  // Still short (a tiny catalogue): "Complete your Yoma profile" takes the slot, so the plan keeps the size they chose
+  if (learnSteps.length < shape.learn) {
     const r = PROFILE_STEP; used.add(r.id);
     learnSteps.push({kind:'learn', item: r, cov: [], ready: true, more: false, status:'todo'});
   }
@@ -249,10 +307,13 @@ function buildPlan(){
     s += Math.min(2, overlap(x));
     if (!pre && !relevant(x)) s -= 3;   // a short course that has nothing to do with the goal is not a good start
     if (ADVANCED.test(x.title)) s -= 4;
+    if (META.test(x.title)) s -= 4;
+    if (OTHER_FIELD.test(x.title) && !topical(x) && overlap(x) === 0) s -= 4;
     if (a.data === 'low' && x.data > 1) s -= 1;
     return {c: x, score: s, pre};
   }).sort((p, q) => q.score - p.score || p.c.hours - q.c.hours);
-  if (!learnSteps.some(s => s.item.pseudo)) startList.push({c: PROFILE_STEP, score: -9, profile: true});
+  // "Complete your Yoma profile" beats a course that has nothing to do with their goal
+  if (!learnSteps.some(s => s.item.pseudo)) { startList.push({c: PROFILE_STEP, score: -2.5, profile: true}); startList.sort((p, q) => q.score - p.score); }
   // Nothing left to start with (tiny catalogue): the "complete your profile" step moves from Learn to Start
   if (!startList.length && !start) { const i = learnSteps.findIndex(s => s.item.pseudo); if (i >= 0) learnSteps.splice(i, 1); startList.push({c: PROFILE_STEP, score: -9, profile: true}); }
   if (!start) {
